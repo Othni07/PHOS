@@ -39,3 +39,4 @@ public/data/bible-*.json
 # couvre pas un chant trouve ailleurs. Il reste donc sur la machine, hors du
 # depot public. Voir public/data/CANTIQUES.md.
 public/data/cantiques-ajouts.json
+design/captures/
