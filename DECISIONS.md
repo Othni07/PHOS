@@ -135,3 +135,40 @@ colonnes par accident. Onze heures estimées, dont rien n'est engagé.
   En cours, depuis la liste complète de l'onglet Cantiques.
 - Phase 2 : enveloppe Tauri, bug §8 de la fenêtre blanche, SQLite, serveur
   overlay embarqué en remplacement du relais Vite.
+
+## Import de PowerPoint — voie retenue, non engagée
+
+Le §1 du document d'origine annonçait la « projection de verset biblique, de
+powerpoint, d'image et de texte ». C'est la seule des quatre sources qui n'a
+jamais été faite.
+
+**Le rendu natif d'un `.pptx` est écarté.** L'archive s'ouvre sans peine — c'est
+du XML zippé — mais la restituer fidèlement, avec ses polices, ses dispositions
+et ses graphiques, revient à réimplémenter PowerPoint. Les bibliothèques qui le
+promettent se trompent sur de vraies présentations, et elles se tromperaient
+un dimanche matin, en direct.
+
+**Voie retenue : l'export en images depuis PowerPoint**, puis l'import du lot
+dans l'application, une diapositive par fichier. La fidélité est totale — c'est
+le rendu de PowerPoint lui-même — et le travail réutilise la machinerie
+d'images déjà écrite pour les fonds de salle. Six heures estimées.
+
+Écartées : l'export en PDF rendu par `pdf.js` embarqué (douze heures, meilleure
+ergonomie — un fichier au lieu de vingt ; à reprendre si l'export en lot pèse à
+l'usage) et l'extraction du seul texte (huit heures, perd toute la mise en
+forme).
+
+**Stockage.** Une présentation de vingt diapositives en images pèse de 5 à
+20 Mo ; `localStorage` plafonne vers 5 Mo et `STORE_LIMIT` des fonds de salle
+occupe déjà 3,5 Mo. La présentation vivra donc **en mémoire, le temps d'un
+culte**, réimportée à chaque fois. Ce n'est pas un pis-aller : un PowerPoint
+sert à un culte, et le réimporter est le geste qu'on fait déjà pour le
+préparer. IndexedDB (quatre heures de plus) lèverait la limite si le besoin
+changeait.
+
+Reste à trancher au moment de la faire : une diapositive pleine image masque la
+caméra en incrustation, comme un fond de salle. Elle sera donc sans doute
+réservée à la salle.
+
+**Rien n'est engagé** : le responsable a retenu cette voie le 13 décembre 2026
+et demandé d'attendre.
