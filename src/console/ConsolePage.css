@@ -380,6 +380,57 @@
   border-color: var(--slate-blue);
 }
 
+/* ---- Boutons de sortie ---- */
+
+/* Le voyant tient la gauche, le nom pousse l'action et la touche à droite. */
+.command--sortie {
+  justify-content: flex-start;
+  gap: 9px;
+}
+
+.command__nom {
+  margin-right: auto;
+}
+
+.command__action {
+  font-size: var(--t-micro);
+  color: var(--slate-blue);
+}
+
+/* Une sortie allumée se voit à son cadre, pas seulement à son voyant : de
+   trois mètres, c'est la forme du bouton qu'on distingue avant la pastille. */
+.command--on {
+  border-color: var(--slate-blue);
+}
+
+.command__lampe {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid var(--hairline);
+  transition:
+    background 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+/* Allumé mais rien à montrer : la sortie est ouverte, le déroulé est vide.
+   Gris clair, pas rouge — rien ne part encore. */
+.command--on .command__lampe {
+  background: var(--slate-blue);
+  border-color: var(--slate-blue);
+}
+
+/* Rouge tally : cette sortie-là diffuse à l'instant. Le halo le rend lisible
+   dans une salle sombre sans élargir la pastille. */
+.command--on .command__lampe--antenne {
+  background: var(--tally-red);
+  border-color: var(--tally-red);
+  box-shadow: 0 0 7px rgba(200, 72, 60, 0.65);
+}
+
 .command kbd {
   font-family: inherit;
   font-size: var(--t-micro);

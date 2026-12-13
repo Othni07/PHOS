@@ -448,6 +448,10 @@ export function ConsolePage() {
   // « À l'antenne » dès qu'une sortie diffuse : couper la salle seule ne met
   // pas le culte à l'arrêt, le direct continue.
   const isLive = diffuseQuelquePart && state.slide !== null;
+  // Une sortie allumée ne diffuse que si une diapositive l'habite : c'est la
+  // condition du rouge tally, réservé par le §7 à ce qui sort vraiment.
+  const salleAntenne = state.salleVisible && state.slide !== null;
+  const incrustationAntenne = state.incrustationVisible && state.slide !== null;
 
   // Le culte commence au premier verset réellement projeté, pas à l'ouverture
   // de la régie : on la lance souvent bien avant.
@@ -632,22 +636,57 @@ export function ConsolePage() {
 
             <div className="rail">
               <div className="commands">
+                {/* Voyant d'abord, nom ensuite, action en petit : c'est l'état
+                    qu'on cherche en plein culte, pas la commande. Le libellé
+                    basculait d'« Écran noir » à « Rétablir » sans rien allumer,
+                    si bien qu'il fallait lire le bouton pour savoir ce qui
+                    sortait. */}
                 <button
                   type="button"
-                  className={`command${state.salleVisible ? "" : " command--armed"}`}
+                  className={`command command--sortie${
+                    state.salleVisible ? " command--on" : ""
+                  }`}
                   onClick={toggleSalle}
+                  aria-pressed={state.salleVisible}
+                  title={
+                    state.salleVisible
+                      ? "Couper l'écran de la salle"
+                      : "Rétablir l'écran de la salle"
+                  }
                 >
-                  {state.salleVisible ? "Écran noir · Salle" : "Rétablir · Salle"}
+                  <span
+                    className={`command__lampe${
+                      salleAntenne ? " command__lampe--antenne" : ""
+                    }`}
+                  />
+                  <span className="command__nom">Salle</span>
+                  <span className="command__action">
+                    {state.salleVisible ? "couper" : "rétablir"}
+                  </span>
                   <kbd>B</kbd>
                 </button>
                 <button
                   type="button"
-                  className={`command${state.incrustationVisible ? "" : " command--armed"}`}
+                  className={`command command--sortie${
+                    state.incrustationVisible ? " command--on" : ""
+                  }`}
                   onClick={toggleIncrustation}
+                  aria-pressed={state.incrustationVisible}
+                  title={
+                    state.incrustationVisible
+                      ? "Couper l'incrustation OBS"
+                      : "Rétablir l'incrustation OBS"
+                  }
                 >
-                  {state.incrustationVisible
-                    ? "Écran noir · Incrustation"
-                    : "Rétablir · Incrustation"}
+                  <span
+                    className={`command__lampe${
+                      incrustationAntenne ? " command__lampe--antenne" : ""
+                    }`}
+                  />
+                  <span className="command__nom">Incrustation</span>
+                  <span className="command__action">
+                    {state.incrustationVisible ? "couper" : "rétablir"}
+                  </span>
                   <kbd>N</kbd>
                 </button>
                 <button
