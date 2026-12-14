@@ -19,7 +19,7 @@ import { BibleBrowser } from "./BibleBrowser.tsx";
 import { Raccourcis } from "./Raccourcis.tsx";
 import { ScreenPicker } from "./ScreenPicker.tsx";
 import { SearchBar } from "./SearchBar.tsx";
-import { StatusBlock } from "./StatusBlock.tsx";
+import { Horloge, Voyants } from "./Etat.tsx";
 import { useAnnulation } from "./annulation.ts";
 import { BandeauAnnulation } from "./Annulation.tsx";
 import { SongEditor } from "./SongEditor.tsx";
@@ -92,7 +92,8 @@ export function ConsolePage() {
 
   // Deux battements manqués valent pour une fenêtre fermée : un seul serait
   // trop nerveux, trois laisseraient le voyant allumé six secondes de trop.
-  const recent = (vuA: number | null) => vuA !== null && maintenant - vuA < ALIVE_MS * 2.5;
+  const recent = (vuA: number | null) =>
+    vuA !== null && maintenant - vuA < ALIVE_MS * 2.5;
   const salleOuverte = recent(salleVueA);
   const incrustationBranchee = recent(overlayVuA);
 
@@ -109,7 +110,9 @@ export function ConsolePage() {
       (error: unknown) => {
         if (cancelled) return;
         setSongError(
-          error instanceof Error ? error.message : "Chargement du recueil impossible",
+          error instanceof Error
+            ? error.message
+            : "Chargement du recueil impossible",
         );
       },
     );
@@ -149,7 +152,8 @@ export function ConsolePage() {
   }, []);
   const [bible, setBible] = useState<BibleData | null>(null);
   const [bibleError, setBibleError] = useState<string | null>(null);
-  const version = versionsOffertes.find((v) => v.id === versionId) ?? versions[0];
+  const version =
+    versionsOffertes.find((v) => v.id === versionId) ?? versions[0];
 
   useEffect(() => {
     let cancelled = false;
@@ -162,7 +166,9 @@ export function ConsolePage() {
       (error: unknown) => {
         if (cancelled) return;
         setBibleError(
-          error instanceof Error ? error.message : "Chargement de la Bible impossible",
+          error instanceof Error
+            ? error.message
+            : "Chargement de la Bible impossible",
         );
       },
     );
@@ -181,7 +187,10 @@ export function ConsolePage() {
    */
   const currentKind = items[state.itemIndex]?.kind;
   const lane = useMemo(
-    () => (currentKind ? flatSlides.filter((f) => f.kind === currentKind) : flatSlides),
+    () =>
+      currentKind
+        ? flatSlides.filter((f) => f.kind === currentKind)
+        : flatSlides,
     [flatSlides, currentKind],
   );
 
@@ -259,7 +268,8 @@ export function ConsolePage() {
   const step = useCallback(
     (delta: 1 | -1) => {
       const current = lane.findIndex(
-        (f) => f.itemIndex === state.itemIndex && f.slideIndex === state.slideIndex,
+        (f) =>
+          f.itemIndex === state.itemIndex && f.slideIndex === state.slideIndex,
       );
       const next = lane[(current === -1 ? 0 : current) + delta];
       if (next) {
@@ -293,7 +303,15 @@ export function ConsolePage() {
         slideIndex: delta === 1 ? s.slideIndex + 1 : 0,
       }));
     },
-    [lane, state.itemIndex, state.slideIndex, state.slide, goTo, bible, version],
+    [
+      lane,
+      state.itemIndex,
+      state.slideIndex,
+      state.slide,
+      goTo,
+      bible,
+      version,
+    ],
   );
 
   // Deux écrans noirs plutôt qu'un : la salle et l'incrustation ne servent pas
@@ -409,7 +427,9 @@ export function ConsolePage() {
       return copie;
     });
     setState((s) =>
-      s.slide !== null && index <= s.itemIndex ? { ...s, itemIndex: s.itemIndex + 1 } : s,
+      s.slide !== null && index <= s.itemIndex
+        ? { ...s, itemIndex: s.itemIndex + 1 }
+        : s,
     );
     oublierRetrait();
   }, [passageRetire, oublierRetrait]);
@@ -419,8 +439,8 @@ export function ConsolePage() {
       // La cible d'un événement clavier n'est pas toujours un élément : une
       // exception ici tuerait le défilement pour le reste du culte.
       const target = e.target instanceof Element ? e.target : null;
-      if (target && ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) return;
-
+      if (target && ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))
+        return;
 
       if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
         e.preventDefault();
@@ -464,7 +484,8 @@ export function ConsolePage() {
   // suite du texte, sinon rien.
   const nextSlide = useMemo(() => {
     const current = lane.findIndex(
-      (f) => f.itemIndex === state.itemIndex && f.slideIndex === state.slideIndex,
+      (f) =>
+        f.itemIndex === state.itemIndex && f.slideIndex === state.slideIndex,
     );
     const following = lane[(current === -1 ? 0 : current) + 1];
     if (following) {
@@ -474,53 +495,90 @@ export function ConsolePage() {
     if (!bible || !source) return null;
     const target = neighbourVerse(bible, source, 1);
     return target ? slideFromSource(bible, target, version) : null;
-  }, [lane, items, state.itemIndex, state.slideIndex, state.slide, bible, version]);
+  }, [
+    lane,
+    items,
+    state.itemIndex,
+    state.slideIndex,
+    state.slide,
+    bible,
+    version,
+  ]);
 
   return (
+    /*
+      Trois colonnes qui remplissent la fenêtre, et rien qui flotte : le
+      déroulé, la bibliothèque, et la colonne de sortie. Les onglets étaient
+      relégués sous les aperçus, si bien que le contenu le plus riche de
+      l'application — la Bible et les 146 cantiques — occupait la moitié
+      basse et semblait secondaire.
+    */
     <div className="console">
-      {/* Barre de tête : la recherche reste le geste le plus fréquent (§11),
-          elle occupe donc la première ligne sur toute la largeur. */}
-      <header className="console__top">
-        <div className="brand">
-          {/* Inline, et non en background-image : une SVG chargée comme image
+      {/*
+        Un élément ne peut pas répondre à sa propre requête de conteneur : la
+        grille vit donc dans un enfant, et .console ne sert qu'à mesurer.
+      */}
+      <div className="console__app">
+        {/* Barre de tête : la recherche reste le geste le plus fréquent (§11),
+          elle occupe donc la colonne centrale sur toute sa largeur. */}
+        <header className="console__top">
+          <div className="brand">
+            {/* Inline, et non en background-image : une SVG chargée comme image
               ne voit pas le currentColor de la page, et le cadre resterait
               noir. Le point garde l'ambre de la marque — le rouge ferait
               croire que quelque chose part à l'antenne. */}
-          <svg
-            className="brand__logo"
-            viewBox="0 0 32 32"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <rect
-              x="3.5"
-              y="7.5"
-              width="25"
-              height="17"
-              rx="1.5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3"
+            <svg
+              className="brand__logo"
+              viewBox="0 0 32 32"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <rect
+                x="3.5"
+                y="7.5"
+                width="25"
+                height="17"
+                rx="1.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+              />
+              <circle cx="21.5" cy="18" r="3.5" fill="var(--beam)" />
+            </svg>
+            <span
+              className={`brand__dot${isLive ? " brand__dot--live" : ""}`}
+              title={isLive ? "À l'antenne" : "Écran noir"}
             />
-            <circle cx="21.5" cy="18" r="3.5" fill="var(--beam)" />
-          </svg>
-          <span className={`brand__dot${isLive ? " brand__dot--live" : ""}`} />
-          <span className="brand__name">Projecteur</span>
-          <span className="brand__state">{isLive ? "À l'antenne" : "Écran noir"}</span>
-        </div>
-        <SearchBar
-          onSubmit={addItem}
-          versionId={versionId}
-          onVersionChange={setVersionId}
-          versionsOffertes={versionsOffertes}
-          bible={bible}
-          bibleError={bibleError}
-          songBook={songBook}
-          songError={songError}
-        />
-      </header>
+            <span className="brand__name">Projecteur</span>
+            {/* La colonne fait 208 px : logo, pastille, nom et mention n'y
+              tiennent pas. La pastille porte l'information, et l'étiquette
+              « À l'antenne » de l'aperçu la répète en clair. Le texte reste
+              pour les lecteurs d'écran, qui ne voient pas la couleur. */}
+            <span className="brand__state">
+              {isLive ? "À l'antenne" : "Écran noir"}
+            </span>
+          </div>
 
-      <div className="console__body">
+          <SearchBar
+            onSubmit={addItem}
+            versionId={versionId}
+            onVersionChange={setVersionId}
+            versionsOffertes={versionsOffertes}
+            bible={bible}
+            bibleError={bibleError}
+            songBook={songBook}
+            songError={songError}
+          />
+
+          <div className="meta">
+            <Horloge
+              debutCulte={debutCulte}
+              maintenant={maintenant}
+              onResetCulte={() => setDebutCulte(Date.now())}
+            />
+          </div>
+        </header>
+
         <aside className="rundown">
           <h2 className="rundown__title">Déroulé</h2>
           {items.length === 0 && (
@@ -530,7 +588,7 @@ export function ConsolePage() {
           )}
 
           {/* Deux sections distinctes : les flèches restant dans une seule
-              nature, la liste doit montrer où passe le défilement. */}
+            nature, la liste doit montrer où passe le défilement. */}
           {(["verset", "cantique"] as const).map((kind) => {
             const group = items
               .map((item, itemIndex) => ({ item, itemIndex }))
@@ -538,7 +596,10 @@ export function ConsolePage() {
             if (group.length === 0) return null;
 
             return (
-              <section key={kind} className={`rundown-group rundown-group--${kind}`}>
+              <section
+                key={kind}
+                className={`rundown-group rundown-group--${kind}`}
+              >
                 <h3 className="rundown-group__title">
                   {kind === "verset" ? "Versets" : "Cantiques"}
                 </h3>
@@ -547,12 +608,13 @@ export function ConsolePage() {
                     <div className="rundown-item__header">
                       <span className="rundown-item__label">{item.label}</span>
                       {/* Position dans le passage : compter les lignes du
-                          regard pendant un culte est une charge inutile. */}
-                      {itemIndex === state.itemIndex && item.slides.length > 1 && (
-                        <span className="rundown-item__count">
-                          {state.slideIndex + 1} / {item.slides.length}
-                        </span>
-                      )}
+                        regard pendant un culte est une charge inutile. */}
+                      {itemIndex === state.itemIndex &&
+                        item.slides.length > 1 && (
+                          <span className="rundown-item__count">
+                            {state.slideIndex + 1} / {item.slides.length}
+                          </span>
+                        )}
                       <button
                         type="button"
                         className="rundown-item__remove"
@@ -563,22 +625,23 @@ export function ConsolePage() {
                         ×
                       </button>
                     </div>
-                    {itemIndex === state.itemIndex && item.slides.length > 1 && (
-                      <div
-                        className="rundown-item__progress"
-                        role="progressbar"
-                        aria-valuenow={state.slideIndex + 1}
-                        aria-valuemin={1}
-                        aria-valuemax={item.slides.length}
-                      >
+                    {itemIndex === state.itemIndex &&
+                      item.slides.length > 1 && (
                         <div
-                          className="rundown-item__progress-fill"
-                          style={{
-                            width: `${((state.slideIndex + 1) / item.slides.length) * 100}%`,
-                          }}
-                        />
-                      </div>
-                    )}
+                          className="rundown-item__progress"
+                          role="progressbar"
+                          aria-valuenow={state.slideIndex + 1}
+                          aria-valuemin={1}
+                          aria-valuemax={item.slides.length}
+                        >
+                          <div
+                            className="rundown-item__progress-fill"
+                            style={{
+                              width: `${((state.slideIndex + 1) / item.slides.length) * 100}%`,
+                            }}
+                          />
+                        </div>
+                      )}
                     <ul className="rundown-item__slides">
                       {item.slides.map((slide, slideIndex) => {
                         const active =
@@ -588,8 +651,7 @@ export function ConsolePage() {
                         // Sélectionnée et réellement diffusée sont deux choses
                         // distinctes : à l'écran noir, la diapositive reste
                         // sélectionnée mais plus rien ne part.
-                        const live =
-                          active && diffuseQuelquePart;
+                        const live = active && diffuseQuelquePart;
                         return (
                           <li key={slideIndex}>
                             <button
@@ -618,33 +680,79 @@ export function ConsolePage() {
           )}
         </aside>
 
-        <main className="work">
-          <div className="screens">
-            <div className="screen screen--live">
-              <div className="screen__label">
-                <span className={`screen__dot${isLive ? " screen__dot--live" : ""}`} />
-                À l'antenne
-              </div>
-              <div className="screen__frame">
-                <div className={`tally-rail${isLive ? " tally-rail--live" : ""}`} />
-                <div className="screen__glass">
-                  <Output state={state} />
-                </div>
+        {/* La bibliothèque occupe le centre et toute la hauteur : c'est le
+          contenu dans lequel on cherche, pas un tiroir. */}
+        <section className="lib">
+          <div className="lib__bar" role="tablist">
+            {TABS.map((entry) => (
+              <button
+                key={entry.id}
+                type="button"
+                role="tab"
+                aria-selected={tab === entry.id}
+                className={`tab${tab === entry.id ? " tab--on" : ""}`}
+                onClick={() => setTab(entry.id)}
+              >
+                {entry.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="lib__panel" role="tabpanel">
+            {tab === "bible" && (
+              <BibleBrowser data={bible} version={version} onSubmit={addItem} />
+            )}
+            {tab === "cantiques" && (
+              <SongEditor
+                songs={userSongs}
+                bundled={bundledSongs}
+                onSave={updateUserSongs}
+              />
+            )}
+            {tab === "parametres" && (
+              <AppearancePanel
+                state={state}
+                onChange={setAppearance}
+                onBackground={setBackground}
+                onTicker={setTicker}
+              />
+            )}
+          </div>
+        </section>
+
+        {/* Colonne de sortie : ce qui part, ce qui vient, et de quoi couper. */}
+        <div className="stage">
+          <div className="stage__air">
+            <div className="screen__label">
+              <span
+                className={`screen__dot${isLive ? " screen__dot--live" : ""}`}
+              />
+              À l'antenne
+              {state.slide && (
+                <span className="screen__ref">{state.slide.reference}</span>
+              )}
+            </div>
+            {/* Le cadre rouge suit l'antenne : il reste gris quand rien ne part,
+              sans quoi le rouge cesserait de vouloir dire « ça diffuse ». */}
+            <div className={`air${isLive ? " air--live" : ""}`}>
+              <div className="glass">
+                <Output state={state} />
               </div>
             </div>
+          </div>
 
-            {/* Écran de contrôle : montre la diapositive suivante sans jamais
-                la diffuser. Aucun message n'est posté depuis ici. */}
-            <div className="screen screen--next">
+          {/* Écran de contrôle : montre la diapositive suivante sans jamais
+            la diffuser. Aucun message n'est posté depuis ici. */}
+          <div className="duo">
+            <div className="duo__next">
               <div className="screen__label">
                 Suivant
                 {nextSlide && (
-                  <span className="screen__next-ref">{nextSlide.reference}</span>
+                  <span className="screen__ref">{nextSlide.reference}</span>
                 )}
               </div>
-              <div className="screen__frame">
-                <div className="tally-rail" />
-                <div className="screen__glass">
+              <div className="next">
+                <div className="glass">
                   {nextSlide ? (
                     <Output
                       state={{ ...state, slide: nextSlide, salleVisible: true }}
@@ -656,118 +764,96 @@ export function ConsolePage() {
               </div>
             </div>
 
-            <div className="rail">
-              <div className="commands">
-                {/* Voyant d'abord, nom ensuite, action en petit : c'est l'état
-                    qu'on cherche en plein culte, pas la commande. Le libellé
-                    basculait d'« Écran noir » à « Rétablir » sans rien allumer,
-                    si bien qu'il fallait lire le bouton pour savoir ce qui
-                    sortait. */}
-                <button
-                  type="button"
-                  className={`command command--sortie${
-                    state.salleVisible ? " command--on" : ""
+            <div className="commands">
+              {/* Voyant d'abord, nom ensuite, action en petit : c'est l'état
+                qu'on cherche en plein culte, pas la commande. Le libellé
+                basculait d'« Écran noir » à « Rétablir » sans rien allumer,
+                si bien qu'il fallait lire le bouton pour savoir ce qui
+                sortait. */}
+              <button
+                type="button"
+                className={`command command--sortie${
+                  state.salleVisible ? " command--on" : ""
+                }`}
+                onClick={toggleSalle}
+                aria-pressed={state.salleVisible}
+                title={
+                  state.salleVisible
+                    ? "Couper l'écran de la salle"
+                    : "Rétablir l'écran de la salle"
+                }
+              >
+                <span
+                  className={`command__lampe${
+                    salleAntenne ? " command__lampe--antenne" : ""
                   }`}
-                  onClick={toggleSalle}
-                  aria-pressed={state.salleVisible}
-                  title={
-                    state.salleVisible
-                      ? "Couper l'écran de la salle"
-                      : "Rétablir l'écran de la salle"
-                  }
-                >
-                  <span
-                    className={`command__lampe${
-                      salleAntenne ? " command__lampe--antenne" : ""
-                    }`}
-                  />
-                  <span className="command__nom">Salle</span>
-                  <span className="command__action">
-                    {state.salleVisible ? "couper" : "rétablir"}
-                  </span>
-                  <kbd>B</kbd>
-                </button>
-                <button
-                  type="button"
-                  className={`command command--sortie${
-                    state.incrustationVisible ? " command--on" : ""
+                />
+                <span className="command__nom">
+                  Salle
+                  <small>
+                    {salleAntenne
+                      ? "À l'antenne · couper"
+                      : state.salleVisible
+                        ? "Prêt, rien à montrer · couper"
+                        : "Coupé · rétablir"}
+                  </small>
+                </span>
+                <kbd>B</kbd>
+              </button>
+              <button
+                type="button"
+                className={`command command--sortie${
+                  state.incrustationVisible ? " command--on" : ""
+                }`}
+                onClick={toggleIncrustation}
+                aria-pressed={state.incrustationVisible}
+                title={
+                  state.incrustationVisible
+                    ? "Couper l'incrustation OBS"
+                    : "Rétablir l'incrustation OBS"
+                }
+              >
+                <span
+                  className={`command__lampe${
+                    incrustationAntenne ? " command__lampe--antenne" : ""
                   }`}
-                  onClick={toggleIncrustation}
-                  aria-pressed={state.incrustationVisible}
-                  title={
-                    state.incrustationVisible
-                      ? "Couper l'incrustation OBS"
-                      : "Rétablir l'incrustation OBS"
-                  }
-                >
-                  <span
-                    className={`command__lampe${
-                      incrustationAntenne ? " command__lampe--antenne" : ""
-                    }`}
-                  />
-                  <span className="command__nom">Incrustation</span>
-                  <span className="command__action">
-                    {state.incrustationVisible ? "couper" : "rétablir"}
-                  </span>
-                  <kbd>N</kbd>
-                </button>
-                <button
-                  type="button"
-                  className={`command${diffuseQuelquePart ? "" : " command--armed"}`}
-                  onClick={toggleTout}
-                >
-                  {diffuseQuelquePart ? "Tout couper" : "Tout rétablir"}
-                  <kbd>Maj+B</kbd>
-                </button>
-                <ScreenPicker />
-                <Raccourcis />
-              </div>
-
-              <StatusBlock
-                salleOuverte={salleOuverte}
-                incrustationBranchee={incrustationBranchee}
-                version={version}
-                debutCulte={debutCulte}
-                onResetCulte={() => setDebutCulte(Date.now())}
-                maintenant={maintenant}
-              />
+                />
+                <span className="command__nom">
+                  Incrustation
+                  <small>
+                    {incrustationAntenne
+                      ? "À l'antenne · couper"
+                      : state.incrustationVisible
+                        ? "Prêt, rien à montrer · couper"
+                        : "Coupé · rétablir"}
+                  </small>
+                </span>
+                <kbd>N</kbd>
+              </button>
             </div>
           </div>
 
-          <section className="tabs">
-            <div className="tabs__bar" role="tablist">
-              {TABS.map((entry) => (
-                <button
-                  key={entry.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={tab === entry.id}
-                  className={`tab${tab === entry.id ? " tab--on" : ""}`}
-                  onClick={() => setTab(entry.id)}
-                >
-                  {entry.label}
-                </button>
-              ))}
-            </div>
+          <div className="stage__bas">
+            <button
+              type="button"
+              className={`command command--tout${diffuseQuelquePart ? "" : " command--armed"}`}
+              onClick={toggleTout}
+            >
+              {diffuseQuelquePart ? "Tout couper" : "Tout rétablir"}
+              <kbd>Maj+B</kbd>
+            </button>
 
-            <div className="tabs__panel" role="tabpanel">
-              {tab === "bible" && (
-                <BibleBrowser data={bible} version={version} onSubmit={addItem} />
-              )}
-              {tab === "cantiques" && (
-                <SongEditor songs={userSongs} bundled={bundledSongs} onSave={updateUserSongs} />
-              )}
-              {tab === "parametres" && (
-                <AppearancePanel
-                  state={state}
-                  onChange={setAppearance}
-                  onBackground={setBackground}
-                  onTicker={setTicker}
-                />
-              )}
+            <div className="foot">
+              <Voyants
+                salleOuverte={salleOuverte}
+                incrustationBranchee={incrustationBranchee}
+                version={version}
+              />
+              <ScreenPicker />
+              <Raccourcis />
             </div>
-          </section>
-        </main>
+          </div>
+        </div>
       </div>
     </div>
   );

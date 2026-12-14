@@ -1,34 +1,54 @@
 /*
-  Trois zones qui remplissent la fenêtre : une barre de tête pour la recherche,
-  un corps en deux colonnes, et rien qui flotte. La version précédente laissait
-  le bas de l'écran vide sous deux vignettes ; ici chaque zone prend ce qui
-  reste.
+  Direction B, « le contrepoint calme ».
+
+  Trois colonnes qui remplissent la fenêtre : le déroulé, la bibliothèque, la
+  sortie. La version précédente empilait deux aperçus en haut et reléguait les
+  onglets en bas, si bien que la Bible et les 146 cantiques — le contenu dans
+  lequel on cherche — semblaient accessoires.
+
+  Le conteneur de requêtes est nommé « console » : les ruptures regardent la
+  taille de la régie, pas celle de la fenêtre. C'est la même règle qui vaut
+  pour une fenêtre réduite et pour un volet étroit.
 */
 .console {
-  display: grid;
-  grid-template-rows: auto 1fr;
+  container: console / size;
   height: 100%;
-  min-height: 0;
   background: var(--ink);
   color: var(--parchment);
+  overflow: hidden;
+}
+
+/*
+  La grille est un enfant du conteneur, pas le conteneur lui-même : une
+  requête @container ne s'applique qu'aux descendants, et posée sur .console
+  elle laissait les colonnes à leur valeur de départ quelle que soit la
+  largeur. Seules les règles visant des enfants prenaient effet, ce qui
+  masquait l'aperçu « Suivant » sans jamais resserrer les colonnes.
+*/
+.console__app {
+  display: grid;
+  grid-template-columns: 208px minmax(0, 1fr) 560px;
+  grid-template-rows: 80px minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
 }
 
 /* ---- Barre de tête ---- */
 
 .console__top {
-  display: flex;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 208px minmax(0, 1fr) 560px;
   align-items: center;
-  gap: 18px;
-  padding: 10px 16px;
-  border-bottom: 1px solid var(--hairline);
-  background: var(--panel);
+  min-width: 0;
 }
 
 .brand {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
-  flex: none;
+  padding: 0 24px;
+  min-width: 0;
 }
 
 /* 18 px : la marque doit rester lisible sans peser plus que le nom. */
@@ -36,90 +56,79 @@
   width: 18px;
   height: 18px;
   flex: none;
-  align-self: center;
   color: var(--parchment);
 }
 
 .brand__dot {
   width: 9px;
   height: 9px;
+  flex: none;
   border-radius: 50%;
-  background: var(--hairline);
+  background: var(--control-line);
   transition: background 200ms ease;
-  align-self: center;
 }
 
 .brand__dot--live {
-  background: var(--tally-red);
+  background: var(--tally);
   box-shadow: 0 0 10px rgba(200, 72, 60, 0.7);
 }
 
 .brand__name {
   font-size: var(--t-action);
   font-weight: var(--w-fort);
-  letter-spacing: 0.04em;
 }
 
 .brand__state {
-  font-size: var(--t-micro);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--slate-blue);
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-/* ---- Corps ---- */
-
-.console__body {
-  display: grid;
-  grid-template-columns: minmax(240px, 300px) 1fr;
-  min-height: 0;
+.meta {
+  display: flex;
+  align-items: center;
+  padding: 0 24px 0 16px;
+  min-width: 0;
 }
+
+/* ---- Déroulé ---- */
 
 .rundown {
-  padding: 14px;
-  border-right: 1px solid var(--hairline);
+  padding: 8px 8px 16px 16px;
   overflow-y: auto;
   min-height: 0;
+  min-width: 0;
 }
 
-.rundown__title {
-  margin: 0 0 12px;
+.rundown__title,
+.rundown-group__title {
+  margin: 0 0 8px;
   font-size: var(--t-label);
   text-transform: uppercase;
-  letter-spacing: 0.09em;
-  color: var(--slate-blue);
+  letter-spacing: 0.08em;
+  color: var(--slate);
   font-weight: var(--w-fort);
 }
 
 .rundown__empty {
   font-size: var(--t-body);
   line-height: 1.5;
-  color: var(--slate-blue);
+  color: var(--slate);
 }
 
-/* Chaque nature est un couloir de défilement à part : un liséré la matérialise
-   pour que l'opérateur voie d'un coup d'œil où les flèches le mèneront. */
+/* Chaque nature est un couloir de défilement à part : les flèches ne
+   franchissent pas la frontière, et la liste doit le faire voir. */
 .rundown-group {
-  margin-bottom: 18px;
-  padding-left: 8px;
-  border-left: 2px solid var(--hairline);
-}
-
-.rundown-group--cantique {
-  border-left-color: var(--slate-blue);
-}
-
-.rundown-group__title {
-  margin: 0 0 8px;
-  font-size: var(--t-label);
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-  color: var(--slate-blue);
-  font-weight: var(--w-fort);
+  margin-bottom: 16px;
 }
 
 .rundown-item {
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .rundown-item:last-child {
@@ -128,9 +137,10 @@
 
 .rundown-item__header {
   display: flex;
-  align-items: baseline;
-  gap: 6px;
-  margin-bottom: 5px;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+  padding-left: 10px;
 }
 
 /* Références lues en coup d'œil pendant le culte : la casse d'origine et une
@@ -138,15 +148,17 @@
 .rundown-item__label {
   flex: 1;
   min-width: 0;
-  font-size: var(--t-action);
-  letter-spacing: 0.01em;
-  color: var(--parchment);
+  font-size: var(--t-body);
   font-weight: var(--w-fort);
+  color: var(--parchment);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .rundown-item__remove {
   flex: none;
-  /* Même raison qu'ailleurs : une cible de 28 px, pas une croix de 8 px. */
+  /* Une cible de 28 px, pas une croix de 8 px. */
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -155,7 +167,7 @@
   padding: 0;
   background: none;
   border: none;
-  color: var(--slate-blue);
+  color: var(--slate);
   font-family: inherit;
   font-size: var(--t-action);
   line-height: 1;
@@ -183,26 +195,29 @@
 
 .slide-button {
   width: 100%;
+  height: 36px;
   text-align: left;
-  padding: 7px 10px;
+  padding: 0 10px;
   background: transparent;
-  border: 1px solid transparent;
-  border-radius: 4px;
+  border: none;
+  border-radius: var(--radius);
   color: var(--parchment);
   font-family: inherit;
-  font-size: var(--t-action);
+  font-size: var(--t-body);
   cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .slide-button:hover {
   background: var(--hairline);
 }
 
-/* Sélection, pas diffusion : le bleu ardoise. Le rouge est réservé à ce qui
-   est réellement à l'antenne — voir .slide-button--live. */
+/* Sélection, pas diffusion. Le rouge est réservé à ce qui est réellement à
+   l'antenne — voir .slide-button--live. */
 .slide-button--active {
-  border-color: var(--slate-blue);
-  background: var(--hairline);
+  background: var(--raised);
 }
 
 /* Cette diapositive-ci est vraiment projetée. Seul repère rouge du déroulé. */
@@ -218,120 +233,177 @@
   top: 50%;
   transform: translateY(-50%);
   width: 3px;
-  height: 15px;
+  height: 16px;
   border-radius: 2px;
-  background: var(--tally-red);
+  background: var(--tally);
 }
 
-/* ---- Zone de travail ---- */
+/* Position dans le passage courant. Affichée seulement là où on se trouve :
+   sur tous les passages, ce serait du bruit. */
+.rundown-item__count {
+  flex: none;
+  font-size: var(--t-label);
+  color: var(--slate);
+}
 
-.work {
+.rundown-item__progress {
+  height: 2px;
+  margin: 0 10px 6px;
+  background: var(--hairline);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.rundown-item__progress-fill {
+  height: 100%;
+  background: var(--slate);
+  border-radius: 2px;
+  transition: width 200ms ease;
+}
+
+/* ---- Bibliothèque ---- */
+
+.lib {
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: var(--panel);
+  border-radius: var(--radius-lg);
+  margin: 0 0 16px 8px;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+}
+
+.lib__bar {
+  display: flex;
+  gap: 4px;
+  padding: 8px 10px;
+}
+
+.tab {
+  height: 36px;
+  padding: 0 18px;
+  background: none;
+  border: none;
+  border-radius: var(--radius);
+  color: var(--slate);
+  font-family: inherit;
+  font-size: var(--t-body);
+  font-weight: var(--w-fort);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  color: var(--parchment);
+}
+
+.tab--on {
+  background: var(--raised);
+  color: var(--parchment);
+}
+
+.lib__panel {
   min-height: 0;
   min-width: 0;
-}
-
-/*
-  Les deux écrans et les commandes sur une seule ligne. Les vignettes tirent
-  leur hauteur de leur largeur — l'inverse laissait flex calculer une largeur
-  absurde — et sont bornées pour que les onglets gardent de la place : sur un
-  grand écran, des vignettes géantes n'apprendraient rien de plus.
-*/
-/*
-  Les commandes ne doivent pas affamer les aperçus. La colonne de droite mesure
-  218 px quelle que soit la largeur — c'est le plus long libellé, « Écran noir ·
-  Incrustation », qui la dicte. Sur une console étroite elle ne laissait plus que
-  244 px de vignette à 1100 px, et 174 px à 960 : du texte à 7 px, donc rien de
-  lisible là où l'opérateur vérifie ce qui part à l'antenne.
-
-  Les largeurs minimales ci-dessous font passer la colonne sous les écrans quand
-  la place manque, au lieu de la leur prendre.
-*/
-.screens {
-  flex-wrap: wrap;
+  overflow: hidden;
   display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--hairline);
 }
 
-.screen {
+.lib__panel > * {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* ---- Colonne de sortie ---- */
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 24px 16px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.stage__air {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  flex: 1 1 0;
-  min-width: 0;
-}
-
-.screen--live {
-  min-width: 320px;
-  max-width: 460px;
-}
-
-/* L'écran de contrôle est volontairement plus petit : la hiérarchie doit se
-   lire d'un coup d'œil, l'antenne prime. */
-.screen--next {
-  min-width: 200px;
-  max-width: 280px;
+  min-height: 0;
 }
 
 .screen__label {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: var(--t-micro);
+  font-size: var(--t-label);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--slate-blue);
+  color: var(--slate);
   flex: none;
+  min-width: 0;
 }
 
 .screen__dot {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
+  flex: none;
   border-radius: 50%;
-  background: var(--hairline);
+  background: var(--control-line);
   transition: background 200ms ease;
 }
 
 .screen__dot--live {
-  background: var(--tally-red);
+  background: var(--tally);
 }
 
-.screen__frame {
-  display: flex;
-  gap: 10px;
-  min-width: 0;
-}
-
-.tally-rail {
-  width: 5px;
-  flex: none;
-  border-radius: 3px;
-  background: var(--hairline);
-  transition: background 200ms ease;
-}
-
-.tally-rail--live {
-  background: var(--tally-red);
-}
-
-.screen__glass {
-  flex: 1;
-  min-width: 0;
-  aspect-ratio: 16 / 9;
-  background: #000;
-  border: 1px solid var(--hairline);
-  border-radius: 4px;
+/* La vignette est une réduction fidèle, donc son texte y est minuscule. La
+   référence est reprise en clair à côté de l'étiquette : c'est elle que
+   l'opérateur a besoin de lire avant d'appuyer sur la flèche. */
+.screen__ref {
+  margin-left: auto;
+  color: var(--parchment);
+  text-transform: none;
+  letter-spacing: 0;
   overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/*
+  Le cadre d'antenne. Trois pixels de rouge quand ça diffuse, et du gris
+  sinon : un cadre rouge en permanence cesserait de vouloir dire quoi que ce
+  soit. L'épaisseur ne change pas avec l'état, sans quoi l'image sauterait.
+*/
+.air {
+  border: 3px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color 200ms ease;
+  min-height: 0;
+}
+
+.air--live {
+  border-color: var(--tally);
+}
+
+.next {
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.glass {
+  aspect-ratio: 16 / 9;
+  background: var(--screen);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.screen--next .screen__glass {
+.next .glass {
   opacity: 0.78;
 }
 
@@ -340,85 +412,114 @@
   padding: 12px;
   text-align: center;
   font-size: var(--t-label);
-  color: var(--slate-blue);
+  color: var(--slate);
 }
 
-/* Colonne de droite : les commandes en haut, l'état en dessous. L'espace y
-   restait vide sous les deux boutons. */
-.rail {
-  margin-left: auto;
+/* L'aperçu suivant à gauche, les deux sorties à droite. */
+.duo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 16px;
+  align-items: start;
+}
+
+.duo__next {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  flex: none;
-  align-self: stretch;
+  gap: 6px;
+  min-width: 0;
 }
 
 .commands {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  align-items: stretch;
-  flex: none;
+  min-width: 0;
 }
+
+/* Poussé en bas : la touche de panique et l'état des liaisons sont ce qu'on
+   cherche sans regarder, au bord de l'écran. */
+.stage__bas {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+/* ---- Boutons ---- */
 
 .command {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 10px;
-  padding: 11px 14px;
-  background: var(--panel);
-  border: 1px solid var(--hairline);
-  border-radius: 4px;
+  height: 44px;
+  padding: 0 12px;
+  background: var(--raised);
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
   color: var(--parchment);
   font-family: inherit;
   font-size: var(--t-action);
+  font-weight: var(--w-fort);
   cursor: pointer;
   white-space: nowrap;
 }
 
 .command:hover {
-  border-color: var(--slate-blue);
+  border-color: var(--parchment);
+}
+
+.command--tout {
+  justify-content: space-between;
 }
 
 /* L'écran noir n'est pas une diffusion : pas de rouge ici. Le voyant
-   d'antenne éteint dit déjà que rien ne part, et l'étiquette du bouton
-   bascule sur « Rétablir ». */
+   d'antenne éteint dit déjà que rien ne part, et l'étiquette bascule sur
+   « Rétablir ». */
 .command--armed {
-  border-color: var(--slate-blue);
+  border-color: var(--parchment);
 }
 
-/* ---- Boutons de sortie ---- */
-
-/* Le voyant tient la gauche, le nom pousse l'action et la touche à droite. */
+/* Les deux boutons de sortie. Le voyant tient la gauche, le nom et son état
+   occupent le milieu, la touche ferme à droite. */
 .command--sortie {
-  justify-content: flex-start;
-  gap: 9px;
+  height: 56px;
 }
 
 .command__nom {
-  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  line-height: 18px;
+  overflow: hidden;
 }
 
-.command__action {
-  font-size: var(--t-micro);
-  color: var(--slate-blue);
-}
-
-/* Une sortie allumée se voit à son cadre, pas seulement à son voyant : de
-   trois mètres, c'est la forme du bouton qu'on distingue avant la pastille. */
-.command--on {
-  border-color: var(--slate-blue);
+.command__nom small {
+  font-size: var(--t-label);
+  line-height: 16px;
+  font-weight: 400;
+  color: var(--slate);
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .command__lampe {
   flex: none;
-  width: 9px;
-  height: 9px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
   background: transparent;
-  border: 1px solid var(--hairline);
+  border: 2px solid var(--control-line);
   transition:
     background 200ms ease,
     border-color 200ms ease,
@@ -426,113 +527,136 @@
 }
 
 /* Allumé mais rien à montrer : la sortie est ouverte, le déroulé est vide.
-   Gris clair, pas rouge — rien ne part encore. */
+   Ardoise, pas rouge — rien ne part encore. */
 .command--on .command__lampe {
-  background: var(--slate-blue);
-  border-color: var(--slate-blue);
+  background: var(--slate);
+  border-color: var(--slate);
 }
 
-/* Rouge tally : cette sortie-là diffuse à l'instant. Le halo le rend lisible
+/* Rouge tally : cette sortie-là diffuse à l'instant. Le halo la rend lisible
    dans une salle sombre sans élargir la pastille. */
 .command--on .command__lampe--antenne {
-  background: var(--tally-red);
-  border-color: var(--tally-red);
-  box-shadow: 0 0 7px rgba(200, 72, 60, 0.65);
+  background: var(--tally);
+  border-color: var(--tally);
+  box-shadow:
+    0 0 0 4px rgba(200, 72, 60, 0.35),
+    0 0 12px 2px rgba(200, 72, 60, 0.6);
 }
 
 .command kbd {
-  font-family: inherit;
-  font-size: var(--t-micro);
-  padding: 2px 6px;
-  border: 1px solid var(--hairline);
-  border-radius: 3px;
-  color: var(--slate-blue);
-}
-
-/* ---- Onglets ---- */
-
-.tabs {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  min-height: 0;
-  min-width: 0;
-}
-
-.tabs__bar {
-  display: flex;
-  gap: 2px;
-  padding: 0 16px;
-  border-bottom: 1px solid var(--hairline);
-  background: var(--panel);
-}
-
-.tab {
-  padding: 11px 18px;
-  background: none;
-  border: none;
-  border-bottom: 2px solid transparent;
-  color: var(--slate-blue);
-  font-family: inherit;
-  font-size: var(--t-action);
-  font-weight: var(--w-fort);
-  cursor: pointer;
-}
-
-.tab:hover {
-  color: var(--parchment);
-}
-
-.tab--on {
-  color: var(--parchment);
-  border-bottom-color: var(--slate-blue);
-}
-
-.tabs__panel {
-  min-height: 0;
-  min-width: 0;
-  overflow: hidden;
-  display: flex;
-}
-
-.tabs__panel > * {
-  flex: 1;
-  min-width: 0;
-  min-height: 0;
-}
-
-/* La vignette « Suivant » est une réduction fidèle, donc son texte y est
-   minuscule. La référence est reprise en clair à côté de l'étiquette : c'est
-   elle que l'opérateur a besoin de lire avant d'appuyer sur la flèche. */
-.screen__next-ref {
-  color: var(--parchment);
-  text-transform: none;
-  letter-spacing: 0;
-  font-size: var(--t-body);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* Position dans le passage courant. Affichée seulement là où on se trouve :
-   sur tous les passages, ce serait du bruit. */
-.rundown-item__count {
   flex: none;
+  font-family: inherit;
   font-size: var(--t-label);
-  color: var(--slate-blue);
-  font-variant-numeric: tabular-nums;
+  font-weight: var(--w-fort);
+  padding: 1px 5px;
+  border: 1px solid var(--control-line);
+  border-radius: 4px;
+  color: var(--slate);
 }
 
-.rundown-item__progress {
-  height: 2px;
-  margin-bottom: 7px;
-  background: var(--hairline);
-  border-radius: 2px;
-  overflow: hidden;
+/*
+  Le sélecteur d'écran et la carte des raccourcis portent la même classe que
+  les commandes, mais vivent en pied de colonne : ils y redeviennent des
+  liens discrets. Les restyler ici évite de toucher à leurs composants, dont
+  la refonte vient à l'étape suivante.
+*/
+.foot .command {
+  height: 28px;
+  padding: 0 8px;
+  gap: 6px;
+  background: none;
+  border-color: transparent;
+  color: var(--slate);
+  font-size: var(--t-label);
 }
 
-.rundown-item__progress-fill {
-  height: 100%;
-  background: var(--slate-blue);
-  border-radius: 2px;
-  transition: width 200ms ease;
+.foot .command:hover {
+  border-color: var(--control-line);
+  color: var(--parchment);
+}
+
+/*
+  Portables courants : on reprend 104 px à la colonne de sortie et on resserre
+  les marges, plutôt que de laisser la bibliothèque se faire écraser.
+*/
+@container console (max-width: 1366px) {
+  .console__app,
+  .console__top {
+    grid-template-columns: 200px minmax(0, 1fr) 456px;
+  }
+
+  .console__app {
+    grid-template-rows: 72px minmax(0, 1fr);
+  }
+
+  .brand {
+    padding: 0 16px;
+  }
+
+  .meta {
+    padding-right: 16px;
+  }
+
+  .stage {
+    padding: 0 16px 16px;
+    gap: 12px;
+  }
+
+  .duo {
+    grid-template-columns: minmax(0, 1fr) 200px;
+    gap: 12px;
+  }
+
+  .rundown {
+    padding-left: 10px;
+  }
+}
+
+/*
+  Fenêtre basse. C'est le vrai piège : l'aperçu d'antenne tire sa hauteur de
+  sa largeur, et sur un écran de 720 px il poussait tout le reste dehors. On
+  le borne à 38 % de la hauteur et on le centre.
+*/
+@container console (max-height: 760px) {
+  .air {
+    width: min(100%, calc(38cqh * 16 / 9));
+    align-self: center;
+  }
+
+  .command--sortie {
+    height: 48px;
+  }
+
+  .command {
+    height: 40px;
+  }
+}
+
+/*
+  Cas dégradé. L'aperçu « Suivant » disparaît : entre savoir ce qui vient et
+  pouvoir couper ce qui part, c'est la seconde qui ne se négocie pas. La
+  référence du suivant reste lisible dans le déroulé.
+*/
+@container console (max-width: 1100px) {
+  .console__app,
+  .console__top {
+    grid-template-columns: 150px minmax(0, 1fr) 340px;
+  }
+
+  .brand__name,
+  .brand__state {
+    display: none;
+  }
+
+  .duo {
+    grid-template-columns: 1fr;
+  }
+
+  .duo__next {
+    display: none;
+  }
+
+  .foot {
+    gap: 8px;
+  }
 }

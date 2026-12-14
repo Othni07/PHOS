@@ -186,9 +186,16 @@ export function SearchBar({
         </select>
       </div>
 
-      {loading && <p className="search__hint">Chargement de {version.name}…</p>}
-      {bibleError && <p className="search__hint search__hint--error">{bibleError}</p>}
-      {songError && <p className="search__hint search__hint--error">{songError}</p>}
+      {/* Les messages flottent sous le champ au lieu de s'insérer dans le
+          flux : la barre de tête a maintenant une hauteur fixe, et un
+          « Chargement… » y poussait la bibliothèque hors de sa rangée. */}
+      {(loading || bibleError || songError) && (
+        <div className="search__hints">
+          {loading && <p className="search__hint">Chargement de {version.name}…</p>}
+          {bibleError && <p className="search__hint search__hint--error">{bibleError}</p>}
+          {songError && <p className="search__hint search__hint--error">{songError}</p>}
+        </div>
+      )}
 
       {query.trim() !== "" && (
         <div className="search__result">

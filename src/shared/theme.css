@@ -72,13 +72,20 @@
   --radius: 10px;
   --radius-lg: 14px;
 
-  /* Tailles : inchangées à cette étape. L'échelle de la direction B — 12, 14,
-     16, 20 et 34 pour l'horloge — arrive avec la nouvelle grille. */
-  --t-micro: 11px;
+  /* Cinq tailles, et pas une de plus. L'ancienne échelle plafonnait à 15 px :
+     une régie se lit de trois mètres, debout, dans le noir. L'horloge est le
+     seul chiffre qu'on cherche sans s'approcher, d'où les 34 px. */
   --t-label: 12px;
-  --t-body: 13px;
-  --t-action: 15px;
+  --t-body: 14px;
+  --t-action: 16px;
+  --t-titre: 20px;
+  --t-horloge: 34px;
   --w-fort: 600;
+
+  /* Il n'y a plus de palier sous 12 px : à 11 px, les étiquettes en capitales
+     espacées de la régie n'étaient plus lisibles de loin. L'alias disparaîtra
+     avec la refonte des trois panneaux. */
+  --t-micro: var(--t-label);
 
   /* Échelle d'empilement, du fond vers l'avant. Un menu passant derrière un
      panneau un dimanche matin est une panne, pas un détail. */
