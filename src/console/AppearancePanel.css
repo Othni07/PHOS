@@ -3,10 +3,10 @@
    d'un curseur qu'on venait de bouger. */
 .appearance {
   display: grid;
-  grid-template-columns: minmax(280px, 1.1fr) minmax(260px, 1fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   align-content: start;
-  gap: 12px 26px;
-  padding: 14px 16px 20px;
+  gap: 12px 24px;
+  padding: 4px 16px 20px;
   overflow-y: auto;
   min-height: 0;
 }
@@ -14,21 +14,36 @@
 .appearance__heading {
   grid-column: 1 / -1;
   margin: 0;
-  font-size: var(--t-micro);
+  font-size: var(--t-label);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--slate-blue);
+  color: var(--slate);
   font-weight: var(--w-fort);
 }
 
-.appearance > .appearance__preview,
-.appearance > .appearance__row {
-  grid-column: 1;
+/* Le bloc de l'incrustation tient sur toute la largeur et se partage en
+   interne : l'aperçu à gauche, les réglages à droite. */
+.appearance__obs {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
 }
 
-.appearance > .appearance__field,
-.appearance > .appearance__reset {
-  grid-column: 2;
+.appearance__cote {
+  flex: 1.1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.appearance__reglages {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .appearance__section {
@@ -43,10 +58,10 @@
 .appearance__url {
   font-size: var(--t-body);
   color: var(--parchment);
-  background: var(--panel);
-  border: 1px solid var(--hairline);
-  border-radius: 3px;
-  padding: 7px 10px;
+  background: var(--raised);
+  border: 1px solid var(--control-line);
+  border-radius: 6px;
+  padding: 8px 10px;
   align-self: flex-start;
   user-select: all;
 }
@@ -55,7 +70,7 @@
   margin: 0;
   font-size: var(--t-label);
   line-height: 1.5;
-  color: var(--slate-blue);
+  color: var(--slate);
 }
 
 @media (max-width: 900px) {
@@ -70,7 +85,7 @@
 .appearance__preview {
   aspect-ratio: 16 / 9;
   border: 1px solid var(--hairline);
-  border-radius: 3px;
+  border-radius: 6px;
   overflow: hidden;
 }
 
@@ -92,17 +107,17 @@
 }
 
 .appearance__legend {
-  font-size: var(--t-micro);
+  font-size: var(--t-label);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--slate-blue);
+  color: var(--slate);
 }
 
 .appearance__chip {
   padding: 4px 8px;
   background: var(--ink);
   border: 1px solid var(--hairline);
-  border-radius: 3px;
+  border-radius: 6px;
   color: var(--parchment);
   font-family: inherit;
   font-size: var(--t-label);
@@ -110,7 +125,7 @@
 }
 
 .appearance__chip--on {
-  border-color: var(--slate-blue);
+  border-color: var(--slate);
 }
 
 .appearance__field {
@@ -125,7 +140,7 @@
   align-items: baseline;
   gap: 8px;
   font-size: var(--t-label);
-  color: var(--slate-blue);
+  color: var(--slate);
 }
 
 .appearance__value {
@@ -137,7 +152,7 @@
   padding: 7px 8px;
   background: var(--ink);
   border: 1px solid var(--hairline);
-  border-radius: 3px;
+  border-radius: 6px;
   color: var(--parchment);
   font-family: inherit;
   font-size: var(--t-body);
@@ -146,7 +161,7 @@
 
 .appearance__field input[type="range"] {
   width: 100%;
-  accent-color: var(--slate-blue);
+  accent-color: var(--slate);
   cursor: pointer;
 }
 
@@ -156,7 +171,7 @@
   padding: 6px 2px;
   background: none;
   border: none;
-  color: var(--slate-blue);
+  color: var(--slate);
   font-family: inherit;
   font-size: var(--t-label);
   cursor: pointer;
@@ -188,7 +203,7 @@
   padding: 8px 10px;
   background: var(--ink);
   border: 1px solid var(--hairline);
-  border-radius: 3px;
+  border-radius: 6px;
   color: var(--parchment);
   font-family: inherit;
   font-size: var(--t-body);
@@ -196,7 +211,7 @@
 }
 
 .appearance__textarea:focus {
-  border-color: var(--slate-blue);
+  border-color: var(--slate);
 }
 
 /* Vignettes : on choisit un fond en le voyant, pas en lisant son nom. */
@@ -229,24 +244,24 @@
 }
 
 .fond:hover {
-  border-color: var(--slate-blue);
+  border-color: var(--slate);
 }
 
 .fond--on {
-  border-color: var(--slate-blue);
+  border-color: var(--slate);
 }
 
 .fond--none {
   align-items: center;
   justify-content: center;
-  color: var(--slate-blue);
+  color: var(--slate);
 }
 
 .fond__name {
   width: 100%;
   padding: 3px 5px;
   background: rgba(6, 7, 10, 0.75);
-  font-size: var(--t-micro);
+  font-size: var(--t-label);
   text-align: left;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -262,7 +277,7 @@
   border-radius: 50%;
   background: var(--panel);
   border: 1px solid var(--hairline);
-  color: var(--slate-blue);
+  color: var(--slate);
   font-family: inherit;
   font-size: var(--t-body);
   line-height: 1;
@@ -283,4 +298,33 @@
 .appearance__field input[type="range"]:disabled {
   opacity: 0.35;
   cursor: default;
+}
+
+/* Les curseurs prennent la couleur du texte : le bleu du système n'appartient
+   pas à cette palette et attirait l'œil plus que ce qu'il règle. */
+.appearance input[type="range"] {
+  accent-color: var(--parchment);
+}
+
+/*
+  Sous 600 px, l'aperçu et les réglages s'empilent. À deux colonnes ils
+  réclamaient 566 px et débordaient de la bibliothèque, qui n'en offre que 462
+  sur une régie étroite : les réglages étaient encore atteignables, mais par un
+  défilement horizontal — ce que le cahier des charges exclut.
+*/
+@container panneau (max-width: 600px) {
+  .appearance {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .appearance__obs {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .appearance__cote,
+  .appearance__reglages {
+    width: 100%;
+  }
 }

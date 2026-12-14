@@ -15,8 +15,8 @@
   margin: 0;
   padding: 8px;
   background: var(--panel);
-  border: 1px solid var(--slate-blue);
-  border-radius: 4px;
+  border: 1px solid var(--slate);
+  border-radius: var(--radius);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
 
@@ -40,17 +40,17 @@
 .raccourcis__touches kbd {
   padding: 2px 6px;
   border: 1px solid var(--hairline);
-  border-radius: 3px;
+  border-radius: 6px;
   background: var(--ink);
   color: var(--parchment);
   font-family: inherit;
-  font-size: var(--t-micro);
+  font-size: var(--t-label);
 }
 
 .raccourcis__ou {
   margin: 0 2px;
-  color: var(--slate-blue);
-  font-size: var(--t-micro);
+  color: var(--slate);
+  font-size: var(--t-label);
 }
 
 .raccourcis__effet {

@@ -303,7 +303,15 @@
   color: var(--parchment);
 }
 
+/*
+  Second conteneur de requêtes, nommé « panneau ». Les trois volets doivent se
+  réorganiser selon la place qu'ils ont, pas selon la largeur de la fenêtre :
+  la colonne centrale ne suit pas la fenêtre proportionnellement, et une règle
+  calée sur celle-ci laissait le panneau Paramètres déborder à 1024 px alors
+  qu'elle le croyait au large.
+*/
 .lib__panel {
+  container: panneau / inline-size;
   min-height: 0;
   min-width: 0;
   overflow: hidden;

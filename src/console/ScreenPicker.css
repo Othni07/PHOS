@@ -10,8 +10,8 @@
   min-width: 260px;
   z-index: var(--z-flottant);
   background: var(--panel);
-  border: 1px solid var(--slate-blue);
-  border-radius: 4px;
+  border: 1px solid var(--slate);
+  border-radius: var(--radius);
   padding: 4px;
   display: flex;
   flex-direction: column;
@@ -27,7 +27,7 @@
   padding: 8px 10px;
   background: none;
   border: 1px solid transparent;
-  border-radius: 3px;
+  border-radius: 6px;
   color: var(--parchment);
   font-family: inherit;
   font-size: var(--t-action);
@@ -37,12 +37,12 @@
 
 .picker__item:hover {
   background: var(--hairline);
-  border-color: var(--slate-blue);
+  border-color: var(--slate);
 }
 
 .picker__item--fallback {
   border-top: 1px solid var(--hairline);
-  border-radius: 0 0 3px 3px;
+  border-radius: 0 0 6px 6px;
   margin-top: 2px;
   padding-top: 10px;
 }
@@ -55,19 +55,19 @@
 }
 
 .picker__tag {
-  font-size: var(--t-micro);
+  font-size: var(--t-label);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--slate-blue);
+  color: var(--slate);
   border: 1px solid var(--hairline);
-  border-radius: 3px;
+  border-radius: 6px;
   padding: 1px 4px;
 }
 
 .picker__size {
   flex: none;
   font-size: var(--t-label);
-  color: var(--slate-blue);
+  color: var(--slate);
   font-variant-numeric: tabular-nums;
 }
 
@@ -76,5 +76,5 @@
   max-width: 280px;
   font-size: var(--t-label);
   line-height: 1.45;
-  color: var(--slate-blue);
+  color: var(--slate);
 }

@@ -82,7 +82,7 @@
   overflow-y: auto;
   padding: 6px;
   background: var(--panel);
-  border: 1px solid var(--slate-blue);
+  border: 1px solid var(--slate);
   border-radius: 4px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
   display: flex;
@@ -105,7 +105,7 @@
 
 /* Un seul résultat est armé à la fois : c'est celui qu'Entrée envoie. */
 .search__match--active {
-  border-color: var(--slate-blue);
+  border-color: var(--slate);
 }
 
 .search__match-label {
@@ -113,7 +113,7 @@
   align-items: baseline;
   gap: 6px;
   font-size: var(--t-label);
-  color: var(--slate-blue);
+  color: var(--slate);
   margin-bottom: 4px;
 }
 
@@ -121,8 +121,8 @@
   flex: none;
   padding: 1px 5px;
   border: 1px solid var(--hairline);
-  border-radius: 3px;
-  font-size: var(--t-micro);
+  border-radius: 6px;
+  font-size: var(--t-label);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -140,8 +140,8 @@
 .search__match-enter {
   display: block;
   margin-top: 6px;
-  font-size: var(--t-micro);
+  font-size: var(--t-label);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--slate-blue);
+  color: var(--slate);
 }

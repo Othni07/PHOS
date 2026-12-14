@@ -82,11 +82,6 @@
   --t-horloge: 34px;
   --w-fort: 600;
 
-  /* Il n'y a plus de palier sous 12 px : à 11 px, les étiquettes en capitales
-     espacées de la régie n'étaient plus lisibles de loin. L'alias disparaîtra
-     avec la refonte des trois panneaux. */
-  --t-micro: var(--t-label);
-
   /* Échelle d'empilement, du fond vers l'avant. Un menu passant derrière un
      panneau un dimanche matin est une panne, pas un détail. */
   --z-contenu: 1;
@@ -94,10 +89,14 @@
   --z-flottant: 20;
   --z-recherche: 30;
 
-  /* Anciens noms, conservés le temps des étapes 2 et 3. */
-  --slate-blue: var(--slate);
+  /*
+    Seul ancien nom conservé. Il ne sert plus qu'à OverlayBand.css, dont la
+    refonte demande l'accord du responsable : l'incrustation est ce que voient
+    les spectateurs en ligne, et on n'y touche pas en passant. Les deux appels
+    portent déjà #c8483c en valeur de repli, donc la bande tient même si cette
+    ligne disparaît un jour.
+  */
   --tally-red: var(--tally);
-  --font-system: var(--font);
 }
 
 * {

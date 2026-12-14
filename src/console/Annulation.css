@@ -12,8 +12,8 @@
   margin-top: 6px;
   padding: 8px 10px;
   background: var(--panel);
-  border: 1px solid var(--slate-blue);
-  border-radius: 4px;
+  border: 1px solid var(--slate);
+  border-radius: var(--radius);
 }
 
 .annulation--flux {
@@ -36,7 +36,7 @@
   padding: 5px 10px;
   background: var(--parchment);
   border: 1px solid var(--parchment);
-  border-radius: 3px;
+  border-radius: 6px;
   color: var(--ink);
   font-family: inherit;
   font-size: var(--t-label);
@@ -59,7 +59,7 @@
   padding: 0;
   background: none;
   border: none;
-  color: var(--slate-blue);
+  color: var(--slate);
   font-family: inherit;
   font-size: var(--t-action);
   line-height: 1;
