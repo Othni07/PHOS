@@ -482,6 +482,28 @@ export function ConsolePage() {
           elle occupe donc la première ligne sur toute la largeur. */}
       <header className="console__top">
         <div className="brand">
+          {/* Inline, et non en background-image : une SVG chargée comme image
+              ne voit pas le currentColor de la page, et le cadre resterait
+              noir. Le point garde l'ambre de la marque — le rouge ferait
+              croire que quelque chose part à l'antenne. */}
+          <svg
+            className="brand__logo"
+            viewBox="0 0 32 32"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <rect
+              x="3.5"
+              y="7.5"
+              width="25"
+              height="17"
+              rx="1.5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3"
+            />
+            <circle cx="21.5" cy="18" r="3.5" fill="var(--beam)" />
+          </svg>
           <span className={`brand__dot${isLive ? " brand__dot--live" : ""}`} />
           <span className="brand__name">Projecteur</span>
           <span className="brand__state">{isLive ? "À l'antenne" : "Écran noir"}</span>

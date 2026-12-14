@@ -31,6 +31,15 @@
   flex: none;
 }
 
+/* 18 px : la marque doit rester lisible sans peser plus que le nom. */
+.brand__logo {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  align-self: center;
+  color: var(--parchment);
+}
+
 .brand__dot {
   width: 9px;
   height: 9px;

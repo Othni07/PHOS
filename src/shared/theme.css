@@ -1,39 +1,96 @@
-:root {
-  --ink: #101219;
-  --panel: #181b24;
-  --hairline: #262b38;
-  --parchment: #ede7da;
-  --slate-blue: #7a93a0;
-  --tally-red: #c8483c;
-  /* Rouge de texte, distinct du tally. Le tally signale l'antenne et ne porte
-     que des pastilles et des rails, où 3:1 suffit ; une erreur ou un bouton
-     destructeur est du texte de 12 px, et #c8483c n'y atteignait que 3,96:1.
-     Celui-ci tient 5,67:1 sur l'encre et 5,22:1 sur le panneau. */
-  --alerte: #e2685c;
-  /* Texte indicatif des champs. L'ancien #55606e plafonnait à 2,93:1 : c'est
-     la première chose qu'un opérateur neuf a besoin de lire. */
-  --indice: #727e8d;
+/*
+  Jetons de la direction B, « le contrepoint calme ».
 
-  /* Quatre tailles seulement. Huit s'étaient accumulées au fil des demandes,
-     sans logique commune : c'est ce qui donnait à la régie un air désordonné. */
+  Étape 1 de la reprise : les couleurs, la police et l'anneau de focus. La
+  grille et les tailles de texte suivent aux étapes 2 et 3, parce qu'un corps
+  plus grand dans une mise en page calée sur l'ancien ferait déborder la régie
+  un dimanche matin.
+
+  Les anciens noms (--slate-blue, --tally-red, --font-system) restent définis
+  en bas du bloc : ils pointent sur les nouveaux. Cent deux appels les
+  utilisent encore, et les renommer tous avant d'avoir refait la mise en page
+  serait un grand diff sans contrepartie.
+*/
+
+/*
+  Atkinson Hyperlegible Next, dessinée pour la basse vision. Embarquée, jamais
+  chargée du réseau : l'application doit démarrer sans Internet (§7). Licence
+  SIL OFL 1.1, texte intégral dans public/fonts/OFL.txt — sa présence à côté
+  des fichiers est une obligation de la licence, et le dépôt est public.
+*/
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("/fonts/atkinson-next-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("/fonts/atkinson-next-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Quatre profondeurs au lieu de trois : --raised porte les champs et les
+     boutons, qui se posaient jusqu'ici sur le même gris que leur panneau. */
+  --ink: #14161c;
+  --panel: #191c23;
+  --raised: #232731;
+  --hairline: #2a2e39;
+
+  /* Bordure des éléments qu'on manipule. 3,53:1 sur panneau et 3,09:1 sur
+     relief : au-dessus du seuil de 3:1 des composants, en dessous de celui du
+     texte — elle ne doit donc jamais en porter. */
+  --control-line: #6a7282;
+
+  --parchment: #e6e1d6;
+  --slate: #9ba3b0;
+  --indice: #8a92a1;
+
+  /* Rouge de régie. Réservé à ce qui diffuse réellement (§7) : le voyant des
+     sorties et le cadre de l'écran d'antenne, rien d'autre. */
+  --tally: #c8483c;
+  --on-tally: #ffffff;
+
+  /* Ambre, et non plus rouge, pour les alertes : un message d'erreur en rouge
+     dans une régie se lit comme « ça part à l'antenne ». 7,91:1 sur panneau. */
+  --alerte: #e8a33d;
+  /* Ambre clair de la marque, pour le point du logo. 10,92:1 sur l'encre. */
+  --beam: #f2c265;
+
+  --screen: #000000;
+
+  --font: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI",
+    Roboto, sans-serif;
+
+  --radius: 10px;
+  --radius-lg: 14px;
+
+  /* Tailles : inchangées à cette étape. L'échelle de la direction B — 12, 14,
+     16, 20 et 34 pour l'horloge — arrive avec la nouvelle grille. */
   --t-micro: 11px;
   --t-label: 12px;
   --t-body: 13px;
   --t-action: 15px;
-
-  /* Deux graisses : le texte courant, et ce qu'on souligne. */
   --w-fort: 600;
 
-  /* Échelle d'empilement, du fond vers l'avant. Les valeurs étaient posées au
-     cas par cas ; un menu passant derrière un panneau un dimanche matin est
-     une panne, pas un détail. */
+  /* Échelle d'empilement, du fond vers l'avant. Un menu passant derrière un
+     panneau un dimanche matin est une panne, pas un détail. */
   --z-contenu: 1;
   --z-collant: 2;
   --z-flottant: 20;
   --z-recherche: 30;
 
-  --font-system:
-    -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Anciens noms, conservés le temps des étapes 2 et 3. */
+  --slate-blue: var(--slate);
+  --tally-red: var(--tally);
+  --font-system: var(--font);
 }
 
 * {
@@ -42,12 +99,11 @@
 
 /*
   Repère clavier. Cette régie se pilote aux touches : sans anneau visible,
-  l'opérateur qui tabule ne sait pas où il se trouve. Une seule règle plutôt
-  qu'une par composant — il n'y avait de :focus-visible que sur deux boutons
-  de toute l'application.
+  l'opérateur qui tabule ne sait pas où il se trouve. Le parchemin remplace
+  l'ardoise — à 13,87:1 sur l'encre, l'anneau se voit enfin de loin.
 */
 :focus-visible {
-  outline: 2px solid var(--slate-blue);
+  outline: 2px solid var(--parchment);
   outline-offset: 2px;
 }
 
@@ -68,5 +124,15 @@ body,
 
 body {
   margin: 0;
-  font-family: var(--font-system);
+  font-family: var(--font);
+}
+
+/*
+  Chiffres de largeur fixe. Posés sur la régie seule, pas sur body : l'overlay
+  et la projection partagent cette feuille, et modifier l'incrustation sans
+  accord est interdit. L'horloge et les compteurs du déroulé cessent de
+  tressauter ; ce qui sort à l'antenne ne bouge pas.
+*/
+.console {
+  font-variant-numeric: tabular-nums;
 }

@@ -1,0 +1,10 @@
+<!--
+  Marque de Projecteur — piste « cadre et point » : un écran 16:9 et son
+  voyant. Le cadre prend currentColor pour suivre la couleur du texte qui
+  l'entoure ; le point est ambre, jamais rouge — le rouge ferait croire que
+  quelque chose part à l'antenne.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Projecteur">
+  <rect x="3.5" y="7.5" width="25" height="17" rx="1.5" fill="none" stroke="currentColor" stroke-width="3"/>
+  <circle cx="21.5" cy="18" r="3.5" fill="#f2c265"/>
+</svg>
