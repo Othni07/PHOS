@@ -1,0 +1,136 @@
+<!-- @dsCard group="2 · Onglets" height=900 width=1440 -->
+<meta charset="utf-8"><style>@font-face{font-family:"Atkinson Hyperlegible Next";font-weight:400;src:url(../../fonts/atkinson-next-400.woff2) format("woff2")}@font-face{font-family:"Atkinson Hyperlegible Next";font-weight:600;src:url(../../fonts/atkinson-next-600.woff2) format("woff2")}
+:root{
+  color-scheme: dark;
+  --ink: #14161c;
+  --panel: #191c23;
+  --raised: #232731;
+  --hairline: #2a2e39;
+  --control-line: #6a7282;
+  --parchment: #e6e1d6;
+  --slate: #9ba3b0;
+  --indice: #8a92a1;
+  --tally: #c8483c;
+  --on-tally: #ffffff;
+  --alerte: #e8a33d;
+  --beam: #f2c265;
+  --screen: #000000;
+  --font: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --radius: 10px;
+  --radius-lg: 14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--parchment);font:14px/20px var(--font);font-variant-numeric:tabular-nums;overflow:hidden}
+:focus-visible{outline:2px solid var(--parchment);outline-offset:2px}
+.col{display:flex;flex-direction:column;min-width:0;min-height:0}
+.row{display:flex;align-items:center;gap:8px;min-width:0}
+.grow{flex:1;min-width:0;min-height:0}
+.mut{color:var(--slate)}.b{font-weight:600}
+.lab{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+.field,.btn{border:1px solid var(--control-line);background:var(--raised);border-radius:var(--radius);display:flex;align-items:center;gap:10px;padding:0 12px;white-space:nowrap}
+.field{color:var(--indice);overflow:hidden}.field.val{color:var(--parchment)}
+.btn{font-weight:600;font-size:16px;height:44px}
+.btn.sm{height:32px;font-size:14px}
+.btn.primary{background:var(--parchment);border-color:var(--parchment);color:var(--ink)}
+kbd{font:600 12px/16px var(--font);border:1px solid var(--control-line);border-radius:4px;padding:0 5px;color:var(--slate)}
+/* Voyant de sortie : seul élément coloré du bouton */
+.voyant{width:14px;height:14px;border-radius:50%;flex:none;border:2px solid var(--control-line)}
+.voyant.pret{background:var(--slate);border-color:var(--slate)}
+.voyant.live{background:var(--tally);border-color:var(--tally);box-shadow:0 0 0 4px rgba(200,72,60,.35),0 0 12px 2px rgba(200,72,60,.6)}
+.sortie{height:56px}.sortie .nom{display:flex;flex-direction:column;flex:1;line-height:18px}
+.sortie .nom small{font-size:12px;line-height:16px;font-weight:400;color:var(--slate)}
+.wrap{container:console/size;width:100vw;height:100vh}
+.app{width:100%;height:100%;display:grid;grid-template-columns:208px minmax(0,1fr) 560px;grid-template-rows:80px minmax(0,1fr)}
+.top{grid-column:1/-1;display:grid;grid-template-columns:208px minmax(0,1fr) 560px;align-items:center}
+.brand{display:flex;align-items:center;gap:8px;padding:0 24px;font-size:16px;font-weight:600}
+.search{height:48px;font-size:16px;margin-left:8px}
+.meta{display:flex;align-items:center;gap:8px;padding:0 24px 0 16px}
+.clock{font-size:34px;line-height:38px;font-weight:600}
+.deroule{padding:8px 8px 16px 16px;gap:4px;overflow-y:auto}
+.item{height:36px;flex:none;display:flex;align-items:center;gap:8px;padding:0 10px;border-radius:var(--radius);white-space:nowrap;overflow:hidden}
+.item.sel{background:var(--raised)}
+.item .t{flex:1;overflow:hidden;text-overflow:ellipsis}
+.lib{background:var(--panel);border-radius:var(--radius-lg);margin:0 0 16px 8px;overflow:hidden}
+.tabs{display:flex;gap:4px;padding:8px 10px;flex:none}
+.tabs span{height:36px;display:flex;align-items:center;padding:0 18px;border-radius:var(--radius);color:var(--slate);font-weight:600}
+.tabs .on{background:var(--raised);color:var(--parchment)}
+.stage{padding:0 24px 16px;gap:14px}
+.air{border:3px solid var(--tally);border-radius:var(--radius-lg);overflow:hidden}
+.slide{aspect-ratio:16/9;width:100%;background:var(--screen);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 7%;container-type:inline-size}
+.slide p{font-size:4.5cqw;line-height:1.35}.slide small{font-size:2.5cqw;margin-top:3cqw;opacity:.75}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:16px}
+.next{border:1px solid var(--control-line);border-radius:var(--radius);overflow:hidden}
+.foot{display:flex;gap:12px;align-items:center;white-space:nowrap;font-size:12px;color:var(--slate)}
+/* Bible */
+.bible{display:grid;grid-template-columns:180px 170px minmax(0,1fr);gap:8px;padding:0 8px;overflow:hidden}
+.chap{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;align-content:start}
+.chap b{font-weight:400;height:34px;display:flex;align-items:center;justify-content:center;background:var(--raised);border-radius:6px}
+.chap b.on{background:var(--parchment);color:var(--ink)}
+.verse{display:flex;gap:10px;padding:7px 10px;border-radius:var(--radius)}.verse i{font-style:normal;width:20px;flex:none;color:var(--slate)}.verse.sel{background:var(--raised)}
+/* Cantiques : saisie | recueil */
+.hymns{display:grid;grid-template-columns:minmax(0,1fr) 264px;overflow:hidden}
+.form{padding:4px 12px 12px 16px;gap:10px;overflow:hidden}
+.form .field{height:36px}
+.parts{gap:8px;overflow-y:auto;scrollbar-width:thin}
+.part{border:1px solid var(--hairline);border-radius:var(--radius);padding:8px;flex:none}
+.part textarea{width:100%;height:64px;resize:none;margin-top:6px;background:var(--ink);color:var(--parchment);border:1px solid var(--control-line);border-radius:6px;padding:6px 10px;font:14px/20px var(--font)}
+.ico{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:1px solid var(--control-line);border-radius:6px}
+.book{border-left:1px solid var(--hairline);padding:4px 8px 8px;gap:4px;overflow:hidden}
+.tag{font-size:12px;line-height:16px;padding:0 6px;border-radius:4px;border:1px solid var(--control-line);color:var(--slate);flex:none}
+/* Paramètres : deux groupes titrés */
+.prefs{padding:4px 16px 16px;gap:12px;overflow-y:auto;scrollbar-width:thin}
+.group{border:1px solid var(--hairline);border-radius:var(--radius-lg);padding:14px;gap:12px;flex:none}
+.group h2{font-size:16px;line-height:22px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.cam{aspect-ratio:16/9;border-radius:6px;position:relative;background:linear-gradient(160deg,#e8edf2,#aab6c2)}
+.cam.dark{background:linear-gradient(160deg,#3a4250,#12151b)}
+.cam div{position:absolute;left:5%;right:5%;bottom:7%;background:rgba(0,0,0,.92);color:#fff;font-size:10px;line-height:14px;padding:6px 10px}
+.slider{gap:4px}.slider input{width:100%;accent-color:var(--parchment);height:20px}
+.thumb{width:128px;aspect-ratio:16/9;border-radius:6px;background:linear-gradient(135deg,#27364f,#0d1119);flex:none}
+.switch{width:40px;height:22px;border-radius:11px;background:var(--parchment);position:relative;flex:none}.switch:after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:var(--ink);top:3px;right:3px}
+@container console (max-width:1366px){
+  .app,.top{grid-template-columns:200px minmax(0,1fr) 456px}
+  .app{grid-template-rows:72px minmax(0,1fr)}
+  .brand{padding:0 16px}.meta{padding-right:16px}.meta .culte{display:none}
+  .stage{padding:0 16px 16px;gap:12px}.duo{grid-template-columns:minmax(0,1fr) 200px;gap:12px}
+  .bible{grid-template-columns:148px 140px minmax(0,1fr)}
+  .hymns{grid-template-columns:minmax(0,1fr) 232px}
+  .foot .lbl{display:none}
+  .deroule{padding-left:10px}.item{padding:0 8px;gap:4px}
+}
+@container console (max-height:760px){
+  .air{width:min(100%,calc(38cqh * 16 / 9));align-self:center}
+  .sortie{height:48px}.btn{height:40px}
+}
+@container console (max-width:1100px){
+  .app,.top{grid-template-columns:150px minmax(0,1fr) 340px}
+  .brand span{display:none}
+  .duo{grid-template-columns:1fr}.duo>div:first-child{display:none}.duo>div:last-child{padding-top:0!important}
+  .bible{grid-template-columns:136px 108px minmax(0,1fr)}.bible .item{font-size:13px}
+  .hymns{grid-template-columns:1fr}.book{display:none}
+  .two{grid-template-columns:1fr}.prefs .row{flex-wrap:wrap}
+  .foot{flex-wrap:wrap}
+}
+</style>
+<div class="wrap"><div class="app">
+<header class="top"><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="22" height="22"><rect x="3.5" y="7.5" width="25" height="17" rx="1.5" fill="none" stroke="var(--parchment)" stroke-width="3"/><circle cx="21.5" cy="18" r="3.5" fill="var(--beam)"/></svg><span>Projecteur</span></div>
+<div class="field search"><span class="grow">Une référence ou un titre…</span><kbd>/</kbd></div>
+<div class="meta"><div class="field val" style="height:48px">LSG ▾</div><span class="grow"></span><span class="mut culte">culte · 01:12</span><span class="clock">11:43</span></div></header>
+<aside class="col deroule"><div class="lab">Versets</div><div class="item sel b" style="box-shadow:inset 4px 0 var(--tally)"><span class="t">Jean 3.16 · LSG</span><span class="mut">1/2 ×</span></div><div class="item"><span class="t">Psaume 23 · LSG</span><span class="mut">×</span></div><div class="lab" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--control-line)">Cantiques</div><div class="item"><span class="t">À toi la gloire</span><span class="mut">×</span></div><div class="item"><span class="t">Abrite-moi</span><span class="mut">×</span></div></aside>
+<main class="col lib"><div class="tabs"><span class="">Bible</span><span class="on">Cantiques</span><span class="">Paramètres</span></div><div class="grow hymns"><div class="col form">
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:8px"><label class="col"><span class="lab">Titre</span><span class="field val">À toi la gloire</span></label><label class="col"><span class="lab">Numéro</span><span class="field val">12</span></label></div>
+<label class="col"><span class="lab">Auteur (jamais projeté)</span><span class="field val">Edmond Louis Budry, 1884</span></label>
+<div class="btn sm" style="justify-content:center;flex:none">Coller un chant entier</div>
+<div class="row"><span class="lab">Ordre</span><span class="tag">S1</span><span class="tag">R</span><span class="tag">S2</span><span class="tag">R</span></div>
+<div class="col grow parts"><div class="part"><div class="row"><span class="field val sm" style="height:28px">Strophe ▾</span><span class="mut">Strophe 1</span><span class="grow"></span><span class="ico">↑</span><span class="ico">↓</span><span class="ico">×</span></div><textarea>Texte de la strophe, une ligne par ligne projetée.&#10;Deuxième ligne d’exemple.</textarea></div><div class="part"><div class="row"><span class="field val sm" style="height:28px">Refrain ▾</span><span class="mut">Refrain</span><span class="grow"></span><span class="ico">↑</span><span class="ico">↓</span><span class="ico">×</span></div><textarea>Texte du refrain d’exemple.&#10;Deuxième ligne d’exemple.</textarea></div><div class="part"><div class="row"><span class="field val sm" style="height:28px">Strophe ▾</span><span class="mut">Strophe 2</span><span class="grow"></span><span class="ico">↑</span><span class="ico">↓</span><span class="ico">×</span></div><textarea>Texte de la deuxième strophe.</textarea></div></div>
+<div class="row"><span class="btn sm">+ Strophe</span><span class="btn sm">+ Refrain</span><span class="btn sm">+ Pont</span><span class="btn sm">+ Final</span></div>
+<div class="btn primary" style="justify-content:center;flex:none">Enregistrer le cantique</div></div>
+<div class="col book"><div class="row" style="height:28px"><span class="lab">Cantiques</span><span class="grow"></span><span class="mut">146</span></div><div class="field" style="height:36px;flex:none">Filtrer par titre ou numéro</div><div class="col grow" style="overflow:hidden"><div class="item"><span class="t">À celui qui est assis</span><span class="mut">✎</span></div><div class="item"><span class="t">À jamais tu seras</span><span class="mut">✎</span></div><div class="item"><span class="t">À l’Éternel soit toute la gloire</span><span class="tag">modifié</span><span class="mut">✎</span></div><div class="item"><span class="t">À la mention de ton nom</span><span class="mut">✎</span></div><div class="item"><span class="t">À toi soit la gloire</span><span class="mut">✎</span></div><div class="item sel b"><span class="t">À toi la gloire</span><span class="tag">modifié</span><span class="mut">✎</span></div><div class="item"><span class="t">Abrite-moi</span><span class="mut">✎</span></div><div class="item"><span class="t">Alléluia, tu es digne</span><span class="mut">✎</span></div><div class="item"><span class="t">Exemple ajouté</span><span class="tag">ajouté</span><span class="mut">✎</span></div><div class="item"><span class="t">Au nom de Jésus</span><span class="mut">✎</span></div><div class="item"><span class="t">Béni soit ton nom</span><span class="mut">✎</span></div><div class="item"><span class="t">Car tu es bon</span><span class="mut">✎</span></div><div class="item"><span class="t">Célébrons le Seigneur</span><span class="mut">✎</span></div><div class="item"><span class="t">Chantez à l’Éternel</span><span class="mut">✎</span></div><div class="item"><span class="t">Comme un cerf</span><span class="mut">✎</span></div><div class="item"><span class="t">Dans ta présence</span><span class="mut">✎</span></div></div></div></div></main>
+<section class="col stage">
+<div><div class="row" style="margin-bottom:8px"><span class="voyant live" style="width:10px;height:10px;margin:0 4px"></span><span class="b" style="font-size:20px">À l’antenne</span><span class="grow"></span><span class="mut">Jean 3.16 · LSG</span></div><div class="air"><div class="slide"><p>Car Dieu a tant aimé le monde qu’il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu’il ait la vie éternelle.</p><small>Jean 3.16 · LSG</small></div></div></div>
+<div class="duo"><div class="col"><div class="mut" style="margin-bottom:6px">Suivant · Jean 3.17</div><div class="next"><div class="slide"><p>Dieu, en effet, n’a pas envoyé son Fils dans le monde pour qu’il juge le monde, mais pour que le monde soit sauvé par lui.</p><small>Jean 3.17 · LSG</small></div></div></div>
+<div class="col" style="gap:8px;padding-top:26px"><button class="btn sortie" style="color:inherit;font-family:inherit;text-align:left"><span class="voyant live"></span><span class="nom">Salle<small>À l’antenne · couper</small></span><kbd>B</kbd></button><button class="btn sortie" style="color:inherit;font-family:inherit;text-align:left"><span class="voyant live"></span><span class="nom">Incrustation<small>À l’antenne · couper</small></span><kbd>N</kbd></button></div></div>
+<div class="grow"></div>
+<button class="btn" style="color:inherit;font-family:inherit;flex:none"><span class="grow" style="text-align:left">Tout couper</span><kbd>Maj+B</kbd></button>
+<div class="foot"><span>● Salle<span class="lbl"> branchée</span></span><span>● Incrustation<span class="lbl"> branchée</span></span><span class="grow"></span><span>Projeter sur…</span><span>Raccourcis <kbd>?</kbd></span></div>
+</section></div></div>

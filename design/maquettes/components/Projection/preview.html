@@ -1,0 +1,48 @@
+<!-- @dsCard group="4 · Projection" height=1100 width=960 -->
+<meta charset="utf-8"><style>@font-face{font-family:"Atkinson Hyperlegible Next";font-weight:400;src:url(../../fonts/atkinson-next-400.woff2) format("woff2")}@font-face{font-family:"Atkinson Hyperlegible Next";font-weight:600;src:url(../../fonts/atkinson-next-600.woff2) format("woff2")}
+:root{
+  color-scheme: dark;
+  --ink: #14161c;
+  --panel: #191c23;
+  --raised: #232731;
+  --hairline: #2a2e39;
+  --control-line: #6a7282;
+  --parchment: #e6e1d6;
+  --slate: #9ba3b0;
+  --indice: #8a92a1;
+  --tally: #c8483c;
+  --on-tally: #ffffff;
+  --alerte: #e8a33d;
+  --beam: #f2c265;
+  --screen: #000000;
+  --font: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --radius: 10px;
+  --radius-lg: 14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--parchment);font:14px/20px var(--font);font-variant-numeric:tabular-nums;overflow:hidden}
+:focus-visible{outline:2px solid var(--parchment);outline-offset:2px}
+.col{display:flex;flex-direction:column;min-width:0;min-height:0}
+.row{display:flex;align-items:center;gap:8px;min-width:0}
+.grow{flex:1;min-width:0;min-height:0}
+.mut{color:var(--slate)}.b{font-weight:600}
+.lab{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+.field,.btn{border:1px solid var(--control-line);background:var(--raised);border-radius:var(--radius);display:flex;align-items:center;gap:10px;padding:0 12px;white-space:nowrap}
+.field{color:var(--indice);overflow:hidden}.field.val{color:var(--parchment)}
+.btn{font-weight:600;font-size:16px;height:44px}
+.btn.sm{height:32px;font-size:14px}
+.btn.primary{background:var(--parchment);border-color:var(--parchment);color:var(--ink)}
+kbd{font:600 12px/16px var(--font);border:1px solid var(--control-line);border-radius:4px;padding:0 5px;color:var(--slate)}
+/* Voyant de sortie : seul élément coloré du bouton */
+.voyant{width:14px;height:14px;border-radius:50%;flex:none;border:2px solid var(--control-line)}
+.voyant.pret{background:var(--slate);border-color:var(--slate)}
+.voyant.live{background:var(--tally);border-color:var(--tally);box-shadow:0 0 0 4px rgba(200,72,60,.35),0 0 12px 2px rgba(200,72,60,.6)}
+.sortie{height:56px}.sortie .nom{display:flex;flex-direction:column;flex:1;line-height:18px}
+.sortie .nom small{font-size:12px;line-height:16px;font-weight:400;color:var(--slate)}
+.screen{width:960px;aspect-ratio:16/9;container-type:inline-size;background:#000;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff}
+.screen .bg{position:absolute;inset:0;background:linear-gradient(135deg,#27364f,#0d1119);opacity:.4}
+.screen p,.screen small{position:relative}.screen p{padding:0 8cqw;line-height:1.35;font-weight:400}
+.screen small{font-size:1.6cqw;opacity:.75;margin-top:2cqw}
+.court p{font-size:4.6cqw}.long p{font-size:2.9cqw;line-height:1.4}.long{padding-bottom:5cqw}
+.ticker{position:absolute;left:0;right:0;bottom:0;height:5cqw;border-top:.25cqw solid var(--tally);background:var(--panel);display:flex;align-items:center;padding:0 2cqw;font-size:2cqw;white-space:nowrap}</style>
+<div class="col" style="gap:20px"><div class="screen court"><p>Jésus pleura.</p><small>Jean 11.35 · LSG</small></div><div class="screen long"><div class="bg"></div><p>Nous venons devant toi ce matin<br>Le cœur ouvert, les mains levées<br>Ta fidélité nous a gardés<br>Ta bonté nous a relevés<br>Reçois le chant de ton peuple<br>Reçois la louange de nos voix<br>Que toute la maison se lève<br>Que toute bouche dise merci<br>Aujourd’hui et pour toujours<br>Nous marcherons dans ta lumière</p><small>Cantique d’exemple · Strophe 1</small><div class="ticker">Réunion de prière jeudi à 18 h · Répétition samedi à 14 h</div></div></div>
