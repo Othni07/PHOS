@@ -31,22 +31,22 @@ la projection et l'incrustation.
 Rien à adapter dans le code, mais quatre points diffèrent :
 
 - Au premier usage, si le double-clic ne fait rien : `chmod +x Demarrer.command`.
-- Si le serveur s'arrête en parlant de *native binding* ou de module
+- Si le serveur s'arrête en parlant de _native binding_ ou de module
   introuvable : `npm run reinstall`. Fermez d'abord la fenêtre du serveur —
   tant qu'il tourne, le binaire natif est verrouillé et la réinstallation
   échoue.
-- **Chrome, pas Safari.** Safari n'implémente pas l'API *Window Management* :
+- **Chrome, pas Safari.** Safari n'implémente pas l'API _Window Management_ :
   le bouton « Projeter sur… » ne trouverait aucun écran. Le lanceur ouvre Chrome
   quand il est là.
 - Le plein écran est **Ctrl + Cmd + F**, pas `F11`.
 - Les six versions sous droits ne sont pas dans le dépôt : un clone frais n'en
   propose que deux. Voir `public/data/SOURCES.md`.
 
-| Page | Adresse | Rôle |
-| ---- | ------- | ---- |
-| Régie | <http://localhost:5173/console> | La seule à piloter |
-| Projection | <http://localhost:5173/projection> | Sortie vidéoprojecteur |
-| Overlay | <http://localhost:5173/overlay> | Source Navigateur d'OBS |
+| Page       | Adresse                            | Rôle                    |
+| ---------- | ---------------------------------- | ----------------------- |
+| Régie      | <http://localhost:5173/console>    | La seule à piloter      |
+| Projection | <http://localhost:5173/projection> | Sortie vidéoprojecteur  |
+| Overlay    | <http://localhost:5173/overlay>    | Source Navigateur d'OBS |
 
 Le port est figé : l'URL saisie dans OBS ne doit jamais changer.
 
@@ -54,24 +54,24 @@ Le port est figé : l'URL saisie dans OBS ne doit jamais changer.
 
 Tapez une référence ou un titre, `Entrée` projette.
 
-| Saisie | Résultat |
-| ------ | -------- |
-| `jn 3:16` · `jean 3.16` · `43 3:16` | Jean 3.16 |
-| `Ps 23` | le psaume entier, une diapositive par verset |
-| `1 co 13:4-7` | la plage demandée |
-| `marchons` | le cantique par son titre |
+| Saisie                              | Résultat                                     |
+| ----------------------------------- | -------------------------------------------- |
+| `jn 3:16` · `jean 3.16` · `43 3:16` | Jean 3.16                                    |
+| `Ps 23`                             | le psaume entier, une diapositive par verset |
+| `1 co 13:4-7`                       | la plage demandée                            |
+| `marchons`                          | le cantique par son titre                    |
 
 Accents, casse et séparateurs sont indifférents.
 
-| Touche | Effet |
-| ------ | ----- |
-| `→` `Espace` `PageDown` | diapositive suivante |
-| `←` `PageUp` | précédente |
-| `B` | écran noir de la salle |
-| `N` | écran noir de l'incrustation OBS |
-| `Maj+B` | tout couper, ou tout rétablir |
-| `/` | retour à la recherche |
-| `?` | la carte des raccourcis |
+| Touche                  | Effet                            |
+| ----------------------- | -------------------------------- |
+| `→` `Espace` `PageDown` | diapositive suivante             |
+| `←` `PageUp`            | précédente                       |
+| `B`                     | écran noir de la salle           |
+| `N`                     | écran noir de l'incrustation OBS |
+| `Maj+B`                 | tout couper, ou tout rétablir    |
+| `/`                     | retour à la recherche            |
+| `?`                     | la carte des raccourcis          |
 
 Les deux écrans noirs sont **indépendants** : couper la salle n'éteint pas
 l'incrustation, et inversement. `Maj+B` agit sur les deux à la fois, pour le
@@ -112,11 +112,11 @@ L'onglet Cantiques présente **tous** les cantiques de l'application — le recu
 livré et ceux saisis en régie — avec leur nombre et un filtre par titre ou par
 numéro. Chaque ligne porte un crayon qui la charge dans le formulaire.
 
-| Étiquette | Ce que c'est | Ce qu'on peut faire |
-| --------- | ------------ | ------------------- |
-| *(aucune)* | cantique du recueil livré, intact | le modifier |
-| `modifié` | cantique du recueil dont les paroles ont été corrigées | le remodifier, ou `↺` rétablir l'original |
-| `ajouté` | cantique saisi en régie | le modifier, ou `×` le supprimer |
+| Étiquette  | Ce que c'est                                           | Ce qu'on peut faire                       |
+| ---------- | ------------------------------------------------------ | ----------------------------------------- |
+| _(aucune)_ | cantique du recueil livré, intact                      | le modifier                               |
+| `modifié`  | cantique du recueil dont les paroles ont été corrigées | le remodifier, ou `↺` rétablir l'original |
+| `ajouté`   | cantique saisi en régie                                | le modifier, ou `×` le supprimer          |
 
 Modifier un cantique du recueil n'écrase pas le fichier livré : la version
 corrigée est enregistrée à côté et prend sa place. Rétablir efface cette copie,
@@ -132,8 +132,8 @@ déroulé **sans rien renvoyer à l'antenne**. Annuler la suppression d'une imag
 la remet en revanche à l'écran si elle y était : ici l'image est l'objet même du
 réglage, la rendre sans la réafficher ne serait qu'une demi-annulation. Les corrections vivent dans le navigateur. **« Exporter mes cantiques »** est
 la seule sauvegarde en phase 1, et une ligne sous les boutons dit où vous en
-êtes : *jamais exporté*, *exporté le …*, ou *modifications non exportées
-depuis …*. La comparaison porte sur une empreinte du contenu, pas sur un
+êtes : _jamais exporté_, _exporté le …_, ou _modifications non exportées
+depuis …_. La comparaison porte sur une empreinte du contenu, pas sur un
 décompte : une correction de paroles la déclenche aussi.
 
 Ce qui apparaît sous le texte projeté : la référence d'un verset, toujours ;
@@ -174,25 +174,31 @@ même navigateur — et par un relais WebSocket, seul capable d'atteindre le
 Chromium embarqué d'OBS. Le dernier état est rejoué à chaque connexion : une
 source recréée en plein culte retrouve l'affichage seule.
 
+**La salle emprunte les deux canaux elle aussi.** Le vidéoprojecteur peut donc
+être piloté depuis une autre machine que la régie : ouvrez
+<http://adresse-de-la-régie:5173/projection> sur le poste relié au
+vidéoprojecteur. Le voyant « salle branchée » s'allume comme pour un onglet
+voisin.
+
 ## Données
 
-| Fichier | Contenu | Statut |
-| ------- | ------- | ------ |
-| `public/data/bible-lsg.json` | Louis Segond 1910 | Domaine public |
-| `public/data/bible-darby.json` | Darby | Domaine public |
-| `public/data/cantiques.json` | Recueil CMR, 146 cantiques | Voir SOURCES.md |
+| Fichier                        | Contenu                    | Statut          |
+| ------------------------------ | -------------------------- | --------------- |
+| `public/data/bible-lsg.json`   | Louis Segond 1910          | Domaine public  |
+| `public/data/bible-darby.json` | Darby                      | Domaine public  |
+| `public/data/cantiques.json`   | Recueil CMR, 146 cantiques | Voir SOURCES.md |
 
 Voir `public/data/SOURCES.md` pour la provenance et les versions écartées, et
 `public/data/CANTIQUES.md` pour ajouter des cantiques.
 
 ## Documents du projet
 
-| Fichier | Rôle |
-| ------- | ---- |
-| `ReadMe.pdf` | Document de passation d'origine, §1 à §15. Archive, jamais modifié. |
-| `DECISIONS.md` | Décisions prises depuis, et pistes en cours. C'est la suite vivante. |
-| `public/data/SOURCES.md` | Provenance des textes bibliques, versions écartées. |
-| `public/data/CANTIQUES.md` | Format du recueil et ajout de cantiques. |
+| Fichier                    | Rôle                                                                 |
+| -------------------------- | -------------------------------------------------------------------- |
+| `ReadMe.pdf`               | Document de passation d'origine, §1 à §15. Archive, jamais modifié.  |
+| `DECISIONS.md`             | Décisions prises depuis, et pistes en cours. C'est la suite vivante. |
+| `public/data/SOURCES.md`   | Provenance des textes bibliques, versions écartées.                  |
+| `public/data/CANTIQUES.md` | Format du recueil et ajout de cantiques.                             |
 
 ## Architecture
 
@@ -218,7 +224,7 @@ vivent dans `localStorage`, ce sont des préférences.
 
 ```
 npm run dev       # serveur
-npm test          # 46 tests
+npm test          # 84 tests
 npm run lint
 npm run build
 ```

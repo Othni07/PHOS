@@ -77,10 +77,10 @@ Deux canaux de synchronisation :
   `scripts/obs-relay.ts`. Permet à l'incrustation de tourner sur une autre
   machine qu'OBS.
 
-**Asymétrie à connaître** : `ProjectionPage` n'utilise **que** le
-`BroadcastChannel` ; `OverlayPage` utilise les deux. La salle doit donc
-aujourd'hui être un onglet du même navigateur que la régie. Corriger cela est
-la première ligne du reste à faire (§8).
+Les trois pages empruntent les deux canaux. La salle et l'incrustation
+peuvent donc tourner sur une autre machine que la régie, et chacune signale sa
+présence par un battement portant sa `sortie` — voir `src/shared/battement.ts`
+et la note sur le marqueur légataire, qui ne peut pas être renommé.
 
 ### Le point le plus inhabituel : les unités de conteneur
 

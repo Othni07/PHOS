@@ -38,10 +38,11 @@ export function obsRelay(): Plugin {
         ws.on("message", (data) => {
           const texte = data.toString();
           // Deux natures de messages passent ici : l'état publié par la régie,
-          // et le battement par lequel l'incrustation signale sa présence.
-          // Le battement est relayé tel quel et n'écrase jamais l'état
-          // mémorisé, sans quoi une source OBS qui se reconnecte recevrait un
-          // battement en guise de verset.
+          // et le battement par lequel une sortie — salle ou incrustation —
+          // signale sa présence. Le battement est relayé tel quel et n'écrase
+          // jamais l'état mémorisé, sans quoi une source OBS qui se reconnecte
+          // recevrait un battement en guise de verset. Le relais ne lit pas de
+          // quelle sortie il vient : c'est l'affaire de la régie.
           const estBattement = texte.includes('"__projecteur"');
           if (!estBattement) last = texte;
 

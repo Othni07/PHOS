@@ -1,3 +1,4 @@
+import { battement, lireBattement, type Sortie } from "./battement.ts";
 import type { ShowState } from "../types.ts";
 
 /**
@@ -14,25 +15,14 @@ const RETRY_MS = 1000;
 export interface Relay {
   /** Publie l'état. Conservé si la liaison est coupée, envoyé au retour. */
   send(state: ShowState): void;
-  /** Signale que cette page est une incrustation vivante. */
-  sendAlive(): void;
+  /** Signale que cette page est une sortie vivante. */
+  sendAlive(sortie: Sortie): void;
   close(): void;
-}
-
-/**
- * Battement par lequel l'incrustation signale sa présence. Compter les
- * connexions du serveur s'était révélé trompeur — une connexion peut survivre
- * à la page qui l'a ouverte. Un battement, lui, s'arrête avec elle.
- */
-const BATTEMENT = { __projecteur: "overlay-alive" } as const;
-
-interface Service {
-  __projecteur: "overlay-alive";
 }
 
 export function connectRelay(
   onState: ((state: ShowState) => void) | null,
-  onOverlayAlive?: () => void,
+  onAlive?: (sortie: Sortie) => void,
 ): Relay {
   let socket: WebSocket | null = null;
   let retry: number | undefined;
@@ -54,11 +44,12 @@ export function connectRelay(
 
     next.addEventListener("message", (event: MessageEvent<string>) => {
       try {
-        const recu = JSON.parse(event.data) as ShowState | Service;
+        const recu: unknown = JSON.parse(event.data);
         // Un message de service n'est jamais un état : le confondre avec un
         // ShowState viderait l'écran de la salle.
-        if ((recu as Service).__projecteur === "overlay-alive") {
-          onOverlayAlive?.();
+        const sortie = lireBattement(recu);
+        if (sortie !== null) {
+          onAlive?.(sortie);
           return;
         }
         onState?.(recu as ShowState);
@@ -78,9 +69,9 @@ export function connectRelay(
   open();
 
   return {
-    sendAlive() {
+    sendAlive(sortie) {
       if (socket?.readyState === WebSocket.OPEN) {
-        socket.send(JSON.stringify(BATTEMENT));
+        socket.send(JSON.stringify(battement(sortie)));
       }
     },
     send(state) {

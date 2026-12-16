@@ -209,7 +209,11 @@ export function ConsolePage() {
   // Second canal, vers la source Navigateur d'OBS : elle tourne dans un
   // Chromium distinct et ne reçoit pas le BroadcastChannel.
   useEffect(() => {
-    const relay = connectRelay(null, () => setOverlayVuA(Date.now()));
+    const relay = connectRelay(null, (sortie) => {
+      const vuA = Date.now();
+      if (sortie === "salle") setSalleVueA(vuA);
+      else setOverlayVuA(vuA);
+    });
     relayRef.current = relay;
     return () => {
       relay.close();

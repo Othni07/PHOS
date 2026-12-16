@@ -39,8 +39,11 @@ export function OverlayPage() {
     // La régie allume un voyant « incrustation » : il ne doit tenir que tant
     // que cette page existe. Un battement s'éteint avec elle, là où une
     // connexion peut lui survivre.
-    relay.sendAlive();
-    const battement = window.setInterval(() => relay.sendAlive(), ALIVE_MS);
+    relay.sendAlive("incrustation");
+    const battement = window.setInterval(
+      () => relay.sendAlive("incrustation"),
+      ALIVE_MS,
+    );
 
     return () => {
       window.clearInterval(battement);

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Output } from "../shared/Output";
 import "../shared/Output.css";
+import { connectRelay } from "../shared/relay.ts";
 import {
   ALIVE_MS,
   createShowBus,
@@ -43,6 +44,34 @@ export function ProjectionPage() {
       window.clearInterval(battement);
       unsubscribe();
       bus.close();
+    };
+  }, []);
+
+  // Le BroadcastChannel ne relie que des onglets d'un même navigateur : une
+  // salle ouverte dans un autre navigateur ne recevrait jamais rien. Le relais
+  // porte le même ShowState, comme pour l'overlay, et rejoue le dernier état à
+  // la connexion. Recevoir deux fois le même état ne rejoue aucun fondu : la
+  // diapositive est identifiée par son contenu, pas par l'objet reçu.
+  useEffect(() => {
+    const relay = connectRelay((incoming) =>
+      setState(reviveShowState(incoming)),
+    );
+
+    // Le battement passe par les deux canaux. Une salle ouverte hors du
+    // navigateur de la régie recevait bien le texte, mais son voyant restait
+    // éteint : l'opérateur ne pouvait pas distinguer un vidéoprojecteur
+    // branché d'un vidéoprojecteur mort, et c'est précisément ce que le voyant
+    // existe pour dire. Le doublon est sans effet quand les deux canaux
+    // portent — la régie ne retient qu'une date.
+    relay.sendAlive("salle");
+    const battement = window.setInterval(
+      () => relay.sendAlive("salle"),
+      ALIVE_MS,
+    );
+
+    return () => {
+      window.clearInterval(battement);
+      relay.close();
     };
   }, []);
 
