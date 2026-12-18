@@ -217,16 +217,24 @@ export function ConsolePage() {
         else setOverlayVuA(vuA);
         return;
       }
-      // Une salle distante réclame une image de fond : seule cette machine
-      // les détient. Une réponse part même quand l'image est introuvable,
-      // pour que la salle cesse d'attendre au lieu de retenter en vain.
+      // Une salle distante réclame une image de fond : elle vit dans le
+      // stockage de la régie qui l'a importée.
+      //
+      // On ne répond QUE si on l'a. Une première version répondait aussi par
+      // la négative, pour que la salle cesse d'attendre — mais rien n'interdit
+      // deux régies ouvertes en même temps, et mesuré en conditions réelles,
+      // celle qui n'avait pas l'image répondait la première : son « je ne l'ai
+      // pas » était pris pour la réponse, et l'image qui suivait d'une
+      // milliseconde était jetée. La salle restait au noir sans rien dire.
+      // Le silence est la bonne réponse : la salle se lasse d'elle-même.
       if (service.quoi === "image-demande") {
         void loadBackgrounds().then((images) => {
           const trouvee = images.find((image) => image.id === service.id);
+          if (!trouvee) return;
           relayRef.current?.sendService({
             quoi: "image-reponse",
             id: service.id,
-            dataUrl: trouvee?.dataUrl ?? null,
+            dataUrl: trouvee.dataUrl,
           });
         });
       }
