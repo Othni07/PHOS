@@ -41,3 +41,6 @@ public/data/bible-*.json
 public/data/cantiques-ajouts.json
 design/captures/
 design/maquettes/fonts/
+
+# Rapport régénérable en une seconde par scripts/refrains.py
+refrains.md
