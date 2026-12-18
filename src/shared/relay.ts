@@ -1,4 +1,4 @@
-import { battement, lireBattement, type Sortie } from "./battement.ts";
+import { encoderService, lireService, type Service, type Sortie } from "./service.ts";
 import type { ShowState } from "../types.ts";
 
 /**
@@ -17,12 +17,24 @@ export interface Relay {
   send(state: ShowState): void;
   /** Signale que cette page est une sortie vivante. */
   sendAlive(sortie: Sortie): void;
+  /** Envoie un message de service. Perdu si la liaison est coupée — une
+   *  demande d'image se repose d'elle-même au retour. */
+  sendService(service: Service): void;
   close(): void;
+}
+
+/**
+ * Jeton d'accès, repris de l'adresse de la page. Une sortie ouverte sur un
+ * autre poste est lancée avec « ?jeton=… » ; depuis cette machine, le relais
+ * n'en demande pas et le paramètre est absent.
+ */
+function jetonDeLaPage(): string | null {
+  return new URLSearchParams(window.location.search).get("jeton");
 }
 
 export function connectRelay(
   onState: ((state: ShowState) => void) | null,
-  onAlive?: (sortie: Sortie) => void,
+  onService?: (service: Service) => void,
 ): Relay {
   let socket: WebSocket | null = null;
   let retry: number | undefined;
@@ -32,7 +44,9 @@ export function connectRelay(
   function open() {
     if (closed) return;
     const scheme = window.location.protocol === "https:" ? "wss:" : "ws:";
-    const next = new WebSocket(`${scheme}//${window.location.host}${PATH}`);
+    const jeton = jetonDeLaPage();
+    const query = jeton === null ? "" : `?jeton=${encodeURIComponent(jeton)}`;
+    const next = new WebSocket(`${scheme}//${window.location.host}${PATH}${query}`);
     socket = next;
 
     next.addEventListener("open", () => {
@@ -47,9 +61,9 @@ export function connectRelay(
         const recu: unknown = JSON.parse(event.data);
         // Un message de service n'est jamais un état : le confondre avec un
         // ShowState viderait l'écran de la salle.
-        const sortie = lireBattement(recu);
-        if (sortie !== null) {
-          onAlive?.(sortie);
+        const service = lireService(recu);
+        if (service !== null) {
+          onService?.(service);
           return;
         }
         onState?.(recu as ShowState);
@@ -70,8 +84,11 @@ export function connectRelay(
 
   return {
     sendAlive(sortie) {
+      this.sendService({ quoi: "battement", sortie });
+    },
+    sendService(service) {
       if (socket?.readyState === WebSocket.OPEN) {
-        socket.send(JSON.stringify(battement(sortie)));
+        socket.send(JSON.stringify(encoderService(service)));
       }
     },
     send(state) {

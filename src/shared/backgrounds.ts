@@ -10,6 +10,11 @@
  * La fenêtre de projection lit ces images directement, sans passer par le
  * canal d'état : envoyer une image entière à chaque changement de verset
  * serait absurde. Seul son identifiant voyage.
+ *
+ * Conséquence pour une salle ouverte sur un autre poste : elle reçoit un
+ * identifiant qui ne désigne rien chez elle, et resterait sur fond noir. Elle
+ * pose donc un fournisseur distant, qui va réclamer l'image à la régie par le
+ * relais — une fois, au premier besoin, et non à chaque verset.
  */
 
 import { platform } from "../platform";
@@ -25,6 +30,27 @@ export interface BackgroundImage {
   name: string;
   /** Image encodée en JPEG, prête à poser en CSS. */
   dataUrl: string;
+}
+
+/**
+ * Recours quand l'image n'est pas dans le stockage de cette machine. Posé par
+ * la page de projection ; nul partout ailleurs, et notamment dans la console,
+ * qui est toujours celle qui détient les images.
+ */
+type FournisseurDistant = (id: string) => Promise<string | null>;
+
+let distant: FournisseurDistant | null = null;
+
+export function poserFournisseurDistant(f: FournisseurDistant | null): void {
+  distant = f;
+}
+
+/** L'image, d'où qu'elle vienne. Rend null si personne ne l'a. */
+export async function trouverImage(id: string): Promise<string | null> {
+  const images = await loadBackgrounds();
+  const locale = images.find((image) => image.id === id);
+  if (locale) return locale.dataUrl;
+  return distant ? await distant(id) : null;
 }
 
 export async function loadBackgrounds(): Promise<BackgroundImage[]> {

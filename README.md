@@ -174,11 +174,31 @@ même navigateur — et par un relais WebSocket, seul capable d'atteindre le
 Chromium embarqué d'OBS. Le dernier état est rejoué à chaque connexion : une
 source recréée en plein culte retrouve l'affichage seule.
 
-**La salle emprunte les deux canaux elle aussi.** Le vidéoprojecteur peut donc
-être piloté depuis une autre machine que la régie : ouvrez
-<http://adresse-de-la-régie:5173/projection> sur le poste relié au
-vidéoprojecteur. Le voyant « salle branchée » s'allume comme pour un onglet
-voisin.
+## La salle sur un autre poste
+
+Le vidéoprojecteur peut être relié à un autre ordinateur que celui de la
+régie. Trois choses à savoir.
+
+**Le serveur doit être lancé autrement.** `npm run dev` n'écoute que la
+machine ; `npm run dev:reseau` l'ouvre au réseau local. Le défaut est
+volontaire : un serveur de développement sur le Wi-Fi d'une église n'a pas à
+être la norme.
+
+**L'adresse se lit dans la régie**, onglet Paramètres, sous « Salle sur un
+autre poste ». Elle porte un jeton tiré au démarrage du serveur, sans lequel
+le relais refuse toute connexion venue d'ailleurs que de cette machine. Sans
+ce garde-fou, n'importe qui sur le même réseau pourrait envoyer ce qu'il veut
+sur l'écran de l'assemblée. Le jeton change à chaque démarrage : il n'y a rien
+à retenir, et une adresse notée la semaine dernière cesse de fonctionner
+d'elle-même.
+
+**Le fond d'image suit.** Les images vivent dans le navigateur qui les a
+importées ; une salle distante les réclame à la régie au premier besoin. Un
+fond noir persistant signifie que la régie ne trouve pas l'image, pas que la
+liaison est coupée — le voyant « salle branchée » dit l'état de la liaison.
+
+Ce n'est pas un chiffrement : le jeton circule en clair sur le réseau local.
+Il écarte le curieux, pas un attaquant décidé.
 
 ## Données
 
@@ -223,8 +243,9 @@ vivent dans `localStorage`, ce sont des préférences.
 ## Développement
 
 ```
-npm run dev       # serveur
-npm test          # 84 tests
+npm run dev          # serveur, cette machine seulement
+npm run dev:reseau   # serveur ouvert au réseau local
+npm test             # 87 tests
 npm run lint
 npm run build
 ```

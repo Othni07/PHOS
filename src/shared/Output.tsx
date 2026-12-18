@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { ShowState } from "../types";
 import { useAjustement } from "./ajustement.ts";
 import { appearanceVars } from "./appearance.ts";
-import { loadBackgrounds } from "./backgrounds.ts";
+import { trouverImage } from "./backgrounds.ts";
 import { projectionVars } from "./settings.ts";
 import "./Output.css";
 
@@ -33,10 +33,12 @@ function useBackgroundImage(imageId: string | null): string | null {
       return;
     }
     let cancelled = false;
-    void loadBackgrounds().then((images) => {
-      const found = images.find((image) => image.id === imageId);
-      if (found) cache.set(found.id, found.dataUrl);
-      if (!cancelled) setUrl(found?.dataUrl ?? null);
+    // Une image introuvable n'est pas mise en cache : sur une salle distante,
+    // la régie peut n'avoir pas encore répondu, et figer l'échec condamnerait
+    // le fond jusqu'au prochain changement de réglage.
+    void trouverImage(imageId).then((dataUrl) => {
+      if (dataUrl) cache.set(imageId, dataUrl);
+      if (!cancelled) setUrl(dataUrl);
     });
     return () => {
       cancelled = true;

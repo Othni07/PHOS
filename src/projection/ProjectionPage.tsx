@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Output } from "../shared/Output";
 import "../shared/Output.css";
+import { poserFournisseurDistant } from "../shared/backgrounds.ts";
 import { connectRelay } from "../shared/relay.ts";
 import {
   ALIVE_MS,
@@ -53,8 +54,21 @@ export function ProjectionPage() {
   // la connexion. Recevoir deux fois le même état ne rejoue aucun fondu : la
   // diapositive est identifiée par son contenu, pas par l'objet reçu.
   useEffect(() => {
-    const relay = connectRelay((incoming) =>
-      setState(reviveShowState(incoming)),
+    // Les images de fond vivent dans le stockage de la machine qui les a
+    // importées : sur un autre poste, l'identifiant reçu dans l'état ne
+    // désigne rien et la salle resterait sur fond noir. Elle les réclame donc
+    // à la régie, qui est toujours celle qui les détient.
+    const attentes = new Map<string, (url: string | null) => void>();
+
+    const relay = connectRelay(
+      (incoming) => setState(reviveShowState(incoming)),
+      (service) => {
+        if (service.quoi !== "image-reponse") return;
+        const resoudre = attentes.get(service.id);
+        if (!resoudre) return;
+        attentes.delete(service.id);
+        resoudre(service.dataUrl);
+      },
     );
 
     // Le battement passe par les deux canaux. Une salle ouverte hors du
@@ -69,8 +83,35 @@ export function ProjectionPage() {
       ALIVE_MS,
     );
 
+    // La demande se répète quelques fois avant d'abandonner. Au démarrage, la
+    // page s'affiche avant que le relais ne soit établi : une seule tentative
+    // laisserait un fond noir jusqu'au prochain changement de réglage, et
+    // l'opérateur n'aurait aucun moyen de comprendre pourquoi.
+    const relances: number[] = [];
+    poserFournisseurDistant(
+      (id) =>
+        new Promise((resolve) => {
+          attentes.set(id, resolve);
+          let restantes = 4;
+          const demander = () => {
+            if (!attentes.has(id)) return;
+            if (restantes-- === 0) {
+              attentes.delete(id);
+              resolve(null);
+              return;
+            }
+            relay.sendService({ quoi: "image-demande", id });
+            relances.push(window.setTimeout(demander, 1500));
+          };
+          demander();
+        }),
+    );
+
     return () => {
       window.clearInterval(battement);
+      for (const t of relances) window.clearTimeout(t);
+      poserFournisseurDistant(null);
+      attentes.clear();
       relay.close();
     };
   }, []);

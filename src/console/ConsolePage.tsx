@@ -11,6 +11,7 @@ import { Output } from "../shared/Output";
 import "../shared/Output.css";
 import type { OverlayAppearance } from "../shared/appearance.ts";
 import type { ProjectionBackground, Ticker } from "../shared/settings.ts";
+import { loadBackgrounds } from "../shared/backgrounds.ts";
 import { connectRelay, type Relay } from "../shared/relay.ts";
 import { ALIVE_MS, createShowBus, loadPersistedState } from "../shared/showBus";
 import type { Item, ShowState, SlideKind } from "../types";
@@ -209,10 +210,26 @@ export function ConsolePage() {
   // Second canal, vers la source Navigateur d'OBS : elle tourne dans un
   // Chromium distinct et ne reçoit pas le BroadcastChannel.
   useEffect(() => {
-    const relay = connectRelay(null, (sortie) => {
-      const vuA = Date.now();
-      if (sortie === "salle") setSalleVueA(vuA);
-      else setOverlayVuA(vuA);
+    const relay = connectRelay(null, (service) => {
+      if (service.quoi === "battement") {
+        const vuA = Date.now();
+        if (service.sortie === "salle") setSalleVueA(vuA);
+        else setOverlayVuA(vuA);
+        return;
+      }
+      // Une salle distante réclame une image de fond : seule cette machine
+      // les détient. Une réponse part même quand l'image est introuvable,
+      // pour que la salle cesse d'attendre au lieu de retenter en vain.
+      if (service.quoi === "image-demande") {
+        void loadBackgrounds().then((images) => {
+          const trouvee = images.find((image) => image.id === service.id);
+          relayRef.current?.sendService({
+            quoi: "image-reponse",
+            id: service.id,
+            dataUrl: trouvee?.dataUrl ?? null,
+          });
+        });
+      }
     });
     relayRef.current = relay;
     return () => {

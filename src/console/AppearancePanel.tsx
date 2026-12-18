@@ -13,6 +13,7 @@ import { OverlayBand } from "../shared/OverlayBand.tsx";
 import type { ProjectionBackground, Ticker } from "../shared/settings.ts";
 import type { ShowState } from "../types";
 import { ProjectionSettings } from "./ProjectionSettings.tsx";
+import { SalleDistante } from "./SalleDistante.tsx";
 import "./AppearancePanel.css";
 
 interface AppearancePanelProps {
@@ -176,6 +177,8 @@ export function AppearancePanel({
           n'est pas visible ».
         </p>
       </div>
+
+      <SalleDistante />
 
       <ProjectionSettings
         background={state.background}
