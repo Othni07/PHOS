@@ -44,3 +44,8 @@ design/maquettes/fonts/
 
 # Rapport régénérable en une seconde par scripts/refrains.py
 refrains.md
+
+# Export de « Mes cantiques » : des chants hors des 146 autorisés.
+# Le dépôt est public — voir public/data/CANTIQUES.md.
+mes-cantiques.json
+*cantiques-export*.json
