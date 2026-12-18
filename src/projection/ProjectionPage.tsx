@@ -64,6 +64,10 @@ export function ProjectionPage() {
       (incoming) => setState(reviveShowState(incoming)),
       (service) => {
         if (service.quoi !== "image-reponse") return;
+        // Une réponse vide ne tranche rien : elle dit seulement que cette
+        // régie-là n'a pas l'image, et une autre peut l'avoir. Seule une
+        // image met fin à l'attente ; l'absence est tranchée par le délai.
+        if (service.dataUrl === null) return;
         const resoudre = attentes.get(service.id);
         if (!resoudre) return;
         attentes.delete(service.id);
