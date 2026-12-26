@@ -145,8 +145,15 @@ const second = spawn(exe, [], { stdio: "ignore" });
 await new Promise((r) => second.on("exit", r));
 etape("un second lancement s'efface devant le premier");
 
-await regie.close();
-await new Promise((r) => (app.processus.exitCode === null ? app.processus.on("exit", r) : r()));
+// Le vrai message de la croix, envoyé à la fenêtre : fermer la page par le
+// port d'essai laisserait la fenêtre debout.
+powershell(`Add-Type -Name F -Namespace E -MemberDefinition '
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindowW(string c, string t);
+    [DllImport("user32.dll")] public static extern bool PostMessageW(IntPtr f, uint m, IntPtr w, IntPtr l);'
+  $f = [E.F]::FindWindowW([NullString]::Value, 'Projecteur')
+  if (-not [E.F]::PostMessageW($f, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero)) { exit 1 }`);
+for (let i = 0; i < 40 && app.processus.exitCode === null; i += 1) await pause(250);
+assert.equal(app.processus.exitCode, 0, "l'application ne s'est pas arrêtée");
 etape("fermer la régie ferme l'application");
 
 app = await lancer();
