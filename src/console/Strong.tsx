@@ -41,8 +41,9 @@ export function Strong({ data, bookId, chapter, verses }: StrongProps) {
             <>
               <span className="strong__mot">{entree[0]}</span> <em>{entree[1]}</em> ·{" "}
               {choisi}
-              <p className="strong__sens" lang={lexique?.langue}>
+              <p className="strong__sens" lang={entree[3]}>
                 {entree[2]}
+                {entree[3] && <span className="strong__attente"> (pas encore traduit)</span>}
               </p>
             </>
           ) : erreur ? (

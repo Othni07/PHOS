@@ -88,6 +88,15 @@ de James Strong (1890, 1894), du domaine public, dans l'édition numérique
 d'Open Scriptures sous **CC BY-SA**. Il se diffuse donc avec le code, à
 condition de citer la source et de garder la même licence pour ce fichier.
 
+La traduction française est faite par Claude, par lots, dans
+`scripts/lexique-fr/`. Quelques entrées grecques de la source ont perdu le début
+de leur définition (θεός, λαμβάνω…) : elles y sont rétablies. Pour corriger une
+définition, changer sa ligne puis relancer :
+
+```
+node scripts/lexique.mjs strongs-greek-dictionary.js strongs-hebrew-dictionary.js
+```
+
 ## Versions sous droits
 
 Le §13 du document de contexte limite l'embarquement aux versions du domaine

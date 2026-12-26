@@ -6,11 +6,13 @@
 export type MotStrong = [debut: number, longueur: number, numeros: string];
 
 export interface Lexique {
-  langue: string;
   /** Mention exigée par la licence, à montrer avec les définitions. */
   credit: string;
-  /** Mot d'origine, translittération, définition. */
-  mots: Record<string, [mot: string, translitteration: string, definition: string]>;
+  /** La langue n'est dite que si ce n'est pas le français. */
+  mots: Record<
+    string,
+    [mot: string, translitteration: string, definition: string, langue?: string]
+  >;
 }
 
 /** Le lexique écrit « G25 » là où la Bible numérotée écrit « G0025 ». */

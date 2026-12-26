@@ -74,3 +74,7 @@
   font-size: var(--t-label);
   color: var(--slate);
 }
+
+.strong__attente {
+  color: var(--slate);
+}

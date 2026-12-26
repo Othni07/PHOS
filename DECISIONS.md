@@ -318,4 +318,6 @@ En régie seulement. Des numéros au milieu d'un verset projeté gêneraient sa
 lecture, et `strong` vit donc à part du texte : aucune sortie n'a eu à changer.
 
 Les définitions viennent du lexique anglais de James Strong, seul trouvé sous
-licence libre : les lexiques français sont sous droits revendiqués.
+licence libre : les lexiques français sont sous droits revendiqués. Le
+responsable a choisi de le faire traduire. Une entrée non traduite reste en
+anglais et le dit, plutôt que de manquer.
