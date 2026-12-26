@@ -6,6 +6,8 @@ import {
   diapositive,
   estDiapositive,
   identifiant,
+  JOURS_GARDEES,
+  perimees,
   trierParNom,
 } from "./lot.ts";
 
@@ -31,6 +33,14 @@ test("un même fichier garde son identifiant, un fichier retouché en change", (
   assert.notEqual(identifiant(f), identifiant({ ...f, lastModified: 6 }));
   assert.equal(estDiapositive(identifiant(f)), true);
   assert.equal(estDiapositive("fond-abc"), false);
+});
+
+test("seules s'effacent les images anciennes et absentes du déroulé", () => {
+  const jour = 86_400_000;
+  const maintenant = 100 * jour;
+  const vieille = maintenant - (JOURS_GARDEES + 1) * jour;
+  const dates = { "diapo-a": vieille, "diapo-b": vieille, "diapo-c": maintenant - jour };
+  assert.deepEqual(perimees(dates, new Set(["diapo-b"]), maintenant), ["diapo-a"]);
 });
 
 test("le lot se range en fin de déroulé, sans décaler ce qui précède", () => {

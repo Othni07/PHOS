@@ -122,9 +122,14 @@ projette ; les flèches enchaînent. Les animations et les vidéos sont perdues.
 **Les images ne sortent qu'en salle.** Pendant ce temps, le bandeau OBS
 s'efface : une image pleine masquerait la caméra.
 
-**Elles sont à réimporter à chaque culte**, et après un rechargement de la
-régie. L'image à l'antenne reste alors en salle, et le déroulé signale « Images
-perdues » : réimporter les mêmes fichiers suffit, il les reconnaît.
+**Elles survivent à un rechargement de la régie**, comme le déroulé. Mais le
+déroulé repart vide quand on ferme l'onglet : une présentation préparée la
+veille se retrouve si l'onglet est resté ouvert, sinon elle se réimporte. Une
+image qui ne sert plus s'efface d'elle-même au bout de trente jours.
+
+Si le disque est plein, la régie le dit à l'import ; l'image se projette quand
+même. Et si le déroulé signale « Images perdues », réimporter les mêmes
+fichiers suffit, il les reconnaît.
 
 ### La liste des cantiques
 
@@ -257,15 +262,20 @@ seconde implémentation suffira pour l'enveloppe Tauri prévue en phase 2 ; le
 reste du code ne bouge pas.
 
 Le déroulé vit dans `sessionStorage` : il survit à un rechargement accidentel
-et disparaît à la fermeture. Les réglages d'apparence et les cantiques saisis
-vivent dans `localStorage`, ce sont des préférences.
+et disparaît à la fermeture. Les cantiques saisis, les fonds de salle et les
+images importées vivent dans IndexedDB (`src/platform/stockage.ts`) ; les
+réglages d'apparence restent dans `localStorage`, où chaque page les lit avant
+son premier affichage.
+
+**Tout cela reste dans le navigateur.** Vider les données de navigation efface
+tout : l'export des cantiques est la seule vraie sauvegarde.
 
 ## Développement
 
 ```
 npm run dev          # serveur, cette machine seulement
 npm run dev:reseau   # serveur ouvert au réseau local
-npm test             # 95 tests
+npm test             # 96 tests
 npm run lint
 npm run build
 ```

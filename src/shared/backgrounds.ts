@@ -1,11 +1,8 @@
 /**
  * Images de fond de la projection en salle.
  *
- * En phase 1 l'application n'a pas accès au disque (§2) : les images vivent
- * dans le stockage du navigateur. Une photo de téléphone y tiendrait mal —
- * plusieurs mégaoctets, quand le quota tourne autour de cinq. Chaque image est
- * donc redimensionnée et recompressée à l'import, ce qui suffit largement pour
- * un vidéoprojecteur.
+ * Chaque image est redimensionnée et recompressée à l'import. Ce n'est plus
+ * faute de place, mais pour la salle distante, qui la reçoit par le Wi-Fi.
  *
  * La fenêtre de projection lit ces images directement, sans passer par le
  * canal d'état : envoyer une image entière à chaque changement de verset
@@ -18,14 +15,12 @@
  */
 
 import { estDiapositive } from "../images/lot.ts";
-import { imageEnMemoire } from "../images/memoire.ts";
-import { platform } from "../platform";
+import { imageGardee } from "../images/memoire.ts";
+import { platform } from "../platform/index.ts";
 import { decoderImage, reencoder } from "./decodage.ts";
 
 const KEY = "backgrounds";
 const QUALITY = 0.82;
-/** Marge de sécurité sous le quota habituel de 5 Mo. */
-export const STORE_LIMIT = 3_500_000;
 
 export interface BackgroundImage {
   id: string;
@@ -54,7 +49,7 @@ export async function trouverImage(id: string): Promise<string | null> {
 
 /** L'image si cette page la détient : fond de salle ou diapositive importée. */
 export async function imageLocale(id: string): Promise<string | null> {
-  if (estDiapositive(id)) return imageEnMemoire(id);
+  if (estDiapositive(id)) return imageGardee(id);
   const images = await loadBackgrounds();
   return images.find((image) => image.id === id)?.dataUrl ?? null;
 }

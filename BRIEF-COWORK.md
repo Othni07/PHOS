@@ -51,7 +51,7 @@ désalignent autrement. Un raccourci `npm run reinstall` fait la même chose.
 | Commande         | Effet                                       |
 | ---------------- | ------------------------------------------- |
 | `npm run dev`    | serveur Vite sur `5173`, avec le relais OBS |
-| `npm test`       | `node --test`, 95 tests                     |
+| `npm test`       | `node --test`, 96 tests                     |
 | `npx tsc -b`     | vérification des types                      |
 | `npx oxlint src` | analyse statique                            |
 | `npm run build`  | `tsc -b` puis `vite build`                  |
@@ -116,7 +116,9 @@ Un cantique est **toujours** une suite de parties structurées
 permet de projeter partie par partie et de réordonner à la volée.
 
 Persistance : le déroulé en `sessionStorage` (survit au rechargement, meurt à
-la fermeture) ; les réglages en `localStorage`.
+la fermeture) ; les cantiques saisis, fonds et images importées dans IndexedDB
+(`src/platform/stockage.ts`) ; les réglages en `localStorage`, lus sans attente
+avant le premier affichage de l'incrustation.
 
 ## 4. Les règles qu'on n'enfreint pas
 
@@ -217,8 +219,7 @@ Empilement : quatre paliers nommés, `--z-contenu`, `--z-collant`,
 `--z-flottant`, `--z-recherche`. Un menu qui passe derrière un panneau un
 dimanche matin est une panne, pas un détail.
 
-Un seul ancien nom subsiste : `--tally-red`, parce que ses deux derniers
-appels sont dans `OverlayBand.css`, qu'on ne touche pas sans accord (règle 2).
+Il ne reste aucun nom de l'ancienne palette.
 
 ### Deux conteneurs de requêtes
 
@@ -326,11 +327,12 @@ OBS avec apparence réglable.
 Depuis le 18 décembre 2026 : la salle peut tourner sur un second poste.
 `ProjectionPage` emprunte le relais comme l'incrustation, bat la seconde pour
 allumer son voyant, et réclame l'image de fond à la régie quand elle ne l'a
-pas dans son `localStorage` à elle. Le relais exige un jeton hors de
+pas dans son stockage à elle. Le relais exige un jeton hors de
 `localhost` (`scripts/obs-relay.ts`), affiché dans Paramètres.
 
 Depuis le 25 décembre 2026 : import d'images et de présentations PowerPoint
-exportées en images (`src/images/`), en salle seulement.
+exportées en images (`src/images/`), en salle seulement. Les images importées
+survivent au rechargement de la régie depuis le passage à IndexedDB.
 
 La refonte visuelle de la régie a été menée en trois étapes, les 13 et 15
 décembre 2026, d'après une direction livrée par Claude Design
@@ -359,14 +361,8 @@ vérification au navigateur, commit.
 | ----------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | **Enveloppe Tauri**, exécutable Windows et macOS                                                                                    | 12 h    |
 | **Serveur overlay embarqué**, en remplacement du relais qui vit dans le serveur de développement et disparaît en fichiers statiques | 8 h     |
-| **SQLite** à la place de `localStorage`                                                                                             | 10 h    |
+| **SQLite** à la place d'IndexedDB                                                                                                  | 10 h    |
 | **Bug §8, fenêtre blanche** — durée la plus incertaine, elle ne se saura qu'en ouvrant                                              | 2 à 8 h |
-
-### Bloqué sur l'accord du responsable
-
-|                                                               | Durée |
-| ------------------------------------------------------------- | ----- |
-| **`OverlayBand` et le dernier alias `--tally-red`.** Règle 2. | 1 h   |
 
 ### Ce qu'un agent ne peut pas finir seul
 

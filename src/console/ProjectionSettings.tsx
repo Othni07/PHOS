@@ -3,7 +3,6 @@ import {
   loadBackgrounds,
   prepareImage,
   saveBackgrounds,
-  STORE_LIMIT,
   totalSize,
   type BackgroundImage,
 } from "../shared/backgrounds.ts";
@@ -44,23 +43,26 @@ export function ProjectionSettings({
     void loadBackgrounds().then(setImages);
   }, []);
 
-  async function persist(next: BackgroundImage[]) {
+  // Enregistrer d'abord : la liste ne doit montrer que ce qui sera encore là
+  // au prochain démarrage.
+  async function persist(next: BackgroundImage[]): Promise<boolean> {
+    try {
+      await saveBackgrounds(next);
+    } catch {
+      setError(
+        "Enregistrement refusé par le navigateur, sans doute faute de place sur le disque. Rien n'a été changé.",
+      );
+      return false;
+    }
     setImages(next);
-    await saveBackgrounds(next);
+    return true;
   }
 
   async function importImage(file: File) {
     setError(null);
     try {
       const image = await prepareImage(file);
-      const next = [...images, image];
-      if (totalSize(next) > STORE_LIMIT) {
-        setError(
-          "Plus de place : le navigateur ne peut pas tout garder. Supprimez une image avant d'en ajouter une autre.",
-        );
-        return;
-      }
-      await persist(next);
+      if (!(await persist([...images, image]))) return;
       onBackground({ ...background, imageId: image.id });
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Import impossible.");
@@ -82,7 +84,7 @@ export function ProjectionSettings({
     if (!image) return;
 
     const etaitChoisie = background.imageId === id;
-    await persist(images.filter((autre) => autre.id !== id));
+    if (!(await persist(images.filter((autre) => autre.id !== id)))) return;
     if (etaitChoisie) onBackground({ ...background, imageId: null });
     memoriser({ image, index, etaitChoisie }, `« ${image.name} » supprimée.`);
   }
@@ -93,17 +95,7 @@ export function ProjectionSettings({
 
     const next = [...images];
     next.splice(Math.min(index, next.length), 0, image);
-    // L'image tenait dans le stockage il y a un instant, mais un import a pu
-    // prendre sa place entre-temps : mieux vaut le dire que d'échouer en
-    // silence à l'enregistrement.
-    if (totalSize(next) > STORE_LIMIT) {
-      setError(
-        "Plus de place pour rétablir cette image : supprimez-en une autre, puis réessayez.",
-      );
-      return;
-    }
-
-    await persist(next);
+    if (!(await persist(next))) return;
     // Le fond revient aussi à l'écran s'il y était : ici l'image est l'objet
     // même du réglage, la remettre sans la réafficher ne serait qu'une demi-
     // annulation.
@@ -112,7 +104,9 @@ export function ProjectionSettings({
     oublier();
   }
 
-  const used = Math.round((totalSize(images) / STORE_LIMIT) * 100);
+  const poids = (totalSize(images) / 1_000_000).toLocaleString("fr", {
+    maximumFractionDigits: 1,
+  });
 
   return (
     <>
@@ -174,7 +168,7 @@ export function ProjectionSettings({
             Importer une image
           </button>
           <span className="appearance__legend">
-            {images.length} image{images.length > 1 ? "s" : ""} · {used} % de la place
+            {images.length} image{images.length > 1 ? "s" : ""} · {poids} Mo
           </span>
           <input
             ref={fileRef}

@@ -19,7 +19,7 @@ interface OutputProps {
  */
 const cache = new Map<string, string>();
 
-/** Une diapositive perdue au rechargement revient quand on la réimporte. */
+/** Une diapositive que le disque n'a pas gardée revient quand on la réimporte. */
 const RELANCE_MS = 2000;
 
 function useImage(id: string | null): string | null {

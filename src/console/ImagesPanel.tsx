@@ -30,10 +30,13 @@ export function ImagesPanel({
   const [avance, setAvance] = useState<string | null>(null);
   const [bilan, setBilan] = useState<string | null>(null);
   const [refus, setRefus] = useState<string[]>([]);
+  const [nonGardees, setNonGardees] = useState(0);
 
   async function importerLot(choisis: File[]) {
     setBilan(null);
     setRefus([]);
+    setNonGardees(0);
+    let perdables = 0;
     const slides: Slide[] = [];
     const refuses: string[] = [];
     // L'un après l'autre : décoder quarante images d'un coup figerait la
@@ -41,13 +44,16 @@ export function ImagesPanel({
     for (const [i, file] of trierParNom(choisis).entries()) {
       setAvance(`Import ${i + 1} / ${choisis.length}…`);
       try {
-        slides.push(await importer(file));
+        const { slide, gardee } = await importer(file);
+        slides.push(slide);
+        if (!gardee) perdables += 1;
       } catch {
         refuses.push(file.name);
       }
     }
     setAvance(null);
     setRefus(refuses);
+    setNonGardees(perdables);
     if (slides.length === 0) return;
 
     const s = slides.length > 1 ? "s" : "";
@@ -69,7 +75,8 @@ export function ImagesPanel({
         Dans PowerPoint : Fichier → Exporter → Modifier le type de fichier → PNG,
         puis « Toutes les diapositives ». Sélectionnez ensuite ici tous les
         fichiers du dossier créé. Les images ne sortent qu'en salle, jamais dans
-        l'incrustation OBS, et sont à réimporter à chaque culte.
+        l'incrustation OBS. Elles survivent à un rechargement de la régie, mais
+        le déroulé, lui, repart vide quand on ferme l'onglet.
       </p>
 
       <div className="images__barre">
@@ -102,6 +109,15 @@ export function ImagesPanel({
         <p className="images__alerte" role="alert">
           Illisible{refus.length > 1 ? "s" : ""}, non importé
           {refus.length > 1 ? "s" : ""} : {refus.join(", ")}
+        </p>
+      )}
+
+      {nonGardees > 0 && (
+        <p className="images__alerte" role="alert">
+          {nonGardees} image{nonGardees > 1 ? "s" : ""} non enregistrée
+          {nonGardees > 1 ? "s" : ""}, faute de place sur le disque : projetable
+          {nonGardees > 1 ? "s" : ""} maintenant, mais à réimporter si la régie
+          est rechargée.
         </p>
       )}
 

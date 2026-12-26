@@ -9,10 +9,9 @@ import type { Item, Slide } from "../types.ts";
 const PREFIXE = "diapo-";
 
 /**
- * L'identifiant se déduit du fichier au lieu d'être tiré au hasard. Les images
- * vivent en mémoire et se perdent au rechargement de la régie, alors que le
- * déroulé, lui, survit : réimporter les mêmes fichiers doit suffire à lui
- * rendre ses images, sans doublon ni rien à remettre dans l'ordre.
+ * L'identifiant se déduit du fichier au lieu d'être tiré au hasard : réimporter
+ * une présentation ne double ni le déroulé ni la place prise sur le disque, et
+ * rend ses images à un déroulé qui les aurait perdues.
  *
  * Le nom seul ne suffirait pas, PowerPoint appelant « Diapositive1 » la
  * première diapositive de toutes les présentations.
@@ -23,6 +22,25 @@ export function identifiant(file: { name: string; size: number; lastModified: nu
 
 export function estDiapositive(id: string): boolean {
   return id.startsWith(PREFIXE);
+}
+
+const JOUR = 86_400_000;
+/** Assez pour resservir au culte suivant, trop peu pour encombrer le disque. */
+export const JOURS_GARDEES = 30;
+
+/**
+ * Les images à effacer. Celles du déroulé restent quel que soit leur âge. Pour
+ * les autres on se fie à la date plutôt qu'à l'absence du déroulé : une seconde
+ * régie ouverte, ou un retrait qu'on va annuler, peut encore s'en servir.
+ */
+export function perimees(
+  dates: Readonly<Record<string, number>>,
+  utiles: ReadonlySet<string>,
+  maintenant: number,
+): string[] {
+  return Object.keys(dates).filter(
+    (id) => !utiles.has(id) && maintenant - dates[id] > JOURS_GARDEES * JOUR,
+  );
 }
 
 /**

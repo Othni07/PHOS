@@ -143,6 +143,31 @@ colonnes par accident. Onze heures estimées, dont rien n'est engagé.
 - Phase 2 : enveloppe Tauri, bug §8 de la fenêtre blanche, SQLite, serveur
   overlay embarqué en remplacement du relais Vite.
 
+## Stockage : IndexedDB plutôt que `localStorage` — fait
+
+Écrit le 25 décembre 2026, avant l'enveloppe Tauri à la demande du responsable.
+`localStorage` plafonnait vers 5 Mo : moins qu'une présentation.
+
+- **Cela reste dans le navigateur.** Même profil, même effacement avec les
+  données de navigation. Seul le plafond change ; sortir du navigateur, c'est
+  Tauri.
+- **Les réglages n'ont pas bougé.** L'incrustation les lit sans attente avant
+  son premier affichage ; IndexedDB ne sait répondre qu'après, et le bandeau
+  apparaîtrait un instant mal réglé.
+- **Reprise au premier accès, sans effacer l'original.** Les cantiques tapés à
+  la main valent la place qu'occupe leur copie dans `localStorage`. Cette copie
+  est figée : elle ne reçoit pas les saisies ultérieures.
+- **Une lecture échouée interdit l'écriture.** Une liste illisible paraît vide ;
+  l'enregistrer avec un seul chant neuf effacerait les autres.
+- **Un échec d'écriture se voit.** Il était avalé pour les cantiques. Une image
+  refusée par le disque reste projetable, et la régie prévient.
+- **Les images s'effacent après trente jours** sans servir, jamais tant qu'elles
+  sont au déroulé.
+- **La recompression au-delà de 1,5 Mo est gardée** : elle protège la salle
+  distante, qui reçoit l'image par le Wi-Fi, et non le stockage.
+- **Le déroulé reste en `sessionStorage`** : fermer l'onglet le vide toujours,
+  sans quoi le culte précédent reviendrait la semaine suivante.
+
 ## Import de PowerPoint et d'images — fait
 
 Écrit le 25 décembre 2026 selon la voie retenue plus bas, dont le raisonnement
@@ -156,7 +181,7 @@ reste valable. Ce qui a été tranché en chemin :
   présentation se prépare d'avance, et sa première diapositive n'a pas à
   recouvrir la lecture en cours.
 - **L'identifiant se déduit du fichier** (nom, taille, date). La mémoire se
-  perd au rechargement alors que le déroulé survit : réimporter les mêmes
+  perdait au rechargement (jusqu'au passage à IndexedDB) alors que le déroulé survit : réimporter les mêmes
   fichiers lui rend ses images, sans doublon. Le nom seul ne suffisait pas,
   PowerPoint appelant « Diapositive1 » la première de toutes ses présentations.
 - **Le fichier d'origine est gardé intact** jusqu'à 1920 px et 1,5 Mo. Au-delà,
@@ -193,7 +218,7 @@ forme).
 
 **Stockage.** Une présentation de vingt diapositives en images pèse de 5 à
 20 Mo ; `localStorage` plafonne vers 5 Mo et `STORE_LIMIT` des fonds de salle
-occupe déjà 3,5 Mo. La présentation vivra donc **en mémoire, le temps d'un
+occupe déjà 3,5 Mo. *Dépassé depuis, voir « Stockage » plus haut.* La présentation vivra donc **en mémoire, le temps d'un
 culte**, réimportée à chaque fois. Ce n'est pas un pis-aller : un PowerPoint
 sert à un culte, et le réimporter est le geste qu'on fait déjà pour le
 préparer. IndexedDB (quatre heures de plus) lèverait la limite si le besoin

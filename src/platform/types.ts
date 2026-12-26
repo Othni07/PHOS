@@ -33,9 +33,13 @@ export interface Platform {
    */
   hasData(name: string): Promise<boolean>;
 
-  /** Stockage persistant, clé/valeur JSON. */
+  /**
+   * Stockage persistant, clé/valeur. Un échec est rejeté, jamais avalé : à
+   * l'appelant de dire à l'opérateur que son travail n'est pas gardé.
+   */
   store: {
     get<T>(key: string): Promise<T | null>;
     set<T>(key: string, value: T): Promise<void>;
+    remove(keys: string[]): Promise<void>;
   };
 }

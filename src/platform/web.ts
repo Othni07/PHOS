@@ -1,3 +1,4 @@
+import { stockage } from "./stockage.ts";
 import type { Platform, ScreenInfo } from "./types";
 
 let projectionWindow: Window | null = null;
@@ -81,21 +82,6 @@ async function loadData<T>(name: string): Promise<T> {
   return (await response.json()) as T;
 }
 
-const store: Platform["store"] = {
-  async get<T>(key: string): Promise<T | null> {
-    const raw = window.localStorage.getItem(key);
-    if (raw === null) return null;
-    try {
-      return JSON.parse(raw) as T;
-    } catch {
-      return null;
-    }
-  },
-  async set<T>(key: string, value: T): Promise<void> {
-    window.localStorage.setItem(key, JSON.stringify(value));
-  },
-};
-
 async function hasData(name: string): Promise<boolean> {
   try {
     // Une requête HEAD suffit : inutile de télécharger quatre mégaoctets pour
@@ -116,5 +102,5 @@ export const webPlatform: Platform = {
   overlayUrl,
   loadData,
   hasData,
-  store,
+  store: stockage,
 };

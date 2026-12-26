@@ -136,8 +136,8 @@ export function createShowBus() {
       channel.postMessage(message);
     },
     /**
-     * Une image importée vit dans la mémoire de l'onglet de la régie : même la
-     * fenêtre de projection du même navigateur doit la lui demander.
+     * La salle lit d'ordinaire l'image sur le disque. Quand il l'a refusée,
+     * faute de place, seule la mémoire de la régie la porte encore.
      */
     demanderImage(id: string) {
       const message: Message = { type: "image-demande", id };

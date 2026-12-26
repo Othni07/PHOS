@@ -20,7 +20,7 @@ import {
   salleDiffuse,
 } from "../shared/diffusion.ts";
 import { ajouterLot } from "../images/lot.ts";
-import { imageEnMemoire } from "../images/memoire.ts";
+import { imageEnMemoire, reprendreImages } from "../images/memoire.ts";
 import type { Item, ShowState, Slide, SlideKind } from "../types";
 import { AppearancePanel } from "./AppearancePanel.tsx";
 import { BibleBrowser } from "./BibleBrowser.tsx";
@@ -97,6 +97,19 @@ export function ConsolePage() {
     itemIndex: restored?.itemIndex ?? 0,
     slideIndex: restored?.slideIndex ?? 0,
   }));
+  // Tant que le disque n'a pas été relu, une image absente n'est pas perdue.
+  const [imagesRelues, setImagesRelues] = useState(false);
+  useEffect(() => {
+    const ids = (restored?.items ?? []).flatMap((item) =>
+      item.slides.flatMap((slide) => slide.image ?? []),
+    );
+    void reprendreImages(ids)
+      .catch(() => {
+        // Disque illisible : le déroulé signalera lui-même les images perdues.
+      })
+      .then(() => setImagesRelues(true));
+  }, [restored]);
+
   // Trois onglets plutôt que des panneaux qui s'ouvrent et se ferment : les
   // outils occupent une place fixe, et l'opérateur sait toujours où regarder.
   const [tab, setTab] = useState<TabId>("bible");
@@ -128,6 +141,8 @@ export function ConsolePage() {
   const [bundledSongs, setBundledSongs] = useState<SongBook | null>(null);
   const [songError, setSongError] = useState<string | null>(null);
   const [userSongs, setUserSongs] = useState<Song[]>([]);
+  const [erreurChants, setErreurChants] = useState<string | null>(null);
+  const chantsLus = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -144,9 +159,20 @@ export function ConsolePage() {
         );
       },
     );
-    void loadUserSongs().then((songs) => {
-      if (!cancelled) setUserSongs(songs);
-    });
+    loadUserSongs().then(
+      (songs) => {
+        if (cancelled) return;
+        chantsLus.current = true;
+        setUserSongs(songs);
+      },
+      () => {
+        if (!cancelled) {
+          setErreurChants(
+            "Vos cantiques saisis n'ont pas pu être relus. Ils ne sont pas effacés : rechargez la régie.",
+          );
+        }
+      },
+    );
     return () => {
       cancelled = true;
     };
@@ -159,7 +185,18 @@ export function ConsolePage() {
 
   const updateUserSongs = useCallback((songs: Song[]) => {
     setUserSongs(songs);
-    void saveUserSongs(songs);
+    // Une liste qu'on n'a pas pu lire paraît vide : l'enregistrer avec le seul
+    // chant qu'on vient de saisir effacerait tous les autres.
+    const enregistrement = chantsLus.current
+      ? saveUserSongs(songs)
+      : Promise.reject(new Error("Cantiques non relus."));
+    enregistrement.then(
+      () => setErreurChants(null),
+      () =>
+        setErreurChants(
+          "Cantiques non enregistrés : exportez-les avant de fermer la régie.",
+        ),
+    );
   }, []);
 
   // La version courante et le texte chargé appartiennent à la console : la
@@ -633,7 +670,7 @@ export function ConsolePage() {
             bible={bible}
             bibleError={bibleError}
             songBook={songBook}
-            songError={songError}
+            songError={erreurChants ?? songError}
           />
 
           <div className="meta">
@@ -692,9 +729,9 @@ export function ConsolePage() {
                         ×
                       </button>
                     </div>
-                    {/* Le déroulé survit au rechargement de la régie, les images
-                      non : le dire avant que l'opérateur ne projette du noir. */}
-                    {item.slides.some(
+                    {/* Le disque a pu refuser une image, ou l'avoir perdue : le
+                      dire avant que l'opérateur ne projette du noir. */}
+                    {imagesRelues && item.slides.some(
                       ({ image }) => image && !imageEnMemoire(image),
                     ) && (
                       <p className="rundown-item__perdu">
