@@ -9,6 +9,15 @@ import { mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { chromium } from "playwright-core";
 
+process.on("uncaughtException", (erreur) => {
+  console.error(erreur);
+  try {
+    photographier("echec.png");
+  } finally {
+    process.exit(1);
+  }
+});
+
 const [exe, captures] = process.argv.slice(2).map((c) => resolve(c));
 mkdirSync(captures, { recursive: true });
 const ADRESSE = "http://localhost:5173";
@@ -43,6 +52,13 @@ async function lancer() {
       // Pas encore prête.
     }
   }
+  photographier("echec-lancement.png");
+  const page = await fetch(`${ADRESSE}/console`).then((r) => r.status, (e) => String(e.cause ?? e));
+  console.log("sortie :", processus.exitCode, "| serveur :", page);
+  console.log(powershell(`Get-Process projecteur, msedgewebview2 -ErrorAction SilentlyContinue |
+    Format-Table Id, ProcessName, MainWindowTitle, Responding | Out-String;
+    Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe'" |
+    Select-Object -First 1 -ExpandProperty CommandLine`));
   throw new Error("L'application ne s'est pas ouverte.");
 }
 
