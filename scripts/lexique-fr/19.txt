@@ -106,7 +106,7 @@ H337 hélas ! malheur !
 H364 El-Paran, partie du désert de Paran
 H391 un mensonge, une tromperie
 H420 Eldaa, fils de Madian
-H432 mais, toutefois (araméen)
+H432 mais, toutefois
 H438 Allon, un Israélite ; aussi un lieu en Palestine
 H439 Allon-Bacuth (« chêne des pleurs »)
 H474 Élischua, fils de David
@@ -170,7 +170,7 @@ H1003 une tour, une forteresse
 H1041 Beth-Azmaveth, lieu en Palestine
 H1073 une figue précoce
 H1081 Baladan, père d'un roi de Babylone
-H1095 Beltschatsar, nom babylonien de Daniel (araméen)
+H1095 Beltschatsar, nom babylonien de Daniel
 H1099 rien, le néant ; sans
 H1105 ce que l'on a englouti
 H1110 ravager, dévaster
@@ -282,14 +282,14 @@ H2096 l'éclat
 H2099 Ziv, deuxième mois de l'année
 H2106 un angle, une colonne d'angle
 H2107 prodiguer ; mépriser
-H2109 nourrir (araméen)
+H2109 être bien nourri
 H2112 trembler (araméen)
 H2118 se détacher, se déplacer
 H2175 Zimran, fils d'Abraham et de Ketura
 H2179 attaquer l'arrière
 H2185 des prostituées
 H2198 irrité
-H2210 être acheté, acquérir (araméen)
+H2210 redresser, relever
 H2221 ce qu'on a semé, une plante
 H2229 se répandre, tomber à verse
 H2231 un épanchement de semence
@@ -300,7 +300,7 @@ H2264 le fait de croiser les mains
 H2265 Habacuc, le prophète
 H2289 ceint
 H2301 Hadad, fils d'Ismaël
-H2304 la joie (araméen)
+H2304 la joie
 H2312 une ronce, une épine
 H2313 le Tigre, fleuve
 H2332 Ève, la première femme
@@ -441,7 +441,7 @@ H3763 Keran, un Horien
 H3769 danser, tournoyer
 H3797 un mur (araméen)
 H3818 Lo-Ammi (« pas mon peuple »), fils d'Osée
-H3831 un vêtement
+H3831 un vêtement (araméen)
 H3839 le peuplier, un arbre blanchâtre
 H3846 un descendant de Libni
 H3853 les Lehabim, descendants de Mitsraïm

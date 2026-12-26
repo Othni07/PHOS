@@ -18,14 +18,14 @@ H5165 la consolation
 H5170 le ronflement, le hennissement
 H5173 un enchantement ; un augure
 H5188 une boucle d'oreille, un pendant
-H5191 charger, mettre sur
+H5191 charger, mettre sur (araméen)
 H5198 une goutte ; le stacté, gomme parfumée
-H5208 un mets délicat, les délices
+H5208 une odeur agréable (araméen)
 H5212 Nisan, premier mois de l'année
 H5214 défricher
 H5219 l'astragale, une gomme parfumée
 H5226 en face, vis-à-vis
-H5232 des richesses, des trésors
+H5232 des biens, des richesses (araméen)
 H5235 le malheur, l'infortune
 H5238 le trésor, les objets précieux
 H5244 une fourmi
@@ -45,7 +45,7 @@ H5384 le tendon (de la hanche)
 H5390 un baiser
 H5398 souffler
 H5403 un aigle (araméen)
-H5406 une lettre (araméen)
+H5406 une lettre
 H5427 le nitre, la soude
 H5440 entrelacer
 H5454 Sabta, fils de Cusch
@@ -77,7 +77,7 @@ H5622 un manteau (araméen)
 H5630 une cuirasse
 H5642 cacher ; détruire (araméen)
 H5657 les serviteurs, la domesticité
-H5664 Abed-Nego, nom babylonien d'Azaria (araméen)
+H5664 Abed-Nego, nom babylonien d'Azaria
 H5669 le blé, le produit (du pays)
 H5684 Abrona, étape dans le désert
 H5690 l'amour passionné ; agréable
@@ -102,7 +102,7 @@ H5868 la force (de son souffle) ; un vent violent
 H5890 l'obscurité, les ténèbres
 H5908 une araignée
 H5914 une chaînette de cheville ; un lien
-H5942 au-dessus de (araméen)
+H5942 au-dessus de
 H5952 une chambre haute (araméen)
 H5961 Alamoth, terme de musique : sans doute les voix aiguës
 H6005 Emmanuel (« Dieu avec nous »)
@@ -118,7 +118,7 @@ H6128 tortueux
 H6133 un étranger établi, une famille étrangère
 H6139 un habitant d'Ékron
 H6143 la fausseté (de la bouche)
-H6145 un ennemi (araméen)
+H6145 un ennemi
 H6156 doux, agréable
 H6161 un gage, une caution
 H6164 un Arbathite, habitant de Beth-Araba
@@ -165,7 +165,7 @@ H6575 le montant, une déclaration exacte
 H6589 ouvrir largement (les lèvres, les jambes)
 H6590 interpréter (araméen)
 H6596 un gond ; les parties intimes
-H6599 un décret, une parole (araméen)
+H6599 un décret, une parole
 H6604 Pethor, ville de Mésopotamie
 H6606 ouvrir (araméen)
 H6610 l'ouverture, l'action d'ouvrir
@@ -260,7 +260,7 @@ H7405 attacher
 H7406 un terrain montueux
 H7447 une goutte de rosée ; une ruine
 H7454 la pensée, l'intention
-H7470 la poursuite, le désir
+H7470 la poursuite, le désir (araméen)
 H7492 écraser, opprimer
 H7511 se prosterner, se soumettre ; troubler (l'eau)
 H7512 hâter, fouler aux pieds (araméen)
@@ -282,10 +282,10 @@ H7679 élever, exalter
 H7689 grand, élevé, tout-puissant
 H7692 une complainte, un chant passionné
 H7693 coucher avec
-H7694 une épouse royale (araméen)
+H7694 une épouse royale
 H7700 un démon, une idole
 H7705 une femme (en grand nombre)
-H7739 ressembler, rendre pareil
+H7739 ressembler, rendre pareil (araméen)
 H7744 Schuach, fils d'Abraham
 H7749 un descendant de Schucham
 H7750 se détourner vers (le mensonge)
@@ -313,7 +313,7 @@ H7938 un salaire
 H7947 rendre équidistant, assembler régulièrement
 H7952 tromper, bercer de fausses espérances
 H7975 Siloé, source de Jérusalem
-H7983 la domination, l'empire (araméen)
+H7983 la puissance, l'autorité
 H7984 un gouverneur, un intendant (araméen)
 H7987 en secret
 H7994 le plongeon ou le cormoran

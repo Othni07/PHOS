@@ -96,7 +96,7 @@ H1160 Beor, père de Balaam ; aussi père d'un roi d'Édom
 H1177 Baal-Hanan, nom d'un roi d'Édom et d'un Israélite
 H1328 Bethuel, neveu d'Abraham ; aussi un lieu
 H1331 la virginité ; les signes de la virginité
-H1358 une fosse
+H1358 une fosse (araméen)
 H1367 une frontière, une limite
 H1443 bâtir un mur, clôturer
 H1463 Gog, chef d'une nation du nord ; aussi un Israélite
@@ -292,7 +292,7 @@ H73 une ceinture
 H98 un étang, un marais ; un roseau
 H122 roux, rouge
 H164 Éhud, juge d'Israël ; aussi un autre Israélite
-H324 un satrape
+H324 un satrape (araméen)
 H411 ceux-ci
 H436 un chêne
 H481 être muet ; lier (des gerbes)

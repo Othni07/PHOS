@@ -158,7 +158,7 @@ H5380 souffler ; chasser
 H5393 une chambre, une cellule
 H5400 s'enflammer, allumer
 H5405 tarir, se dessécher
-H5407 une lettre
+H5407 une lettre (araméen)
 H5447 un fardeau, une corvée
 H5448 un fardeau
 H5481 une cornemuse (araméen)
@@ -294,7 +294,7 @@ H7459 la famine
 H7460 trembler
 H7463 un ami, le confident (du roi)
 H7464 une compagne
-H7475 une pensée (araméen)
+H7475 une poursuite (du vent), un vain effort
 H7499 un remède
 H7502 étendre (une couche) ; restaurer, réconforter
 H7515 troubler, fouler
@@ -306,7 +306,7 @@ H7590 méprisant
 H7674 la cessation, le chômage
 H7680 croître, augmenter (araméen)
 H7688 regarder, considérer
-H7695 une reine
+H7695 une reine (araméen)
 H7697 la folie, la fureur
 H7702 herser
 H7708 Siddim, vallée de Palestine

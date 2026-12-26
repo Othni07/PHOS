@@ -117,7 +117,7 @@ H2141 être pur, sans tache
 H2165 un temps fixé, une époque
 H2170 un instrument de musique (araméen)
 H2172 un cantique, le son des instruments
-H2178 une espèce, une sorte
+H2178 une espèce, une sorte (araméen)
 H2208 la vieillesse
 H2218 Zéred, torrent à l'est de la mer Morte
 H2238 Zéresch, femme de Haman
@@ -177,7 +177,7 @@ H3729 lier (araméen)
 H3748 le divorce
 H3819 Lo-Ruchama (« dont on n'a pas pitié »), nom symbolique d'une fille d'Osée
 H3864 un Libyen
-H3879 une couronne, une guirlande
+H3879 un Lévite (araméen)
 H3926 à, pour
 H3979 un couteau
 H3986 qui refuse

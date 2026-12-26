@@ -270,9 +270,9 @@ H545 l'éducation, la tutelle
 H547 une colonne, un montant
 H555 la force, la puissance
 H556 la force, l'appui
-H574 aimé, cher
-H597 forcer, contraindre (araméen)
-H598 être gravement malade
+H574 aimé, cher (araméen)
+H597 forcer, contraindre
+H598 être difficile, embarrasser (araméen)
 H604 le hérisson ou le gecko, animal impur
 H608 vous (araméen)
 H610 un vase, un flacon (d'huile)
@@ -285,7 +285,7 @@ H651 obscur, sombre
 H655 (dit) à propos, en son temps
 H659 le néant, un rien
 H668 une litière
-H670 un Apharasien, d'une région d'Assyrie
+H670 un Apharasien, d'une région d'Assyrie (araméen)
 H674 le trésor, le revenu (araméen)
 H688 l'escarboucle, pierre précieuse
 H689 le bouquetin
@@ -417,7 +417,7 @@ H1336 Béther, montagne
 H1341 hautain, orgueilleux
 H1344 l'orgueil
 H1349 orgueilleux
-H1352 le soulagement, la guérison
+H1352 une souillure, une profanation
 H1355 le dos (araméen)
 H1357 une sauterelle
 H1378 le cristal
@@ -444,7 +444,7 @@ H1455 guérir, porter remède
 H1456 un remède
 H1461 labourer
 H1465 le milieu, le corps
-H1467 l'élévation ; l'orgueil
+H1467 l'élévation ; l'orgueil (araméen)
 H1475 une fosse
 H1477 un descendant de Guni
 H1479 disparaître, passer vite
@@ -468,7 +468,7 @@ H1563 rouler, plier
 H1564 un embryon, une masse informe
 H1574 une coudée courte
 H1575 des guerriers, d'une cité alliée à Tyr
-H1585 finir, être à bout
+H1585 finir, être à bout (araméen)
 H1597 un trésor
 H1601 Goa, lieu près de Jérusalem
 H1604 le dégoût, l'horreur
@@ -508,7 +508,7 @@ H1728 un pêcheur
 H1729 un hameçon (de pêcheur)
 H1738 avoir ses règles
 H1743 piler (dans un mortier)
-H1750 sauter ; l'effroi
+H1750 sauter, bondir
 H1752 habiter
 H1759 fouler, broyer (araméen)
 H1761 un instrument de musique (araméen)
@@ -592,7 +592,7 @@ H2095 prendre garde (araméen)
 H2097 ceci, comme ceci
 H2103 agir avec arrogance (araméen)
 H2104 les Zuzim, ancien peuple de Palestine
-H2110 la mamelle, l'abondance
+H2110 nourrir (araméen)
 H2116 écrasé
 H2120 Zohéleth, un rocher près de Jérusalem
 H2121 débordant, impétueux
@@ -637,7 +637,7 @@ H2281 des gâteaux cuits à la plaque
 H2283 la terreur (de l'Éternel)
 H2297 un, une
 H2303 une pointe
-H2305 la joie
+H2305 la joie (araméen)
 H2306 la poitrine (araméen)
 H2309 le séjour des morts ; ce qui cesse
 H2314 pénétrer, entourer

@@ -500,7 +500,7 @@ H2152 une ardeur brûlante ; la colère
 H2163 fixer (un temps)
 H2168 tailler (la vigne)
 H2176 un chant, un sujet de louange
-H2177 une espèce, une sorte (araméen)
+H2177 une espèce, une sorte
 H2189 l'effroi, un sujet de terreur
 H2203 la poix
 H2249 le Chabor, rivière d'Assyrie

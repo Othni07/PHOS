@@ -70,7 +70,7 @@ H6543 le Perse (araméen)
 H6554 le Parpar, fleuve de Damas
 H6558 un descendant de Pérets
 H6559 Peratsim, montagne de Palestine
-H6562 rompre, briser ; enlever
+H6562 rompre, briser ; enlever (araméen)
 H6568 lire distinctement, exactement (araméen)
 H6574 les excréments
 H6576 déployer, étendre
@@ -174,7 +174,7 @@ H7053 une pointe, une fourche
 H7063 des épines, des ronces
 H7066 acheter (araméen)
 H7078 les discours, ce que l'on dit
-H7082 abattre, couper (araméen)
+H7082 abattre, couper
 H7085 une incision
 H7088 rouler (comme le tisserand)
 H7089 la ruine, la destruction
@@ -228,7 +228,7 @@ H7351 des lambris ou des solives
 H7352 lointain, éloigné (araméen)
 H7359 la miséricorde, la compassion (araméen)
 H7362 plein de compassion
-H7365 servir (à la cour)
+H7365 servir ; se confier en (araméen)
 H7369 qui s'éloigne
 H7370 bouillonner (en parlant du cœur)
 H7371 une pelle à vanner
@@ -280,7 +280,7 @@ H7548 une parfumeuse
 H7555 une lame (de métal)
 H7556 cracher
 H7558 une permission
-H7559 écrire, inscrire (araméen)
+H7559 écrire, inscrire
 H7569 une chaîne
 H7571 le bouillonnement
 H7572 des chaînes
@@ -390,7 +390,7 @@ H8020 Schalman, sans doute un roi d'Assyrie
 H8021 des récompenses, des présents
 H8024 un descendant de Schéla
 H8038 Schémeéber, roi de Tseboïm
-H8046 abattre, détruire
+H8046 abattre, détruire (araméen)
 H8062 un descendant de Schemida
 H8063 une couverture, un tapis
 H8075 être stupéfait (araméen)
@@ -406,7 +406,7 @@ H8120 servir (araméen)
 H8122 le soleil (araméen)
 H8126 un Schumathien
 H8131 haïr (araméen)
-H8136 la répétition, l'année (araméen)
+H8136 la répétition, l'année
 H8139 le sommeil (araméen)
 H8151 ceindre (les reins)
 H8153 le sommeil
@@ -440,7 +440,7 @@ H8265 lancer des regards
 H8277 échapper, survivre
 H8279 un crayon, un poinçon
 H8281 délier ; soutenir
-H8284 une muraille (araméen)
+H8284 une muraille
 H8285 un bracelet
 H8290 un habitant du Saron
 H8291 des ceps
@@ -634,7 +634,7 @@ H1208 fortifié, inaccessible
 H1428 la rive, le bord
 H1531 le réservoir (d'une lampe)
 H1632 dur, blessant
-H1751 broyer, réduire en poudre
+H1751 broyer, réduire en poudre (araméen)
 H1928 Hadarézer (Hadadézer), roi de Syrie
 H1962 la ruine, le malheur
 H2089 une brebis
@@ -677,6 +677,6 @@ H7035 rassembler
 H7212 la vue, le fait de voir
 H7584 une tempête
 H7738 détruire, bouleverser
-H7955 une parole injurieuse
+H7955 une parole injurieuse (araméen)
 H8293 la délivrance
 H8309 les champs, les terres

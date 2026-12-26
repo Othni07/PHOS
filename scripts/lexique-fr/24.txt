@@ -143,7 +143,7 @@ H3319 être achevé (araméen)
 H3329 celui qui est sorti (des entrailles), un descendant
 H3338 les membres
 H3340 un descendant de Jetser
-H3346 le feu, le foyer
+H3346 le feu, le foyer (araméen)
 H3348 Jaké, père d'Agur
 H3352 un oiseleur
 H3357 précieux, cher
@@ -192,7 +192,7 @@ H3650 des ténèbres, une éclipse
 H3657 un plant
 H3666 un paquet, un bagage
 H3670 se cacher
-H3674 un collègue (araméen)
+H3674 un collègue
 H3676 une bannière ou un trône
 H3679 un Chaldéen (araméen)
 H3687 la folie
@@ -204,7 +204,7 @@ H3719 courber
 H3728 écraser, enfoncer
 H3735 être troublé (araméen)
 H3736 envelopper, revêtir
-H3737 un manteau
+H3737 un manteau (araméen)
 H3740 un festin
 H3741 un pâturage ; une citerne
 H3744 un héraut (araméen)
@@ -286,7 +286,7 @@ H4049 renverser (araméen)
 H4052 une retraite, un rebord (d'un mur)
 H4053 une motte (de terre)
 H4056 un autel (araméen)
-H4059 le désert, une fuite
+H4059 la fin (de la nuit), la fuite
 H4062 l'exigence, l'oppression
 H4065 la séduction, l'illusion
 H4072 un précipice
@@ -573,7 +573,7 @@ H5125 se perpétuer
 H5131 l'élévation, la hauteur
 H5134 allaiter
 H5136 être malade, au désespoir
-H5143 le dommage (araméen)
+H5143 le dommage
 H5151 Nahum, le prophète
 H5153 d'airain, de bronze
 H5155 une flûte
@@ -585,7 +585,7 @@ H5185 campé, descendu
 H5187 chargé
 H5192 un poids
 H5195 un plant
-H5202 garder (sa colère) ; surveiller
+H5202 garder (sa colère) ; surveiller (araméen)
 H5204 une lamentation
 H5205 le mouvement (des lèvres)
 H5206 la vie errante
@@ -757,7 +757,7 @@ H6050 un nuage (araméen)
 H6053 un nuage
 H6065 une amende (araméen)
 H6072 fouler
-H6073 une branche (araméen)
+H6073 une branche
 H6078 Ophni, lieu en Benjamin
 H6080 jeter (de la poussière)
 H6088 affliger (araméen)
@@ -781,7 +781,7 @@ H6132 arracher, déraciner (araméen)
 H6146 un ennemi (araméen)
 H6169 des prairies, des lieux nus
 H6171 un âne sauvage
-H6173 la nudité
+H6173 la nudité (araméen)
 H6178 une fente affreuse, un lieu effrayant
 H6180 un descendant d'Éri
 H6183 le ciel

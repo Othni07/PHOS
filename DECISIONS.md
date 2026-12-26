@@ -321,3 +321,7 @@ Les définitions viennent du lexique anglais de James Strong, seul trouvé sous
 licence libre : les lexiques français sont sous droits revendiqués. Le
 responsable a choisi de le faire traduire. Une entrée non traduite reste en
 anglais et le dit, plutôt que de manquer.
+
+Tout est traduit depuis le 26 décembre 2026, par une machine. Chaque définition
+a été rapprochée des mots que Segond emploie pour le même numéro, ce qui a
+révélé une douzaine d'erreurs, corrigées ; personne n'a relu l'ensemble.

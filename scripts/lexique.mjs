@@ -18,6 +18,12 @@ for (const lot of readdirSync(DOSSIER).sort()) {
   }
 }
 
+// Sans les deux sources, on remplacerait le lexique par un fichier vide.
+if (process.argv.length !== 4) {
+  console.error("Usage : node scripts/lexique.mjs <grec.js> <hébreu.js>");
+  process.exit(1);
+}
+
 const mots = {};
 let restants = 0;
 for (const fichier of process.argv.slice(2)) {
