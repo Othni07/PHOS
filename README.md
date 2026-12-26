@@ -122,6 +122,11 @@ résultat s'affiche dans le formulaire pour correction avant l'enregistrement.
 **Taille du texte en salle** : dans Paramètres, de 60 à 250 %. Un texte trop
 long pour l'écran est réduit de lui-même.
 
+**Numéros Strong** : avec la version « LSG Strong », l'onglet Bible montre sous
+les colonnes les numéros des versets choisis, ou du verset chargé. Rien n'en
+paraît en salle ni dans OBS. Le fichier s'installe à part, voir
+`public/data/SOURCES.md`.
+
 **Deux langues côte à côte.** Chaque partie peut porter une traduction :
 « + Traduction » pour la taper, ou « Traduit la partie au-dessus » quand le
 recueil l'avait rangée comme une strophe de plus. Elle s'affiche en salle, à
@@ -309,7 +314,7 @@ npm start            # serveur du culte, d'après la dernière construction
 npm run start:reseau # le même, ouvert au réseau local
 npm run dev          # serveur de développement, cette machine seulement
 npm run dev:reseau   # serveur de développement ouvert au réseau local
-npm test             # 112 tests
+npm test             # 115 tests
 npm run lint
 npm run build
 ```

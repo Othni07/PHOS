@@ -4,9 +4,10 @@
 //
 //   node scripts/convert-bible.mjs <source.xml> <id> "<nom>" "<abrév>" <sortie.json>
 //
-// Deux formats sont reconnus et détectés automatiquement :
+// Trois formats sont reconnus et détectés automatiquement :
 //
 //   OSIS       <verse osisID='Gen.1.1'>   fichiers Biola/unbound
+//   OSIS jalonné  <verse sID="Gen.1.1"/>, avec les numéros Strong s'il en porte
 //   bible.com  <book number="1">…<verse number="1">
 //
 // L'outil est neutre. Le droit d'embarquer une traduction donnée ne l'est pas :
@@ -117,8 +118,56 @@ function parseNumbered() {
   }
 }
 
+const strong = {};
+let numeros = 0;
+
+/** Texte et numéros d'un verset, les positions comptées dans le texte rendu. */
+function lireNumerote(raw) {
+  let texte = "";
+  const mots = [];
+  const ajouter = (morceau) => {
+    // Les insécables de la source sont gardées : elles empêchent un « ; » de
+    // partir seul à la ligne sur l'écran.
+    let propre = decodeEntities(morceau).replace(/[ \t\r\n\u200a\u2009]+/g, " ");
+    if (texte === "" || texte.endsWith(" ")) propre = propre.replace(/^ /, "");
+    texte += propre;
+    return propre.length;
+  };
+  const re = /<w\b([^>]*?)(?:\/>|>([\s\S]*?)<\/w>)|<[^>]+>|[^<]+/g;
+  for (const [entier, attributs, mot] of raw.matchAll(re)) {
+    if (attributs === undefined) {
+      if (!entier.startsWith("<")) ajouter(entier);
+      continue;
+    }
+    const codes = [...attributs.matchAll(/strong:([HG]\d+[a-z]?)/g)].map((m) => m[1]);
+    const debut = texte.length;
+    // Une espace seule marque un mot que la traduction ne rend pas.
+    const longueur = (mot ?? "").trim() === "" ? 0 : ajouter(mot.replace(/<[^>]+>/g, ""));
+    if (codes.length > 0) mots.push([debut, longueur, codes.join(" ")]);
+    numeros += codes.length;
+  }
+  return { texte: texte.trimEnd(), mots };
+}
+
+function parseJalonne() {
+  const re = /<verse\b[^>]*\bsID="(\w+)\.(\d+)\.(\d+)"[^>]*\/>([\s\S]*?)<verse\b[^>]*\beID="\1\.\2\.\3"/g;
+  for (const [, bookId, chapitre, verset, raw] of xml.matchAll(re)) {
+    const { texte, mots } = lireNumerote(raw);
+    const c = Number(chapitre) - 1;
+    place(((result[bookId] ??= [])[c] ??= []), Number(verset), texte);
+    place(((strong[bookId] ??= [])[c] ??= []), Number(verset), mots);
+    verseCount += 1;
+  }
+  for (const id of Object.keys(result)) {
+    result[id] = Array.from(result[id], (v) => toChapters(v ?? []));
+    strong[id] = Array.from(strong[id], (v) => Array.from(v ?? [], (m) => m ?? []));
+  }
+}
+
 const isOsis = /<verse\s+osisID=/.test(xml);
-if (isOsis) {
+if (/<verse\b[^>]*\bsID=/.test(xml)) {
+  parseJalonne();
+} else if (isOsis) {
   parseOsis();
 } else if (/<book\s+number=/.test(xml)) {
   parseNumbered();
@@ -132,7 +181,7 @@ if (isOsis) {
 // être embarquée (§13).
 const rights =
   xml.match(/<bible[^>]*\sstatus="([^"]*)"/)?.[1] ??
-  xml.match(/<rights>([\s\S]*?)<\/rights>/)?.[1]?.trim();
+  xml.match(/<rights\b[^>]*>([\s\S]*?)<\/rights>/)?.[1]?.trim();
 
 const bookCount = Object.keys(result).length;
 if (bookCount === 0) {
@@ -141,11 +190,19 @@ if (bookCount === 0) {
 }
 
 mkdirSync(dirname(output), { recursive: true });
-writeFileSync(output, JSON.stringify({ id, name, abbrev, books: result }), "utf8");
+// Ce que la licence des numéros demande de citer voyage avec eux.
+const credit = rights?.match(/Numéros Strong : .*/)?.[0].trim();
+const avecStrong = numeros > 0 ? { strong, ...(credit ? { credit } : {}) } : {};
+writeFileSync(
+  output,
+  JSON.stringify({ id, name, abbrev, books: result, ...avecStrong }),
+  "utf8",
+);
 
 const sizeMo = (readFileSync(output).length / 1024 / 1024).toFixed(2);
 console.log(
   `${name} : ${bookCount} livres, ${verseCount} versets, ` +
     `${strippedMarkers} marqueurs retirés → ${output} (${sizeMo} Mo)`,
 );
+if (numeros > 0) console.log(`${numeros} numéros Strong.`);
 if (rights) console.log(`Mention de droits du fichier source : ${rights}`);

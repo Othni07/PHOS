@@ -1,0 +1,42 @@
+/* Se lit sans disputer la place aux colonnes : au-delà de quelques lignes, le
+   passage défile chez lui. */
+.strong {
+  flex: none;
+  max-height: 34%;
+  overflow-y: auto;
+  padding: 10px 12px;
+  border-top: 1px solid var(--hairline);
+}
+
+.strong__titre {
+  margin: 0 0 6px;
+  font-size: var(--t-label);
+  font-weight: var(--w-fort);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+.strong__verset {
+  margin: 0 0 6px;
+  font-size: var(--t-body);
+  line-height: 1.7;
+}
+
+.strong__rang {
+  margin-right: 6px;
+  color: var(--slate);
+}
+
+.strong__numero {
+  margin: 0 3px;
+  font-size: var(--t-label);
+  color: var(--slate);
+  user-select: text;
+}
+
+.strong__credit {
+  margin: 0;
+  font-size: var(--t-label);
+  color: var(--slate);
+}

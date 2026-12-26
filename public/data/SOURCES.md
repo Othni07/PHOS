@@ -29,6 +29,7 @@ Deux formats XML sont reconnus, détectés automatiquement :
 | Format      | Repère                          | Origine typique      |
 | ----------- | ------------------------------- | -------------------- |
 | OSIS        | `<verse osisID='Gen.1.1'>`      | Biola / unbound      |
+| OSIS jalonné | `<verse sID="Gen.1.1"/>`       | concordance.bible, avec numéros Strong |
 | « numéroté »| `<book number="1">` + `<verse number="1">` | exports bible.com |
 
 Le script affiche la **mention de droits portée par le fichier source** à
@@ -62,6 +63,22 @@ npm run bible -- <source.xml> <id> "<nom>" "<abrév>" public/data/bible-<id>.jso
 
 Les identifiants attendus par le catalogue de `src/bible/bible.ts` sont `s21`,
 `neg79`, `semeur`, `nbs`, `bfc` et `nfc`.
+
+## La Segond 1910 avec numéros Strong
+
+`bible-strong.json` vient du fichier OSIS « versification originale » de
+[concordance.bible](https://concordance.bible/Sg1910/download/). Le texte est du
+domaine public ; les numéros sont sous **CC BY-NC-ND 4.0** : usage non
+commercial, source citée, aucune version modifiée diffusée. Le fichier reste
+donc hors du dépôt, et la régie affiche la mention exigée sous les numéros.
+
+```
+npm run bible -- Sg1910.osis.xml strong "Louis Segond 1910, numéros Strong" "LSG" public/data/bible-strong.json
+```
+
+Elle suit la numérotation de la Segond imprimée, comme la NEG 1979. La
+`bible-lsg.json` livrée suit la numérotation anglaise : 104 chapitres
+diffèrent, surtout des Psaumes, dont le titre compte ici pour un verset.
 
 ## Versions sous droits
 

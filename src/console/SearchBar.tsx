@@ -180,7 +180,7 @@ export function SearchBar({
         >
           {versionsOffertes.map((v) => (
             <option key={v.id} value={v.id}>
-              {v.abbrev}
+              {v.choix ?? v.abbrev}
             </option>
           ))}
         </select>

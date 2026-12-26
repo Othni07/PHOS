@@ -311,3 +311,11 @@ décimal est refusé. L'application propose toutes ses adresses réseau.
   l'écran est le même, et l'incrustation ne se modifie pas sans accord.
 - *Casse de l'origine, taille des messages* : les navigateurs envoient l'hôte en
   minuscules ; le relais exige déjà le jeton hors de cette machine.
+
+## Numéros Strong (26 décembre 2026)
+
+En régie seulement. Des numéros au milieu d'un verset projeté gêneraient sa
+lecture, et `strong` vit donc à part du texte : aucune sortie n'a eu à changer.
+
+Pas de définitions pour l'instant : les lexiques français trouvés sont sous
+droits revendiqués.

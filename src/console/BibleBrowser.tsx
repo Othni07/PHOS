@@ -2,12 +2,15 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { buildSelection, formatVerseList, type BibleData, type GroupMode } from "../bible/bible.ts";
 import { books, type BookInfo } from "../bible/books.ts";
 import type { BibleVersion } from "../bible/bible.ts";
-import type { Item } from "../types";
+import type { Item, VerseSource } from "../types";
+import { Strong } from "./Strong.tsx";
 import "./BibleBrowser.css";
 
 interface BibleBrowserProps {
   data: BibleData | null;
   version: BibleVersion;
+  /** Verset chargé, dont on montre les numéros quand rien n'est choisi. */
+  courant?: VerseSource;
   onSubmit: (item: Item) => void;
 }
 
@@ -16,7 +19,7 @@ interface BibleBrowserProps {
  * référence par cœur. Complète la recherche, ne la remplace pas : taper
  * « jn 3:16 » reste plus rapide quand on sait ce qu'on cherche.
  */
-export function BibleBrowser({ data, version, onSubmit }: BibleBrowserProps) {
+export function BibleBrowser({ data, version, courant, onSubmit }: BibleBrowserProps) {
   const [book, setBook] = useState<BookInfo | null>(null);
   const [chapter, setChapter] = useState<number | null>(null);
   const [selection, setSelection] = useState<number[]>([]);
@@ -80,6 +83,15 @@ export function BibleBrowser({ data, version, onSubmit }: BibleBrowserProps) {
     anchorRef.current = null;
     (document.activeElement as HTMLElement | null)?.blur();
   }
+
+  // La numérotation change d'une édition à l'autre, surtout dans les Psaumes :
+  // un verset chargé depuis une autre version montrerait les mots du voisin.
+  const passage =
+    book && chapter && selection.length > 0
+      ? { bookId: book.id, chapter, verses: [...selection].sort((a, b) => a - b) }
+      : courant?.versionId === data?.id && courant
+        ? { ...courant, verses: [courant.verse] }
+        : null;
 
   const summary =
     book && chapter && selection.length > 0
@@ -161,6 +173,8 @@ export function BibleBrowser({ data, version, onSubmit }: BibleBrowserProps) {
           </div>
         </div>
       )}
+
+      {data?.strong && passage && <Strong data={data} {...passage} />}
 
       {verses && (
         <div className="browser__foot">

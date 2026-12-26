@@ -829,7 +829,12 @@ export function ConsolePage() {
 
           <div className="lib__panel" role="tabpanel">
             {tab === "bible" && (
-              <BibleBrowser data={bible} version={version} onSubmit={addItem} />
+              <BibleBrowser
+                data={bible}
+                version={version}
+                courant={state.slide?.source}
+                onSubmit={addItem}
+              />
             )}
             {tab === "cantiques" && (
               <SongEditor

@@ -4,11 +4,15 @@
 import type { Item, Slide, VerseSource } from "../types.ts";
 import { booksById, type BookInfo } from "./books.ts";
 import { formatReference, type ParsedReference } from "./reference.ts";
+import type { MotStrong } from "./strong.ts";
 
 export interface BibleVersion {
   id: string;
   name: string;
+  /** Projetée avec la référence. */
   abbrev: string;
+  /** Nom dans la liste de la régie, quand l'abréviation ne distingue pas. */
+  choix?: string;
 }
 
 /**
@@ -26,6 +30,8 @@ export const catalogue: BibleVersion[] = [
   { id: "nbs", name: "Nouvelle Bible Segond", abbrev: "NBS" },
   { id: "bfc", name: "Bible en français courant", abbrev: "BFC" },
   { id: "nfc", name: "Nouvelle français courant", abbrev: "NFC" },
+  // Le même texte pour l'assemblée, donc la même abréviation à l'écran.
+  { id: "strong", name: "Louis Segond 1910, numéros Strong", abbrev: "LSG", choix: "LSG Strong" },
 ];
 
 /** Livrées avec le dépôt : toujours disponibles, et point de départ sûr. */
@@ -37,6 +43,10 @@ export interface BibleData {
   abbrev: string;
   /** osisID → chapitres → versets. Index 0 = chapitre 1 / verset 1. */
   books: Record<string, string[][]>;
+  /** Mêmes index que `books`. Absent des versions sans numéros Strong. */
+  strong?: Record<string, MotStrong[][][]>;
+  /** Mention exigée par la licence des données, à montrer avec elles. */
+  credit?: string;
 }
 
 export type LookupResult =
