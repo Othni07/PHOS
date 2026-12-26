@@ -1,0 +1,682 @@
+H6248 une pensée, un avis
+H6250 une pensée, un dessein
+H6254 un habitant d'Aschtaroth
+H6261 prêt, disponible au bon moment
+H6263 préparé, prêt (araméen)
+H6266 durable ; magnifique (en parlant d'un vêtement)
+H6272 être embrasé, brûlé
+H6276 durable, considérable (en parlant de biens)
+H6283 l'abondance
+H6284 briser, disperser
+H6291 une figue verte
+H6308 délivrer
+H6314 un relâche, une cessation
+H6323 être troublé, désespéré
+H6324 un descendant de Puva
+H6330 un sujet de trébucher, un remords
+H6336 un Puthien
+H6338 affiner (l'or)
+H6344 un testicule ; la cuisse
+H6345 la crainte, l'effroi
+H6349 l'impétuosité, le bouillonnement
+H6350 la légèreté, la témérité
+H6351 prendre au filet, enchaîner
+H6353 un potier (araméen)
+H6356 une fosse ; une plaie (dans une étoffe)
+H6361 une tunique ou un pantalon (araméen)
+H6366 le tranchant
+H6371 la graisse, l'embonpoint
+H6375 le tremblement, le chancellement
+H6376 Pischon, fleuve d'Éden
+H6379 couler
+H6384 un descendant de Pallu
+H6386 diviser, partager (araméen)
+H6387 la moitié (araméen)
+H6390 un ruisseau ; un groupe
+H6392 une classe, une division (araméen)
+H6393 le fer, l'acier (des chars)
+H6394 Pildasch, neveu d'Abraham
+H6402 le service, le culte (araméen)
+H6407 un descendant de Palthi
+H6415 le droit, la décision
+H6416 qui revient au juge
+H6417 un juge ; le jugement
+H6422 un certain, un tel
+H6426 trembler, être ébranlé
+H6434 un angle, un coin
+H6436 une sorte de pâtisserie ou de baume
+H6445 traiter avec mollesse, dorloter
+H6448 parcourir du regard ou compter
+H6451 l'abondance
+H6461 disparaître
+H6463 crier (comme en couches)
+H6477 le tranchant émoussé (d'un outil)
+H6479 une rayure pelée (sur une branche)
+H6480 déchirer, entrouvrir (la terre)
+H6483 Pitsets, un sacrificateur
+H6488 la garde, la surveillance
+H6495 l'ouverture de la prison, la délivrance
+H6498 la coloquinte sauvage
+H6500 être fertile
+H6507 une graine, une semence
+H6512 un trou (de rat)
+H6516 Parvaïm, pays de l'or
+H6518 un chef, ou un village ouvert
+H6526 une race, une engeance
+H6527 folâtrer, improviser (au son du luth)
+H6528 un grain tombé
+H6542 un Perse
+H6543 le Perse (araméen)
+H6554 le Parpar, fleuve de Damas
+H6558 un descendant de Pérets
+H6559 Peratsim, montagne de Palestine
+H6562 rompre, briser ; enlever
+H6568 lire distinctement, exactement (araméen)
+H6574 les excréments
+H6576 déployer, étendre
+H6580 l'égarement, l'excès
+H6582 mettre en pièces
+H6585 marcher, s'avancer
+H6587 un pas
+H6592 une interprétation, une explication
+H6608 l'ouverture, la révélation (d'une parole)
+H6609 une épée nue
+H6614 un habit de fête
+H6615 la sottise, la simplicité
+H6618 rusé, tortueux
+H6626 rompre en morceaux
+H6639 enflé
+H6640 la volonté, une décision (araméen)
+H6641 tacheté : un oiseau de proie ou une hyène
+H6642 tendre, donner
+H6652 un tas
+H6653 une gerbe, une javelle
+H6656 est-ce vrai ? est-ce de propos délibéré ? (araméen)
+H6665 la justice, la bienfaisance (araméen)
+H6668 briller comme l'or
+H6671 faire de l'huile (au pressoir)
+H6681 pousser des cris de joie
+H6683 l'abîme (de la mer)
+H6702 brûler, consumer
+H6704 desséché
+H6705 être éclatant de blancheur
+H6707 un lieu desséché
+H6709 l'infection, la mauvaise odeur
+H6713 la blancheur, l'éclat
+H6715 blanc
+H6719 un chasseur
+H6729 la prison, les fers
+H6733 une fleur
+H6736 une idole ; l'image, la beauté
+H6737 faire semblant, se mettre en route
+H6742 un pain, un gâteau
+H6745 un plat
+H6746 un plat
+H6749 s'enfoncer (dans l'eau)
+H6773 la soif ; une terre altérée
+H6784 se dessécher
+H6798 être maigre, stérile
+H6802 une balle ; une tiare enroulée
+H6803 un vase
+H6804 un conduit, un tuyau
+H6813 être transporté, déplacé (en parlant d'une tente)
+H6816 une sculpture, un ouvrage sculpté
+H6821 être attaché, collé à
+H6824 un débordement
+H6830 du nord
+H6831 un descendant de Tsephon
+H6832 les excréments
+H6836 une tour, un lieu de veille
+H6838 un gâteau, une galette
+H6841 un bouc (araméen)
+H6844 une garde, une sentinelle
+H6849 un sort, un tour ; une couronne
+H6851 un saule
+H6852 s'en retourner ou se lever de bon matin
+H6858 le chapiteau (d'une colonne)
+H6861 un sac
+H6866 être brûlé
+H6878 le besoin
+H6888 Tseréra, lieu près de la vallée du Jourdain
+H6894 un kab, mesure (environ 2 litres)
+H6896 l'estomac (d'un animal)
+H6897 le bas-ventre
+H6898 une tente, une alcôve
+H6899 un amas
+H6904 un bélier, une machine de guerre
+H6905 en présence de, devant
+H6910 une collection, un ramassis (d'idoles)
+H6930 oriental
+H6935 les Kadmoniens, un peuple d'Orient
+H6940 l'obscurité
+H6941 avec tristesse, en habits de deuil
+H6961 un cordeau (à mesurer)
+H6970 Koa, région voisine de Babylone
+H6972 passer l'hiver
+H6983 tendre un piège
+H6985 un peu, à peine
+H6987 la destruction, la ruine
+H6988 l'encens, l'odeur des sacrifices
+H6990 être retranché, court
+H6993 un fléau, une destruction
+H7000 fermé, clos
+H7002 brûlé, fumant (en parlant du parfum)
+H7006 vomir
+H7007 l'été (araméen)
+H7009 un adversaire
+H7012 le fait de se lever
+H7013 la pointe (de la lance)
+H7022 l'ignominie
+H7048 les railleries
+H7051 un frondeur
+H7052 léger, misérable (en parlant de la nourriture)
+H7053 une pointe, une fourche
+H7063 des épines, des ronces
+H7066 acheter (araméen)
+H7078 les discours, ce que l'on dit
+H7082 abattre, couper (araméen)
+H7085 une incision
+H7088 rouler (comme le tisserand)
+H7089 la ruine, la destruction
+H7091 un serpent
+H7102 la casse, écorce parfumée
+H7103 Ketsia, fille de Job
+H7104 Émek-Ketsits, une vallée de Benjamin
+H7108 se mettre en colère, s'irriter (araméen)
+H7109 l'indignation (araméen)
+H7111 un éclat de bois ; ce qui est brisé
+H7113 couper, tailler (araméen)
+H7115 l'impatience
+H7120 froid, frais
+H7129 le combat (araméen)
+H7137 un accident (nocturne)
+H7150 un message, une proclamation
+H7171 la destruction
+H7180 un concombre
+H7190 l'obstination, la dureté
+H7199 un archer
+H7201 un oiseau de proie, le milan
+H7202 celui qui voit
+H7207 la vue, le fait de voir
+H7208 Réuma, concubine de Nachor
+H7209 un miroir
+H7213 s'élever ou être en ruine
+H7220 Rosch, fils de Benjamin ; aussi un peuple
+H7221 un commencement
+H7222 la principale (pierre), la tête
+H7224 premier
+H7226 un chevet
+H7234 étendre, garnir (un lit)
+H7252 l'action de se coucher
+H7265 mettre en colère, irriter (araméen)
+H7266 la colère (araméen)
+H7268 tremblant, angoissé
+H7269 l'inquiétude, le tremblement
+H7277 une troupe, une multitude
+H7282 paisible, tranquille
+H7283 s'assembler en tumulte
+H7295 orgueilleux, hautain
+H7296 l'orgueil
+H7297 être effrayé
+H7318 la louange
+H7319 des louanges
+H7322 être ébranlé
+H7325 laisser couler
+H7333 un prince, un chef
+H7335 cligner (des yeux)
+H7351 des lambris ou des solives
+H7352 lointain, éloigné (araméen)
+H7359 la miséricorde, la compassion (araméen)
+H7362 plein de compassion
+H7365 servir (à la cour)
+H7369 qui s'éloigne
+H7370 bouillonner (en parlant du cœur)
+H7371 une pelle à vanner
+H7372 être mouillé
+H7373 plein de sève, vert
+H7374 l'effroi
+H7375 reprendre sa fraîcheur
+H7377 l'humidité, la pluie
+H7382 l'odeur (araméen)
+H7391 le découragement, la faiblesse
+H7396 un char
+H7398 un char
+H7407 des pièges, des complots
+H7419 un monceau (de cadavres)
+H7421 un Syrien
+H7424 une jument, un coursier
+H7427 fièrement, la tête haute
+H7435 un habitant de Rama
+H7438 un cri (de délivrance)
+H7439 retentir, résonner (en parlant d'un carquois)
+H7443 l'autruche
+H7444 un chant de triomphe
+H7449 Résen, ville d'Assyrie
+H7450 arroser, humecter
+H7465 brisé
+H7471 de pâturage, engraissé
+H7477 être agité
+H7478 l'étourdissement
+H7479 un voile
+H7483 la crinière flottante (du cheval) ou un tonnerre
+H7487 florissant (araméen)
+H7500 la guérison, un remède
+H7507 le dossier ou le support (d'un siège)
+H7510 la défaillance
+H7513 un radeau
+H7514 s'appuyer
+H7516 la vase
+H7517 une étable
+H7518 un morceau, un débris
+H7519 courir ; se plaire à
+H7520 regarder avec envie
+H7527 percer
+H7528 paver, orner
+H7539 le bois pourri
+H7544 aromatisé
+H7546 un parfumeur
+H7547 un parfum
+H7548 une parfumeuse
+H7555 une lame (de métal)
+H7556 cracher
+H7558 une permission
+H7559 écrire, inscrire (araméen)
+H7569 une chaîne
+H7571 le bouillonnement
+H7572 des chaînes
+H7573 atteler
+H7577 des chaînes
+H7578 la terreur
+H7583 regarder avec étonnement
+H7587 un descendant de Saül
+H7591 la ruine, les décombres
+H7595 une décision, une demande (araméen)
+H7601 piller
+H7608 la parenté, des proches parentes
+H7612 la dévastation
+H7615 un Sabéen
+H7616 des morceaux, des débris
+H7625 une tribu (araméen)
+H7627 Schebat, onzième mois de l'année
+H7632 une flamme, une étincelle
+H7636 un filet, un ornement pour la tête
+H7638 un treillis, un ouvrage en réseau
+H7640 le pan, la traîne (d'une robe)
+H7642 un limaçon
+H7653 le rassasiement
+H7656 Schiba, nom d'un puits
+H7658 sept
+H7661 l'embarras, la perplexité
+H7672 être bouleversé, consterné (araméen)
+H7691 une erreur, un égarement
+H7712 s'efforcer (araméen)
+H7714 Schadrac, compagnon de Daniel
+H7717 un témoin
+H7721 l'action de s'élever
+H7729 le retour, la tranquillité
+H7730 un fourré, des branches entrelacées
+H7734 se retirer, reculer
+H7735 faire croître ou entourer d'une haie
+H7736 ravager
+H7742 méditer
+H7756 un Sucathien
+H7762 l'ail
+H7765 un descendant de Schuni
+H7772 Schoa, un peuple d'Orient
+H7773 un cri (de détresse)
+H7781 un descendant de Schupham
+H7787 scier
+H7790 un ennemi, celui qui épie
+H7795 en rangées ou une sorte de blé
+H7796 Sorek, vallée de Palestine
+H7801 les habitants de Suse (araméen)
+H7807 baissé, abattu
+H7808 une pensée, une méditation
+H7813 la nage, un lieu où l'on nage
+H7815 la suie, la noirceur
+H7816 une fosse
+H7818 presser (des raisins)
+H7821 l'action d'égorger
+H7824 couvert de bois, lambrissé
+H7827 l'ongle odorant, un parfum
+H7835 devenir noir
+H7839 l'aurore : la fleur de la jeunesse
+H7840 noirâtre, hâlé
+H7846 la transgression, un égarement
+H7850 un fouet
+H7855 une accusation
+H7856 Sitna (« hostilité »), nom d'un puits
+H7859 un côté (araméen)
+H7863 l'élévation, la grandeur
+H7865 Sion, autre nom de l'Hermon
+H7869 la vieillesse
+H7870 les captifs, le retour des captifs
+H7871 le séjour
+H7873 occupé, à l'écart
+H7876 oublier, négliger
+H7885 une rame ; un fléau
+H7886 Schilo : nom souvent compris comme celui du Messie
+H7893 le marbre blanc
+H7899 une épine
+H7900 un abri, une clôture
+H7904 être ardent (en parlant de chevaux)
+H7905 un dard, une pointe
+H7907 l'esprit, l'intelligence ; peut-être un coq
+H7914 un objet précieux ; un navire
+H7915 un couteau
+H7917 loué, à gages
+H7920 être attentif, considérer (araméen)
+H7923 la privation d'enfants
+H7929 l'épaule, l'omoplate
+H7930 un descendant de Sichem
+H7933 une demeure
+H7942 Schicron, lieu en Juda
+H7944 une faute, une erreur
+H7946 tranquille, en repos
+H7949 blanc comme la neige ; tomber la neige
+H7953 retirer, reprendre (l'âme)
+H7954 être tranquille (araméen)
+H7959 la sécurité, la prospérité
+H7963 la prospérité, le bonheur (araméen)
+H7976 une pousse, un rejeton
+H7986 impérieuse, sans retenue
+H7988 l'arrière-faix, le nouveau-né
+H7995 l'abattage (d'un arbre)
+H7996 Schalléketh, porte du temple
+H8005 une rétribution
+H8011 un châtiment, une rétribution
+H8016 un descendant de Schillem
+H8020 Schalman, sans doute un roi d'Assyrie
+H8021 des récompenses, des présents
+H8024 un descendant de Schéla
+H8038 Schémeéber, roi de Tseboïm
+H8046 abattre, détruire
+H8062 un descendant de Schemida
+H8063 une couverture, un tapis
+H8075 être stupéfait (araméen)
+H8079 un lézard ou une araignée
+H8101 un Schimeathien
+H8103 un murmure de moquerie, l'opprobre
+H8108 une garde
+H8109 les paupières
+H8116 Schimrith, une Moabite
+H8117 un descendant de Schimron
+H8118 un Samaritain
+H8120 servir (araméen)
+H8122 le soleil (araméen)
+H8126 un Schumathien
+H8131 haïr (araméen)
+H8136 la répétition, l'année (araméen)
+H8139 le sommeil (araméen)
+H8151 ceindre (les reins)
+H8153 le sommeil
+H8161 le retentissement (des sabots)
+H8164 des gouttes de pluie, une ondée
+H8176 calculer, estimer
+H8180 une mesure, une poignée
+H8182 affreux, détestable
+H8194 le fromage
+H8200 juger (araméen)
+H8207 la vipère, le céraste
+H8212 l'urètre
+H8218 l'humiliation, l'état d'abaissement
+H8220 la nonchalance, la paresse (des mains)
+H8225 un habitant de Schepham
+H8226 cacher, couvrir
+H8228 l'abondance
+H8231 être beau, agréable
+H8233 la beauté
+H8235 la beauté (du ciel), la clarté
+H8237 un tapis, un dais
+H8238 l'aurore, le point du jour (araméen)
+H8241 un débordement (de colère)
+H8243 la jambe (araméen)
+H8244 être attentif, veiller ; être lié
+H8249 un breuvage
+H8253 la tranquillité
+H8258 un creux
+H8260 qui a des cadres, fermé d'un treillis
+H8265 lancer des regards
+H8277 échapper, survivre
+H8279 un crayon, un poinçon
+H8281 délier ; soutenir
+H8284 une muraille (araméen)
+H8285 un bracelet
+H8290 un habitant du Saron
+H8291 des ceps
+H8292 le son des flûtes ; une moquerie
+H8305 peigné (en parlant du lin)
+H8306 un nerf, un muscle
+H8308 courir çà et là
+H8310 Sarsekim, un chef babylonien
+H8320 fauve, roux (en parlant de chevaux)
+H8326 le nombril
+H8331 une chaînette
+H8332 le bannissement (araméen)
+H8338 conduire
+H8341 donner la sixième partie
+H8351 le tumulte (de l'orgueil)
+H8358 boire avec excès
+H8360 l'action de boire
+H8363 un plant, un rejeton
+H8364 un descendant de Schutélach
+H8368 se former, apparaître (en parlant de tumeurs)
+H8369 Schéthar, prince de Perse
+H8374 avoir en horreur
+H8375 le désir ardent
+H8379 la limite, les bornes
+H8381 la malédiction
+H8383 la peine, les efforts
+H8395 la ruine
+H8399 la destruction
+H8400 une tache (à l'œil)
+H8406 être brisé (araméen)
+H8408 un bienfait
+H8409 un coup, un châtiment
+H8417 un défaut, la folie
+H8418 un chœur, une marche solennelle
+H8428 provoquer, attrister
+H8429 être effrayé, stupéfait (araméen)
+H8437 celui qui opprime
+H8440 un descendant de Thola
+H8448 une manière d'agir
+H8452 une loi, une manière d'agir
+H8455 une massue
+H8456 retrancher, abattre
+H8466 un campement
+H8470 un descendant de Thachan
+H8477 Tahasch, neveu d'Abraham
+H8479 sous, dessous (araméen)
+H8491 le Thitsite, surnom de Joha
+H8493 Thirja, un Israélite
+H8497 se tenir (aux pieds de)
+H8499 une demeure ; une place préparée
+H8501 opprimer ou opprimé
+H8502 une chose parfaite, la perfection
+H8509 un manteau
+H8514 la sécheresse
+H8516 un vêtement
+H8517 la neige (araméen)
+H8522 un carquois
+H8524 élevé, haut
+H8527 un disciple, un élève
+H8529 habillé d'écarlate
+H8530 bâti pour des forteresses, élevé
+H8534 des rameaux
+H8542 Thammuz, dieu des Phéniciens
+H8554 un habitant de Thimna
+H8557 la fonte (du limaçon)
+H8564 un poteau (qui sert de signe)
+H8565 un chacal ou un monstre marin
+H8578 second (araméen)
+H8579 une seconde fois (araméen)
+H8589 l'humiliation, le jeûne
+H8592 la force, la violence
+H8600 la dispersion
+H8601 des morceaux cuits
+H8603 Tophel, lieu près du désert
+H8606 l'horreur, l'épouvante
+H8611 celui à qui l'on crache au visage, un objet de mépris
+H8613 Topheth, lieu de crémation
+H8617 le pouvoir de résister
+H8618 un adversaire
+H8619 une trompette
+H8623 puissant, fort
+H8627 être affermi (araméen)
+H8629 le son (de la trompette)
+H8635 une race, une engeance
+H8637 apprendre à marcher
+H8638 traduire
+H8642 une offrande
+H8644 un remède, la guérison
+H8645 le rouvre ou le cyprès
+H8652 un portier (araméen)
+H8654 un Thireathien
+H8662 Tharthak, divinité des Avviens
+H8665 tissé (en parlant de la tunique)
+H8667 un dépôt
+H8670 un don, un présent
+G2258 j'étais, il était
+G925 appesantir
+G2700 percer de traits
+G3176 très grand
+G1499 même si, si toutefois
+G2252 j'étais
+G4007 particule d'insistance : bien que, même
+G5414 la cargaison
+G3363 afin que ne… pas
+G2568 Beaux-Ports, baie de Crète
+G1511 être
+G3818 de Pacatienne, partie de la Phrygie
+G848 de lui-même, son
+G933 un palais
+G3386 à plus forte raison
+G3603 c'est-à-dire, ce qui est
+G5104 certes, assurément
+G4555 la sardoine, pierre précieuse
+G5600 que je sois, qu'il soit
+G3505 Néron, empereur romain
+G3364 certainement pas, en aucun cas
+G3378 est-ce que… ne… pas ?
+G5026 cette, celle-ci
+G2076 il est, elle est, c'est
+G1508 sinon, si ce n'est
+G1827 convaincre, condamner
+G2277 qu'il soit
+G2071 il sera
+G3801 celui qui est, qui était et qui vient
+G2070 nous sommes
+G1488 tu es
+G3872 un dépôt, ce qui est confié
+G2077 qu'il soit, que cela soit
+G1970 étouffer
+G1509 si ce n'est, à moins que
+G534 désormais, dès maintenant
+G1513 si peut-être
+G1002 un trait, une flèche
+G5332 un magicien, un empoisonneur
+G1498 qu'il puisse être, serait
+G3658 une foule, une compagnie
+G3720 du matin
+G3662 ressembler à
+G149 une chose honteuse
+G3390 une métropole
+G348 empêcher, arrêter
+G5120 de celui-ci
+G2461 la cavalerie
+G4668 un habitant de Smyrne
+G3620 l'édification
+G4452 encore, jamais
+G33 allons ! à vous !
+G3391 une, une seule ; première
+G2179 d'Éphèse
+G1507 rouler, enrouler
+G197 plus exactement
+G3362 si… ne… pas, à moins que
+G5607 étant
+G2075 vous êtes
+G168 l'impureté
+G2468 sois
+G4384 ordonner d'avance
+G1400 esclave, asservi
+G1302 pourquoi ?
+G1536 si quelqu'un, quiconque
+G962 Bethabara, lieu près du Jourdain
+G1418 préfixe : difficilement, mal
+G4055 plus abondant, plus grand
+G3569 maintenant, à présent
+G3387 est-ce que quelqu'un, peut-être
+G4707 très empressé, plus zélé
+G2313 combattre contre Dieu
+G542 voir entièrement
+G1490 sinon, autrement
+G2858 un Colossien
+G1527 un par un, l'un après l'autre
+G1526 ils sont, elles sont
+G5025 celles-ci, ces
+G5123 c'est-à-dire
+H25 le père de Gabaon, un Israélite (Jeïel)
+H58 un cours d'eau ; une prairie ou une grande pierre (sens incertain)
+H71 l'Abana, fleuve de Damas
+H415 « Dieu, le Dieu d'Israël », nom d'un autel de Jacob
+H416 « Dieu de Béthel », nom d'un autel de Jacob
+H434 vain, sans valeur
+H580 nous
+H704 Arba, ancêtre des Anakim (dans Kirjath-Arba)
+H726 un Édomite
+H798 les pentes du Pisga, à l'est du Jourdain
+H799 le feu de la loi
+H800 le feu, un sacrifice par le feu
+H897 la nourriture, une proie
+H1037 Beth-Millo, une forteresse
+H1089 effrayer, troubler
+H1208 fortifié, inaccessible
+H1428 la rive, le bord
+H1531 le réservoir (d'une lampe)
+H1632 dur, blessant
+H1751 broyer, réduire en poudre
+H1928 Hadarézer (Hadadézer), roi de Syrie
+H1962 la ruine, le malheur
+H2089 une brebis
+H2316 Hadar, fils d'Ismaël
+H2409 un sacrifice d'expiation (araméen)
+H2439 se hâter
+H2716 les excréments
+H2755 la fiente de pigeon, ou une plante de ce nom
+H2958 pas encore
+H3070 « l'Éternel pourvoira », nom du mont Morija
+H3072 « l'Éternel notre justice »
+H3073 « l'Éternel paix », nom d'un autel de Gédéon
+H3074 « l'Éternel est ici », nom de la ville
+H3128 « Colombe des térébinthes lointains » : titre d'un psaume
+H3186 tarder
+H3197 une main, un côté
+H3237 toucher
+H3249 celui qui se détourne
+H3264 une forêt
+H3274 Jeïsch, un Édomite ; aussi un Israélite
+H3451 la désolation, la mort soudaine
+H3661 planter ; protéger
+H4000 enseignant, instruisant
+H4078 ce qui suffit, chaque fois que
+H4280 un cloaque
+H4328 un fondement
+H4630 une plaine, un lieu découvert
+H4882 le pillage
+H5300 Nephischesim, un Néthinien
+H5336 préservé, gardé
+H5886 En-Thannim (« source du dragon »), près de Jérusalem
+H5991 Ammihur, père du roi de Gueschur
+H5993 Ammi-Nadib, ou « mon noble peuple »
+H6259 préparé, prêt
+H6359 libre, exempté (de service)
+H6564 un bouillon, des morceaux (de viande)
+H6708 un lieu nu, exposé au soleil
+H6840 un trésor caché
+H7035 rassembler
+H7212 la vue, le fait de voir
+H7584 une tempête
+H7738 détruire, bouleverser
+H7955 une parole injurieuse
+H8293 la délivrance
+H8309 les champs, les terres

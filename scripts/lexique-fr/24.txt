@@ -400,7 +400,7 @@ H4517 un sistre, instrument que l'on secoue
 H4523 celui qui souffre, qui est abattu
 H4527 un entourage ; de pierre taillée
 H4528 un portique, un vestibule
-H4530 la pauvreté
+H4530 la mesure (d'une offrande) ; selon ses moyens
 H4535 le retranchement, à tour de rôle
 H4536 le commerce
 H4538 un vin mêlé
@@ -559,7 +559,7 @@ H5082 la dignité, la prospérité
 H5083 un cadeau (de prostitution)
 H5084 un fourreau
 H5085 un fourreau : le corps, intérieur (araméen)
-H5089 l'éclat, la splendeur
+H5089 l'éclat ; une lamentation
 H5093 des lamentations
 H5097 un pâturage
 H5105 la clarté du jour
