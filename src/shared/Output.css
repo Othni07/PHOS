@@ -153,8 +153,12 @@
      28 px dans la vignette « Suivant » là où la proportion en voulait 11, et
      le texte y débordait au lieu de montrer ce qui allait suivre. La vignette
      est ainsi une réduction fidèle, pas une approximation. */
-  font-size: calc(4cqw * var(--corps-ajuste, 1));
+  font-size: calc(4cqw * var(--salle-taille, 1) * var(--corps-ajuste, 1));
   line-height: 1.32;
+  /* Grossi, un mot long dépasserait la largeur sans que l'ajustement, qui ne
+     mesure que la hauteur, n'en sache rien. */
+  max-width: 100%;
+  overflow-wrap: break-word;
   text-wrap: balance;
   white-space: pre-line;
 }
@@ -176,15 +180,14 @@
 
 .output__slide--double .output__body {
   min-width: 0;
-  font-size: calc(2.9cqw * var(--corps-ajuste, 1));
-  overflow-wrap: break-word;
+  font-size: calc(2.9cqw * var(--salle-taille, 1) * var(--corps-ajuste, 1));
 }
 
 /* Le plafond à 20 px rendait la référence illisible du fond de la salle sur
    un vidéoprojecteur en 1920. Elle suit désormais la taille du verset. */
 .output__reference {
   margin: 0;
-  font-size: calc(2cqw * var(--corps-ajuste, 1));
+  font-size: calc(2cqw * var(--salle-taille, 1) * var(--corps-ajuste, 1));
   color: #b9c6d0;
   letter-spacing: 0.02em;
 }

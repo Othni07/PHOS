@@ -70,6 +70,10 @@
 @container panneau (max-width: 620px) {
   .editor__body {
     grid-template-columns: minmax(0, 1fr);
+    /* La liste défile chez elle : une rangée « auto » la croit donc réductible
+       à rien, et l'écrasait dès que le volet manquait de hauteur. Les boutons
+       d'export venaient alors se poser sur son titre. */
+    grid-auto-rows: max-content;
   }
 
   .editor__body > *:not(.editor__list),

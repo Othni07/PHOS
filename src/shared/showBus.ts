@@ -6,8 +6,10 @@ import {
 } from "./appearance.ts";
 import {
   defaultBackground,
+  defaultTailleSalle,
   defaultTicker,
   normalizeBackground,
+  normalizeTailleSalle,
   normalizeTicker,
   type ProjectionBackground,
   type Ticker,
@@ -32,6 +34,7 @@ export const initialShowState: ShowState = {
   appearance: defaultAppearance,
   background: defaultBackground,
   ticker: defaultTicker,
+  tailleSalle: defaultTailleSalle,
   visAVis: false,
 };
 
@@ -63,6 +66,7 @@ export function reviveShowState(raw: unknown): ShowState {
     appearance: normalizeAppearance(value.appearance),
     background: normalizeBackground(value.background),
     ticker: normalizeTicker(value.ticker),
+    tailleSalle: normalizeTailleSalle(value.tailleSalle),
     visAVis: value.visAVis === true,
   };
 }
@@ -71,6 +75,7 @@ export interface Settings {
   appearance: OverlayAppearance;
   background: ProjectionBackground;
   ticker: Ticker;
+  tailleSalle: number;
   visAVis: boolean;
 }
 
@@ -83,6 +88,7 @@ export function loadSettings(): Settings {
         appearance: normalizeAppearance(value.appearance),
         background: normalizeBackground(value.background),
         ticker: normalizeTicker(value.ticker),
+        tailleSalle: normalizeTailleSalle(value.tailleSalle),
         visAVis: value.visAVis === true,
       };
     }
@@ -93,6 +99,7 @@ export function loadSettings(): Settings {
     appearance: defaultAppearance,
     background: defaultBackground,
     ticker: defaultTicker,
+    tailleSalle: defaultTailleSalle,
     visAVis: false,
   };
 }
@@ -120,6 +127,7 @@ export function createShowBus() {
           appearance: state.appearance,
           background: state.background,
           ticker: state.ticker,
+          tailleSalle: state.tailleSalle,
           visAVis: state.visAVis,
         };
         window.localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));

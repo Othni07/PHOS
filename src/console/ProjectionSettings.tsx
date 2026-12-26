@@ -12,6 +12,8 @@ import {
   SCALE_MAX,
   SCALE_MIN,
   TICKER_MAX_LENGTH,
+  TAILLE_SALLE_MAX,
+  TAILLE_SALLE_MIN,
   type ProjectionBackground,
   type Ticker,
 } from "../shared/settings.ts";
@@ -23,6 +25,8 @@ interface ProjectionSettingsProps {
   ticker: Ticker;
   onBackground: (background: ProjectionBackground) => void;
   onTicker: (ticker: Ticker) => void;
+  tailleSalle: number;
+  onTailleSalle: (taille: number) => void;
   visAVis: boolean;
   onVisAVis: (visAVis: boolean) => void;
 }
@@ -36,6 +40,8 @@ export function ProjectionSettings({
   ticker,
   onBackground,
   onTicker,
+  tailleSalle,
+  onTailleSalle,
   visAVis,
   onVisAVis,
 }: ProjectionSettingsProps) {
@@ -114,6 +120,29 @@ export function ProjectionSettings({
 
   return (
     <>
+      <h3 className="appearance__heading">Texte en salle</h3>
+
+      <div className="appearance__section">
+        <label className="appearance__field">
+          <span className="appearance__label">
+            Taille du texte
+            <span className="appearance__value">{Math.round(tailleSalle * 100)} %</span>
+          </span>
+          <input
+            type="range"
+            min={TAILLE_SALLE_MIN}
+            max={TAILLE_SALLE_MAX}
+            step={0.05}
+            value={tailleSalle}
+            onChange={(e) => onTailleSalle(Number(e.target.value))}
+          />
+        </label>
+        <p className="appearance__help">
+          Un texte trop long pour l'écran est réduit de lui-même, juste assez pour
+          tenir. L'incrustation OBS a son propre réglage, plus haut.
+        </p>
+      </div>
+
       <h3 className="appearance__heading">Fond de la projection en salle</h3>
 
       <div className="appearance__section">

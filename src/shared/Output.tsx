@@ -68,12 +68,13 @@ export function Output({ state }: OutputProps) {
   const cle = slide ? slide.reference + slide.body + (traduction ?? "") : "";
   const { cadre, contenu } = useAjustement<HTMLDivElement, HTMLDivElement>(
     cle,
+    state.tailleSalle,
   );
 
   return (
     <div
       className="output"
-      style={{ ...appearanceVars(state.appearance), ...projectionVars(background, ticker) }}
+      style={{ ...appearanceVars(state.appearance), ...projectionVars(background, ticker, state.tailleSalle) }}
     >
       {/* Le fond reste en place quand l'écran passe au noir : il n'appartient
           pas au contenu projeté, c'est le décor de la salle. */}

@@ -27,6 +27,11 @@ export const defaultBackground: ProjectionBackground = {
   scale: 1,
 };
 
+/** Multiplicateur de la taille du texte en salle, 1 = taille d'origine. */
+export const defaultTailleSalle = 1;
+export const TAILLE_SALLE_MIN = 0.6;
+export const TAILLE_SALLE_MAX = 2.5;
+
 export const defaultTicker: Ticker = {
   enabled: false,
   text: "",
@@ -56,6 +61,10 @@ export function normalizeBackground(raw: unknown): ProjectionBackground {
   };
 }
 
+export function normalizeTailleSalle(raw: unknown): number {
+  return clamp(raw, TAILLE_SALLE_MIN, TAILLE_SALLE_MAX, defaultTailleSalle);
+}
+
 export function normalizeTicker(raw: unknown): Ticker {
   const value = (raw ?? {}) as Partial<Ticker>;
   const text = typeof value.text === "string" ? value.text.slice(0, TICKER_MAX_LENGTH) : "";
@@ -76,8 +85,10 @@ export function normalizeTicker(raw: unknown): Ticker {
 export function projectionVars(
   background: ProjectionBackground,
   ticker: Ticker,
+  tailleSalle: number,
 ): Record<string, string> {
   return {
+    "--salle-taille": String(tailleSalle),
     "--fond-opacite": String(background.opacity),
     "--fond-echelle": String(background.scale),
     "--bandeau-duree": `${ticker.durationSec}s`,

@@ -21,6 +21,7 @@ interface AppearancePanelProps {
   onChange: (appearance: OverlayAppearance) => void;
   onBackground: (background: ProjectionBackground) => void;
   onTicker: (ticker: Ticker) => void;
+  onTailleSalle: (taille: number) => void;
   onVisAVis: (visAVis: boolean) => void;
 }
 
@@ -35,6 +36,7 @@ export function AppearancePanel({
   onChange,
   onBackground,
   onTicker,
+  onTailleSalle,
   onVisAVis,
 }: AppearancePanelProps) {
   // Le fond clair est proposé en premier : c'est la situation où le réglage
@@ -187,6 +189,8 @@ export function AppearancePanel({
         ticker={state.ticker}
         onBackground={onBackground}
         onTicker={onTicker}
+        tailleSalle={state.tailleSalle}
+        onTailleSalle={onTailleSalle}
         visAVis={state.visAVis}
         onVisAVis={onVisAVis}
       />

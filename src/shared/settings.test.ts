@@ -6,10 +6,12 @@ import {
   DURATION_MAX,
   DURATION_MIN,
   normalizeBackground,
+  normalizeTailleSalle,
   normalizeTicker,
   projectionVars,
   SCALE_MAX,
   SCALE_MIN,
+  TAILLE_SALLE_MAX,
   TICKER_MAX_LENGTH,
 } from "./settings.ts";
 
@@ -54,11 +56,19 @@ test("la vitesse du bandeau reste dans sa plage", () => {
   );
 });
 
+test("une taille de texte illisible retombe sur l'origine", () => {
+  assert.equal(normalizeTailleSalle(undefined), 1);
+  assert.equal(normalizeTailleSalle("grand"), 1);
+  assert.equal(normalizeTailleSalle(99), TAILLE_SALLE_MAX);
+});
+
 test("les variables CSS reprennent les réglages de salle", () => {
   const vars = projectionVars(
     { imageId: "x", opacity: 0.6, scale: 1.2 },
     { enabled: true, text: "Annonce", durationSec: 40 },
+    1.4,
   );
+  assert.equal(vars["--salle-taille"], "1.4");
   assert.equal(vars["--fond-opacite"], "0.6");
   assert.equal(vars["--fond-echelle"], "1.2");
   assert.equal(vars["--bandeau-duree"], "40s");

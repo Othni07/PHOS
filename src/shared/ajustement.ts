@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 
-/** En deçà, le texte serait illisible : mieux vaut couper la strophe en deux. */
+/** Part de la taille d'origine en deçà de laquelle le texte serait illisible : mieux vaut couper la strophe en deux. */
 const REDUCTION_MAX = 0.4;
 
 /**
@@ -19,8 +19,13 @@ const REDUCTION_MAX = 0.4;
  * Ne concerne que la projection en salle. L'incrustation OBS n'est pas touchée.
  *
  * @param cle change à chaque diapositive, pour remesurer.
+ * @param taille agrandissement choisi en régie. Un texte grossi peut être réduit
+ *   d'autant plus : le plancher vaut pour ce qu'on lit, pas pour le facteur.
  */
-export function useAjustement<C extends HTMLElement, T extends HTMLElement>(cle: string) {
+export function useAjustement<C extends HTMLElement, T extends HTMLElement>(
+  cle: string,
+  taille: number,
+) {
   const cadre = useRef<C>(null);
   const contenu = useRef<T>(null);
 
@@ -41,7 +46,7 @@ export function useAjustement<C extends HTMLElement, T extends HTMLElement>(cle:
       // et ne coûte qu'une seule mesure.
       if (tient(1)) return;
 
-      let possible = REDUCTION_MAX;
+      let possible = Math.min(1, REDUCTION_MAX / taille);
       let impossible = 1;
       for (let i = 0; i < 8; i += 1) {
         const milieu = (possible + impossible) / 2;
@@ -66,7 +71,7 @@ export function useAjustement<C extends HTMLElement, T extends HTMLElement>(cle:
       observateur.disconnect();
       window.removeEventListener("resize", ajuster);
     };
-  }, [cle]);
+  }, [cle, taille]);
 
   return { cadre, contenu };
 }

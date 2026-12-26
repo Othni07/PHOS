@@ -65,6 +65,8 @@ export interface ShowState {
   background: ProjectionBackground;
   /** Bandeau défilant en bas de la projection. */
   ticker: Ticker;
+  /** Taille du texte en salle, distincte de celle de l'incrustation. */
+  tailleSalle: number;
   /** Montrer texte et traduction côte à côte en salle. */
   visAVis: boolean;
 }

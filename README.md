@@ -65,6 +65,8 @@ L'adresse à donner à OBS ne change pas.
   se déposent dans `%APPDATA%\app.projecteur.regie\data`, puis on relance.
 - **Une seule des deux à la fois.** Elles occupent la même adresse ;
   l'application le dit si la version navigateur tourne encore.
+- **Mise à jour** : lancez le nouvel installateur par-dessus l'ancien, vos
+  cantiques et réglages restent.
 - L'installateur n'est pas signé : Windows affiche un avertissement au premier
   lancement.
 
@@ -116,6 +118,9 @@ créer les parties une par une. Vous collez le texte trouvé, et le découpage s
 fait sur les lignes vides : une ligne seule portant « Refrain », « Pont » ou
 « 2. » donne sa nature à la partie qui suit et disparaît du texte projeté. Le
 résultat s'affiche dans le formulaire pour correction avant l'enregistrement.
+
+**Taille du texte en salle** : dans Paramètres, de 60 à 250 %. Un texte trop
+long pour l'écran est réduit de lui-même.
 
 **Deux langues côte à côte.** Chaque partie peut porter une traduction :
 « + Traduction » pour la taper, ou « Traduit la partie au-dessus » quand le
@@ -304,7 +309,7 @@ npm start            # serveur du culte, d'après la dernière construction
 npm run start:reseau # le même, ouvert au réseau local
 npm run dev          # serveur de développement, cette machine seulement
 npm run dev:reseau   # serveur de développement ouvert au réseau local
-npm test             # 106 tests
+npm test             # 107 tests
 npm run lint
 npm run build
 ```

@@ -450,6 +450,10 @@ export function ConsolePage() {
     setState((s) => ({ ...s, ticker }));
   }, []);
 
+  const setTailleSalle = useCallback((tailleSalle: number) => {
+    setState((s) => ({ ...s, tailleSalle }));
+  }, []);
+
   const setVisAVis = useCallback((visAVis: boolean) => {
     setState((s) => ({ ...s, visAVis }));
   }, []);
@@ -842,6 +846,7 @@ export function ConsolePage() {
                 onChange={setAppearance}
                 onBackground={setBackground}
                 onTicker={setTicker}
+                onTailleSalle={setTailleSalle}
                 onVisAVis={setVisAVis}
               />
             )}

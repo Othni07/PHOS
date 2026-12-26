@@ -15,6 +15,7 @@ const etat = (slide: Slide | null): ShowState => ({
   appearance: defaultAppearance,
   background: defaultBackground,
   ticker: defaultTicker,
+  tailleSalle: 1,
   visAVis: false,
   salleVisible: true,
   incrustationVisible: true,
