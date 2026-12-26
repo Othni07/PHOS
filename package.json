@@ -3,19 +3,25 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
     "dev": "vite",
     "dev:reseau": "vite --host",
+    "start": "node scripts/demarrer.ts",
+    "start:reseau": "node scripts/demarrer.ts --reseau",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "test": "node --test \"src/**/*.test.ts\"",
+    "test": "node --test \"src/**/*.test.ts\" \"scripts/**/*.test.ts\"",
     "preview": "vite preview",
     "bible": "node scripts/convert-bible.mjs",
     "reinstall": "npm ci"
   },
   "dependencies": {
     "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "react-dom": "^19.2.8",
+    "ws": "^8.21.3"
   },
   "devDependencies": {
     "@types/node": "^24.13.3",
@@ -25,7 +31,6 @@
     "@vitejs/plugin-react": "^6.0.4",
     "oxlint": "^1.75.0",
     "typescript": "~6.0.2",
-    "vite": "^8.2.0",
-    "ws": "^8.21.3"
+    "vite": "^8.2.0"
   }
 }

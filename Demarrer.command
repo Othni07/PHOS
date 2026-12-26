@@ -52,6 +52,16 @@ if [ ! -d node_modules ]; then
   echo
 fi
 
+# Reconstruire à chaque lancement : après une mise à jour, c'est la nouvelle
+# version qui doit s'ouvrir. Si la construction échoue, la précédente est
+# intacte et vaut mieux qu'un culte sans projection.
+echo "  Préparation…"
+if ! npx vite build --logLevel error; then
+  echo
+  echo "  ATTENTION : la préparation a échoué, version précédente utilisée."
+  echo
+fi
+
 # Le navigateur s'ouvre quand le serveur répond vraiment, pas après un délai
 # fixe : une installation lente ouvrirait sinon une page d'erreur.
 # Chrome est préféré à Safari, seul lui sait désigner l'écran du vidéoprojecteur.
@@ -66,7 +76,7 @@ fi
   done
 ) &
 
-npm run dev
+npm start
 
 # Si on arrive ici, le serveur s'est arrêté : garder la fenêtre ouverte pour que
 # le message d'erreur reste lisible.

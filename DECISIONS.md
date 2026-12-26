@@ -140,8 +140,28 @@ colonnes par accident. Onze heures estimées, dont rien n'est engagé.
 
 - Relire les refrains des cantiques : le document source ne les marquait pas.
   En cours, depuis la liste complète de l'onglet Cantiques.
-- Phase 2 : enveloppe Tauri, bug §8 de la fenêtre blanche, SQLite, serveur
-  overlay embarqué en remplacement du relais Vite.
+- Phase 2 : enveloppe Tauri, bug §8 de la fenêtre blanche, SQLite.
+
+## Serveur du culte, sans Vite — fait
+
+Écrit le 25 décembre 2026. Le relais vers OBS vivait dans l'outil de
+développement : l'application construite n'atteignait plus l'incrustation.
+
+- **Un seul relais, deux serveurs.** `scripts/relais.ts` se branche sur Vite et
+  sur `scripts/serveur.ts`. Deux copies auraient fini par diverger, et l'on
+  aurait éprouvé l'une pour diffuser avec l'autre.
+- **Le port reste 5173.** L'adresse saisie dans OBS ne change pas, et surtout le
+  navigateur range cantiques et images sous « localhost:5173 » : ailleurs, la
+  régie s'ouvrirait vide.
+- **Les lanceurs reconstruisent, puis servent.** Si la construction échoue, la
+  version précédente sert quand même.
+- **Un client fautif ne fait plus tomber le serveur.** Une trame invalide
+  l'aurait arrêté, et la projection avec lui.
+- **Un site ouvert sur la même machine est refusé.** Le relais croyait toute
+  connexion locale ; une page web quelconque aurait pu écrire à l'écran. Il
+  vérifie maintenant l'origine.
+- **Node lit le TypeScript directement**, sans étape de construction pour le
+  serveur, d'où Node 22.18 au minimum.
 
 ## Stockage : IndexedDB plutôt que `localStorage` — fait
 

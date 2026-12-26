@@ -13,8 +13,11 @@ Double-cliquez sur **`Demarrer.cmd`** (Windows) ou **`Demarrer.command`**
 
 ```
 npm ci
-npm run dev
+npm run build
+npm start
 ```
+
+Il faut Node 22.18 ou plus récent.
 
 `npm ci` plutôt que `npm install` : il repart d'un dossier vide et installe
 exactement ce que décrit `package-lock.json`, binaires de la plateforme
@@ -204,10 +207,10 @@ source recréée en plein culte retrouve l'affichage seule.
 Le vidéoprojecteur peut être relié à un autre ordinateur que celui de la
 régie. Trois choses à savoir.
 
-**Le serveur doit être lancé autrement.** `npm run dev` n'écoute que la
-machine ; `npm run dev:reseau` l'ouvre au réseau local. Le défaut est
-volontaire : un serveur de développement sur le Wi-Fi d'une église n'a pas à
-être la norme.
+**Le serveur doit être lancé autrement.** `npm start` n'écoute que la
+machine ; `npm run start:reseau` l'ouvre au réseau local. Le défaut est
+volontaire : un serveur ouvert sur le Wi-Fi d'une église n'a pas à être la
+norme.
 
 **L'adresse se lit dans la régie**, onglet Paramètres, sous « Salle sur un
 autre poste ». Elle porte un jeton tiré au démarrage du serveur, sans lequel
@@ -273,9 +276,11 @@ tout : l'export des cantiques est la seule vraie sauvegarde.
 ## Développement
 
 ```
-npm run dev          # serveur, cette machine seulement
-npm run dev:reseau   # serveur ouvert au réseau local
-npm test             # 96 tests
+npm start            # serveur du culte, d'après la dernière construction
+npm run start:reseau # le même, ouvert au réseau local
+npm run dev          # serveur de développement, cette machine seulement
+npm run dev:reseau   # serveur de développement ouvert au réseau local
+npm test             # 104 tests
 npm run lint
 npm run build
 ```
@@ -289,8 +294,8 @@ python scripts/convert-cantiques.py <recueil.docx> public/data/cantiques.json
 
 ## Limites connues
 
-- Le relais OBS vit dans le serveur de développement : il disparaît si le
-  projet est servi en fichiers statiques.
+- Le relais OBS vit dans `npm start` et `npm run dev`. Déposée chez un
+  hébergeur de fichiers statiques, l'application n'atteindrait plus OBS.
 - Le choix d'écran exige Chrome, Edge ou Brave, et la permission « Gérer les
   fenêtres ». À défaut, la fenêtre s'ouvre à glisser puis `F11`.
 - Le recueil ne distingue pas les refrains : le document source ne les

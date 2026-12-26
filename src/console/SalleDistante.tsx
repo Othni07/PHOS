@@ -51,7 +51,7 @@ export function SalleDistante() {
           </code>
           <p className="appearance__help">
             À ouvrir sur l'ordinateur relié au vidéoprojecteur. Le serveur doit
-            avoir été lancé par <code>npm run dev:reseau</code>, sans quoi il
+            avoir été lancé par <code>npm run start:reseau</code>, sans quoi il
             n'écoute que cette machine. Le jeton change à chaque démarrage.
           </p>
         </>

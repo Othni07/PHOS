@@ -50,8 +50,9 @@ désalignent autrement. Un raccourci `npm run reinstall` fait la même chose.
 
 | Commande         | Effet                                       |
 | ---------------- | ------------------------------------------- |
+| `npm start`      | serveur du culte sur `5173`, après `build`  |
 | `npm run dev`    | serveur Vite sur `5173`, avec le relais OBS |
-| `npm test`       | `node --test`, 96 tests                     |
+| `npm test`       | `node --test`, 104 tests                    |
 | `npx tsc -b`     | vérification des types                      |
 | `npx oxlint src` | analyse statique                            |
 | `npm run build`  | `tsc -b` puis `vite build`                  |
@@ -73,8 +74,9 @@ Deux canaux de synchronisation :
 
 - `createShowBus()` — `BroadcastChannel("projecteur")`, entre onglets d'un
   même navigateur. Voir `src/shared/showBus.ts`.
-- `connectRelay()` — WebSocket sur `/obs`, servi par un greffon Vite,
-  `scripts/obs-relay.ts`. Permet à l'incrustation de tourner sur une autre
+- `connectRelay()` — WebSocket sur `/obs`. Le relais est dans
+  `scripts/relais.ts`, branché sur `scripts/serveur.ts` pendant le culte et sur
+  Vite, par `scripts/obs-relay.ts`, en développement. Permet à l'incrustation de tourner sur une autre
   machine qu'OBS.
 
 Les trois pages empruntent les deux canaux. La salle et l'incrustation
@@ -328,7 +330,7 @@ Depuis le 18 décembre 2026 : la salle peut tourner sur un second poste.
 `ProjectionPage` emprunte le relais comme l'incrustation, bat la seconde pour
 allumer son voyant, et réclame l'image de fond à la régie quand elle ne l'a
 pas dans son stockage à elle. Le relais exige un jeton hors de
-`localhost` (`scripts/obs-relay.ts`), affiché dans Paramètres.
+`localhost` (`scripts/relais.ts`), affiché dans Paramètres.
 
 Depuis le 25 décembre 2026 : import d'images et de présentations PowerPoint
 exportées en images (`src/images/`), en salle seulement. Les images importées
@@ -360,7 +362,6 @@ vérification au navigateur, commit.
 |                                                                                                                                     | Durée   |
 | ----------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | **Enveloppe Tauri**, exécutable Windows et macOS                                                                                    | 12 h    |
-| **Serveur overlay embarqué**, en remplacement du relais qui vit dans le serveur de développement et disparaît en fichiers statiques | 8 h     |
 | **SQLite** à la place d'IndexedDB                                                                                                  | 10 h    |
 | **Bug §8, fenêtre blanche** — durée la plus incertaine, elle ne se saura qu'en ouvrant                                              | 2 à 8 h |
 

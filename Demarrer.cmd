@@ -34,10 +34,21 @@ if not exist "node_modules\" (
   echo.
 )
 
+rem Reconstruire a chaque lancement : apres une mise a jour, c'est la nouvelle
+rem version qui doit s'ouvrir. Si la construction echoue, la precedente est
+rem intacte et vaut mieux qu'un culte sans projection.
+echo   Preparation...
+call npx vite build --logLevel error
+if errorlevel 1 (
+  echo.
+  echo   ATTENTION : la preparation a echoue, version precedente utilisee.
+  echo.
+)
+
 rem Le navigateur s'ouvre une fois le serveur pret.
 start "" /b cmd /c "timeout /t 4 /nobreak >nul && start "" http://localhost:5173/console"
 
-call npm run dev
+call npm start
 
 rem Si on arrive ici, le serveur s'est arrete : garder la fenetre ouverte
 rem pour que le message d'erreur reste lisible.
