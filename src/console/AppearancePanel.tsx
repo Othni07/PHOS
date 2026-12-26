@@ -21,6 +21,7 @@ interface AppearancePanelProps {
   onChange: (appearance: OverlayAppearance) => void;
   onBackground: (background: ProjectionBackground) => void;
   onTicker: (ticker: Ticker) => void;
+  onVisAVis: (visAVis: boolean) => void;
 }
 
 const SAMPLE = {
@@ -34,6 +35,7 @@ export function AppearancePanel({
   onChange,
   onBackground,
   onTicker,
+  onVisAVis,
 }: AppearancePanelProps) {
   // Le fond clair est proposé en premier : c'est la situation où le réglage
   // se joue, un texte blanc sur une image blanche restant invisible.
@@ -185,6 +187,8 @@ export function AppearancePanel({
         ticker={state.ticker}
         onBackground={onBackground}
         onTicker={onTicker}
+        visAVis={state.visAVis}
+        onVisAVis={onVisAVis}
       />
     </section>
   );

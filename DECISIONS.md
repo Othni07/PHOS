@@ -130,11 +130,17 @@ Deux conséquences pour la suite :
   tient compte sans rien savoir de lui. Un texte haut ne peut plus passer
   dessous.
 
-Conception retenue si le vis-à-vis se fait : un champ `traduction` optionnel sur
+**Vis-à-vis fait le 25 décembre 2026**, selon la conception ci-dessous. S'y
+ajoutent le corps ramené de 4 à 2,9 % de la largeur, sans quoi chaque vers se
+coupait en deux et les deux langues ne se suivaient plus, et un bouton qui fait
+d'une partie la traduction de la précédente, réversible : le recueil range
+souvent l'anglais comme une strophe de plus.
+
+Conception retenue avant de le faire : un champ `traduction` optionnel sur
 `SongPart` et sur `Slide`, un réglage de salle **éteint par défaut** (le besoin
 est événementiel), et activation seulement quand la diapositive porte
 réellement une traduction — un verset ne peut donc pas se retrouver en deux
-colonnes par accident. Onze heures estimées, dont rien n'est engagé.
+colonnes par accident.
 
 ## Ce qui reste hors de ces pistes
 

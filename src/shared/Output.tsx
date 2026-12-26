@@ -63,8 +63,11 @@ export function Output({ state }: OutputProps) {
   const onAir = salleDiffuse(state);
   const imageUrl = useImage(background.imageId);
   const diapoUrl = useImage(imageSalle);
+  // Un texte sans traduction garde toute la largeur, réglage allumé ou non.
+  const traduction = state.visAVis ? slide?.traduction : undefined;
+  const cle = slide ? slide.reference + slide.body + (traduction ?? "") : "";
   const { cadre, contenu } = useAjustement<HTMLDivElement, HTMLDivElement>(
-    slide ? slide.reference + slide.body : "",
+    cle,
   );
 
   return (
@@ -84,8 +87,13 @@ export function Output({ state }: OutputProps) {
           transition ne se jouerait pas sur un élément que React remonte. */}
       <div ref={cadre} className={`output__stage${onAir ? " output__stage--on" : ""}`}>
         {slide && (
-          <div ref={contenu} className="output__slide" key={slide.reference + slide.body}>
+          <div
+            ref={contenu}
+            className={`output__slide${traduction ? " output__slide--double" : ""}`}
+            key={cle}
+          >
             <p className="output__body">{slide.body}</p>
+            {traduction && <p className="output__body">{traduction}</p>}
             {/* « Strophe 2 » n'apprend rien à l'assemblée, et mange une place
                 dont un cantique bilingue manque. La référence d'un verset, au
                 contraire, est indispensable. L'étiquette reste sous les yeux

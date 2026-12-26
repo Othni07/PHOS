@@ -450,6 +450,10 @@ export function ConsolePage() {
     setState((s) => ({ ...s, ticker }));
   }, []);
 
+  const setVisAVis = useCallback((visAVis: boolean) => {
+    setState((s) => ({ ...s, visAVis }));
+  }, []);
+
   // Un passage trouvé part directement à l'antenne : c'est le geste attendu
   // quand le prédicateur annonce une référence en pleine prédication.
   const addItem = useCallback((item: Item) => {
@@ -838,6 +842,7 @@ export function ConsolePage() {
                 onChange={setAppearance}
                 onBackground={setBackground}
                 onTicker={setTicker}
+                onVisAVis={setVisAVis}
               />
             )}
           </div>

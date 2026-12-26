@@ -2,7 +2,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { normalize } from "../bible/books.ts";
 import { useAnnulation } from "./annulation.ts";
 import { BandeauAnnulation } from "./Annulation.tsx";
-import { partLabel, withExplicitOrder } from "../songs/search.ts";
+import {
+  joindreTraduction,
+  partLabel,
+  separerTraduction,
+  withExplicitOrder,
+} from "../songs/search.ts";
 import type { Song, SongBook, SongPart, SongPartKind } from "../songs/types";
 import { decouperChant } from "../songs/collage.ts";
 import { empreinteCantiques, listSongs } from "../songs/listing.ts";
@@ -176,6 +181,10 @@ export function SongEditor({ songs, bundled, onSave }: SongEditorProps) {
     });
   }
 
+  function setParts(changer: (parts: SongPart[]) => SongPart[]) {
+    setDraft((d) => ({ ...d, parts: changer(d.parts) }));
+  }
+
   function save() {
     const title = draft.title.trim();
     if (!title) {
@@ -183,7 +192,13 @@ export function SongEditor({ songs, bundled, onSave }: SongEditorProps) {
       return;
     }
     const parts = draft.parts
-      .map((p) => ({ ...p, body: p.body.trim() }))
+      .map(({ traduction, ...p }) => {
+        const body = p.body.trim();
+        const autre = traduction?.trim() ?? "";
+        // Seule la traduction est remplie : c'est elle, le texte.
+        if (body === "") return { ...p, body: autre };
+        return autre === "" ? { ...p, body } : { ...p, body, traduction: autre };
+      })
       .filter((p) => p.body !== "");
     if (parts.length === 0) {
       setError("Ajoutez au moins une strophe avec du texte.");
@@ -361,6 +376,49 @@ export function SongEditor({ songs, bundled, onSave }: SongEditorProps) {
               placeholder="Tapez le texte, une ligne par ligne comme il sera projeté."
               onChange={(e) => setPart(index, { body: e.target.value })}
             />
+            {part.traduction === undefined ? (
+              <div className="editor__adders">
+                <button
+                  type="button"
+                  className="editor__add"
+                  onClick={() => setPart(index, { traduction: "" })}
+                >
+                  + Traduction
+                </button>
+                {index > 0 && draft.parts[index - 1].traduction === undefined && (
+                  <button
+                    type="button"
+                    className="editor__add"
+                    onClick={() => setParts((parts) => joindreTraduction(parts, index))}
+                  >
+                    Traduit la partie au-dessus
+                  </button>
+                )}
+              </div>
+            ) : (
+              <>
+                <label className="editor__field">
+                  <span className="editor__label">
+                    Traduction (en salle, si le réglage est allumé)
+                  </span>
+                  <textarea
+                    className="editor__textarea"
+                    value={part.traduction}
+                    rows={4}
+                    onChange={(e) => setPart(index, { traduction: e.target.value })}
+                  />
+                </label>
+                <div className="editor__adders">
+                  <button
+                    type="button"
+                    className="editor__add"
+                    onClick={() => setParts((parts) => separerTraduction(parts, index))}
+                  >
+                    Séparer en deux parties
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         ))}
 

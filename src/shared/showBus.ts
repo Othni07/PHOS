@@ -32,6 +32,7 @@ export const initialShowState: ShowState = {
   appearance: defaultAppearance,
   background: defaultBackground,
   ticker: defaultTicker,
+  visAVis: false,
 };
 
 type Message =
@@ -62,6 +63,7 @@ export function reviveShowState(raw: unknown): ShowState {
     appearance: normalizeAppearance(value.appearance),
     background: normalizeBackground(value.background),
     ticker: normalizeTicker(value.ticker),
+    visAVis: value.visAVis === true,
   };
 }
 
@@ -69,6 +71,7 @@ export interface Settings {
   appearance: OverlayAppearance;
   background: ProjectionBackground;
   ticker: Ticker;
+  visAVis: boolean;
 }
 
 export function loadSettings(): Settings {
@@ -80,6 +83,7 @@ export function loadSettings(): Settings {
         appearance: normalizeAppearance(value.appearance),
         background: normalizeBackground(value.background),
         ticker: normalizeTicker(value.ticker),
+        visAVis: value.visAVis === true,
       };
     }
   } catch {
@@ -89,6 +93,7 @@ export function loadSettings(): Settings {
     appearance: defaultAppearance,
     background: defaultBackground,
     ticker: defaultTicker,
+    visAVis: false,
   };
 }
 
@@ -115,6 +120,7 @@ export function createShowBus() {
           appearance: state.appearance,
           background: state.background,
           ticker: state.ticker,
+          visAVis: state.visAVis,
         };
         window.localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
       } catch {

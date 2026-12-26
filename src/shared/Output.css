@@ -159,6 +159,27 @@
   white-space: pre-line;
 }
 
+/*
+  Texte et traduction côte à côte. Les deux colonnes partent du même haut : on
+  suit sa langue ligne à ligne, et deux blocs centrés chacun de son côté se
+  décaleraient dès que l'un est plus long. Le corps baisse un peu, sans quoi
+  chaque vers se couperait en deux dans une demi-largeur.
+*/
+.output__slide--double {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  width: 100%;
+  column-gap: 4cqw;
+  padding-inline: 4cqw;
+}
+
+.output__slide--double .output__body {
+  min-width: 0;
+  font-size: calc(2.9cqw * var(--corps-ajuste, 1));
+  overflow-wrap: break-word;
+}
+
 /* Le plafond à 20 px rendait la référence illisible du fond de la salle sur
    un vidéoprojecteur en 1920. Elle suit désormais la taille du verset. */
 .output__reference {

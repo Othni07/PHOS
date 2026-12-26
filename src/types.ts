@@ -19,6 +19,8 @@ export interface Slide {
   kind: SlideKind;
   reference: string; // « Jean 3.16 · LSG » ou « Strophe 2 »
   body: string; // texte projeté, \n conservés
+  /** Même texte dans l'autre langue. En salle seulement, si le réglage le veut. */
+  traduction?: string;
   source?: VerseSource; // versets seulement
   image?: string; // identifiant d'une image importée, jamais ses octets
 }
@@ -63,4 +65,6 @@ export interface ShowState {
   background: ProjectionBackground;
   /** Bandeau défilant en bas de la projection. */
   ticker: Ticker;
+  /** Montrer texte et traduction côte à côte en salle. */
+  visAVis: boolean;
 }

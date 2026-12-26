@@ -10,6 +10,8 @@ export interface SongPart {
   number?: number;
   /** Texte projeté, \n conservés. */
   body: string;
+  /** Le même texte dans l'autre langue, ligne pour ligne si possible. */
+  traduction?: string;
 }
 
 export interface Song {

@@ -52,7 +52,7 @@ désalignent autrement. Un raccourci `npm run reinstall` fait la même chose.
 | ---------------- | ------------------------------------------- |
 | `npm start`      | serveur du culte sur `5173`, après `build`  |
 | `npm run dev`    | serveur Vite sur `5173`, avec le relais OBS |
-| `npm test`       | `node --test`, 104 tests                    |
+| `npm test`       | `node --test`, 106 tests                    |
 | `npx tsc -b`     | vérification des types                      |
 | `npx oxlint src` | analyse statique                            |
 | `npm run build`  | `tsc -b` puis `vite build`                  |
@@ -334,7 +334,8 @@ pas dans son stockage à elle. Le relais exige un jeton hors de
 
 Depuis le 25 décembre 2026 : import d'images et de présentations PowerPoint
 exportées en images (`src/images/`), en salle seulement. Les images importées
-survivent au rechargement de la régie depuis le passage à IndexedDB.
+survivent au rechargement de la régie depuis le passage à IndexedDB. Et vis-à-vis
+bilingue en salle, éteint par défaut (`traduction` sur `SongPart` et `Slide`).
 
 La refonte visuelle de la régie a été menée en trois étapes, les 13 et 15
 décembre 2026, d'après une direction livrée par Claude Design
@@ -350,12 +351,6 @@ décembre 2026, d'après une direction livrée par Claude Design
 
 Estimations pour un agent travaillant de bout en bout : conception, écriture,
 vérification au navigateur, commit.
-
-### Décidé mais parqué
-
-|                                                                                                                                                                                                                                                                                                                                                                             | Durée |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
-| **Vis-à-vis bilingue.** Deux colonnes en salle, champ `traduction` optionnel sur `SongPart` et `Slide`, réglage éteint par défaut, activé seulement quand la diapositive porte réellement une traduction. L'overlay n'est pas concerné. Un essai à coût nul — les deux textes dans la même partie, séparés par une ligne vide — a montré que l'empilé tient une conférence. | 11 h  |
 
 ### Phase 2 — l'application installable
 

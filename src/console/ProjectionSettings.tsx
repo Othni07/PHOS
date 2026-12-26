@@ -23,6 +23,8 @@ interface ProjectionSettingsProps {
   ticker: Ticker;
   onBackground: (background: ProjectionBackground) => void;
   onTicker: (ticker: Ticker) => void;
+  visAVis: boolean;
+  onVisAVis: (visAVis: boolean) => void;
 }
 
 /**
@@ -34,6 +36,8 @@ export function ProjectionSettings({
   ticker,
   onBackground,
   onTicker,
+  visAVis,
+  onVisAVis,
 }: ProjectionSettingsProps) {
   const [images, setImages] = useState<BackgroundImage[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -224,6 +228,25 @@ export function ProjectionSettings({
             }
           />
         </label>
+      </div>
+
+      <h3 className="appearance__heading">Deux langues en salle</h3>
+
+      <div className="appearance__section">
+        <label className="appearance__row">
+          <input
+            type="checkbox"
+            checked={visAVis}
+            onChange={(e) => onVisAVis(e.target.checked)}
+          />
+          <span className="appearance__legend">
+            Afficher la traduction à côté du texte
+          </span>
+        </label>
+        <p className="appearance__help">
+          Seulement pour les cantiques qui portent une traduction, saisie dans
+          l'onglet Cantiques. L'incrustation OBS ne montre que le texte.
+        </p>
       </div>
 
       <h3 className="appearance__heading">Bandeau défilant</h3>

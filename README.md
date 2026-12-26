@@ -99,6 +99,12 @@ fait sur les lignes vides : une ligne seule portant « Refrain », « Pont » ou
 « 2. » donne sa nature à la partie qui suit et disparaît du texte projeté. Le
 résultat s'affiche dans le formulaire pour correction avant l'enregistrement.
 
+**Deux langues côte à côte.** Chaque partie peut porter une traduction :
+« + Traduction » pour la taper, ou « Traduit la partie au-dessus » quand le
+recueil l'avait rangée comme une strophe de plus. Elle s'affiche en salle, à
+droite du texte, si « Deux langues en salle » est allumé dans Paramètres —
+éteint par défaut. L'incrustation OBS ne montre jamais que le texte.
+
 Un chant saisi ne vit que dans le navigateur d'une machine. Pour qu'il devienne
 acquis sur tous les postes, exportez-le et déposez le fichier sous
 `public/data/cantiques-ajouts.json` : l'application le charge comme second
@@ -280,7 +286,7 @@ npm start            # serveur du culte, d'après la dernière construction
 npm run start:reseau # le même, ouvert au réseau local
 npm run dev          # serveur de développement, cette machine seulement
 npm run dev:reseau   # serveur de développement ouvert au réseau local
-npm test             # 104 tests
+npm test             # 106 tests
 npm run lint
 npm run build
 ```

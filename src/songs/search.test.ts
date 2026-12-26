@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  joindreTraduction,
   parseSongQuery,
   partToken,
   renumberParts,
   resolveOrder,
   searchSongs,
+  separerTraduction,
   songToItem,
   withExplicitOrder,
 } from "./search.ts";
@@ -198,4 +200,34 @@ test("le recueil livré, sans ordre déclaré, garde la convention", () => {
   // Garde-fou : la renumérotation et l'ordre explicite ne touchent que les
   // cantiques passés par l'éditeur. Les 146 cantiques livrés n'en voient rien.
   assert.deepEqual(bodies("gloire"), ["S1", "R", "S2", "R"]);
+});
+
+test("une strophe devient la traduction de la précédente, et s'en sépare", () => {
+  const parts: Song["parts"] = [
+    { kind: "strophe", number: 1, body: "Grâce" },
+    { kind: "strophe", number: 2, body: "Grace" },
+    { kind: "refrain", body: "Alléluia" },
+  ];
+  const reunies = joindreTraduction(parts, 1);
+  assert.deepEqual(reunies, [
+    { kind: "strophe", number: 1, body: "Grâce", traduction: "Grace" },
+    parts[2],
+  ]);
+  assert.deepEqual(separerTraduction(reunies, 0).map((p) => p.body), [
+    "Grâce",
+    "Grace",
+    "Alléluia",
+  ]);
+  // Rien à quoi se joindre, ou place déjà prise : le texte n'est jamais perdu.
+  assert.equal(joindreTraduction(parts, 0), parts);
+  assert.equal(joindreTraduction(reunies, 1), reunies);
+});
+
+test("la traduction suit la partie jusqu'à la diapositive", () => {
+  const item = songToItem({
+    id: "x",
+    title: "x",
+    parts: [{ kind: "strophe", number: 1, body: "Grâce", traduction: "Grace" }],
+  });
+  assert.equal(item.slides[0].traduction, "Grace");
 });

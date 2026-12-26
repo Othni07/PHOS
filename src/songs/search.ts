@@ -92,11 +92,36 @@ export function withExplicitOrder(song: Song): Song {
   return { ...song, parts, order: parts.map(partToken) };
 }
 
+/**
+ * Fait d'une partie la traduction de la précédente. Le recueil range souvent
+ * la version anglaise d'un chant comme une strophe de plus : la réunir évite
+ * de la retaper.
+ */
+export function joindreTraduction(parts: SongPart[], index: number): SongPart[] {
+  const precedente = parts[index - 1];
+  const partie = parts[index];
+  if (!precedente || !partie || precedente.traduction || partie.traduction) return parts;
+  return parts.flatMap((p, i) => {
+    if (i === index) return [];
+    return i === index - 1 ? [{ ...p, traduction: partie.body }] : [p];
+  });
+}
+
+/** L'inverse : la traduction redevient une partie, juste après son texte. */
+export function separerTraduction(parts: SongPart[], index: number): SongPart[] {
+  return parts.flatMap((p, i) => {
+    if (i !== index || p.traduction === undefined) return [p];
+    const { traduction, ...texte } = p;
+    return [texte, { kind: p.kind, body: traduction }];
+  });
+}
+
 export function songToItem(song: Song): Item {
   const slides: Slide[] = resolveOrder(song).map((part) => ({
     kind: "cantique",
     reference: partLabel(part),
     body: part.body,
+    ...(part.traduction ? { traduction: part.traduction } : {}),
   }));
 
   return {
