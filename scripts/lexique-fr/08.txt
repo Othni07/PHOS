@@ -1,0 +1,400 @@
+G4973 un sceau, un cachet ; une marque d'authenticité
+G2909 meilleur, supérieur
+G4215 un fleuve, une rivière, un torrent
+G1534 ensuite, puis
+G350 examiner, interroger, juger
+G2181 Éphèse, ville d'Asie Mineure
+G1260 raisonner, réfléchir, délibérer
+G5059 un prodige
+G2380 sacrifier, immoler ; tuer
+G5179 un modèle, un exemple ; une marque, une empreinte ; une figure
+G3583 dessécher, sécher ; se flétrir
+G1220 un denier, pièce de monnaie romaine
+G3397 un peu ; un peu de temps
+G3077 la tristesse, le chagrin
+G1500 en vain, sans raison
+G2560 mal ; avec malice
+G1614 étendre, tendre
+G4653 l'obscurité, les ténèbres
+G1937 désirer ardemment ; convoiter
+G5111 oser, avoir le courage de
+G4808 un figuier
+G3930 présenter, procurer, accorder ; causer
+G4139 près de ; le prochain
+G39 le lieu saint, le sanctuaire
+G2040 un ouvrier
+G5160 la nourriture
+G4017 regarder autour de soi
+G4138 la plénitude, l'accomplissement ; ce qui remplit
+H247 ceindre
+H370 d'où ?
+H425 Éla, nom d'un Édomite, de quatre Israélites et d'une vallée de Palestine
+H535 se flétrir, languir, dépérir
+H576 je, moi (araméen)
+H833 déclarer heureux ; marcher droit, guider
+H858 venir, arriver ; amener (araméen)
+H1002 un palais, une citadelle ; la capitale
+H1166 épouser ; être maître, dominer
+H1204 épouvanter, effrayer
+H1214 achever ; retrancher ; être avide de gain
+H1423 un chevreau
+H1425 un Gadite, descendant de Gad
+H1687 le sanctuaire, le lieu très saint
+H1758 fouler, battre (le blé)
+H1820 cesser, être réduit au silence ; périr, détruire
+H1942 le désir (mauvais) ; la ruine, la calamité
+H1973 au-delà, plus loin ; désormais
+H2030 enceinte
+H2108 excepté, hormis, sinon
+H2287 célébrer une fête ; danser, chanceler
+H2526 Cham, fils de Noé ; aussi ses descendants ou leur pays
+H2585 Hénoc, patriarche d'avant le déluge ; aussi d'autres personnages
+H2721 la sécheresse, la chaleur ; la dévastation
+H2814 se taire, être tranquille
+H2881 tremper, plonger
+H3018 le travail, la peine ; le fruit du travail
+H3118 un jour (araméen)
+H3322 placer, poser, établir
+H3342 un pressoir, une cuve à vin
+H3733 un agneau, un bélier ; un bélier de siège ; un pâturage
+H3791 un écrit, un registre ; une écriture
+H4074 Madaï, la Médie ; les Mèdes
+H4125 un Moabite
+H4276 la moitié ; le milieu
+H4307 une prison, une cour de garde ; une cible
+H4341 la douleur, la souffrance
+H4372 une couverture
+H4570 un sentier, une ornière ; un retranchement
+H4832 la guérison, le remède ; le calme
+H4864 un présent, un tribut ; ce qui s'élève ; un signal de feu ; un fardeau
+H4911 parler en proverbes, en paraboles ; être semblable
+H5139 un naziréen, un homme consacré ; un prince ; une vigne non taillée
+H5140 couler, ruisseler
+H5283 Naaman, nom d'un Israélite et d'un Syrien
+H5377 tromper, séduire
+H5391 mordre ; prêter à intérêt
+H5492 un tourbillon, un ouragan
+H5561 un parfum, un aromate
+H5731 Éden, le premier séjour d'Adam
+H5848 défaillir, être abattu ; se couvrir
+H5937 se réjouir, exulter
+H6174 nu
+H6177 Aroër, nom de trois lieux en Palestine ou aux environs
+H6190 le prépuce, l'incirconcision
+H6202 rompre la nuque ; détruire
+H6218 dix, le dixième (jour) ; un instrument à dix cordes
+H6544 laisser aller, découvrir ; négliger, rejeter ; mettre en désordre
+H6593 le lin
+H6722 un Sidonien, habitant de Sidon
+H6723 la sécheresse ; une terre aride, un désert
+H6728 un habitant du désert ; une bête du désert
+H6785 la laine
+H7179 le chaume, la paille
+H7195 une conspiration
+H7262 Rabschaké, titre d'un officier assyrien
+H7275 lapider
+H7390 tendre, délicat ; doux ; faible
+H7417 Rimmon, dieu syrien ; aussi nom de lieux en Palestine et d'un Israélite
+H7607 la chair, la viande ; un proche parent
+H7789 regarder, observer ; guetter
+H7997 dépouiller, piller
+H8008 un vêtement, un manteau
+H8201 un jugement, un châtiment
+G3634 tel que, quel
+G1089 goûter ; au figuré, éprouver
+G2808 fermer
+G1636 un olivier ; une olive
+G459 sans loi ; un impie, un criminel
+G4741 affermir, fortifier ; fixer
+G5218 l'obéissance
+G21 se réjouir, être transporté d'allégresse
+G3798 tardif ; le soir
+G2446 le Jourdain, fleuve de Palestine
+G5528 l'herbe, le foin
+G1154 Damas, ville de Syrie
+G1194 frapper, battre
+G1934 rechercher, demander, désirer
+G4972 sceller, marquer d'un sceau
+G3480 Nazaréen, habitant de Nazareth ; par extension, un chrétien
+G839 demain
+G4531 ébranler, agiter, secouer
+G5560 boiteux
+G1299 ordonner, prescrire, régler
+G3973 cesser, s'arrêter ; faire cesser
+G5623 être utile, servir, profiter
+G2806 rompre (le pain)
+G2719 dévorer
+G1121 une lettre, un écrit ; l'instruction
+G5132 une table ; un comptoir de changeur
+G5305 plus tard, enfin, ensuite
+G5526 rassasier
+G2150 la piété
+G1861 promettre ; faire profession de
+G1110 connu ; une connaissance, un ami
+G2976 Lazare, nom de deux hommes
+G458 l'iniquité, la violation de la loi
+G3027 un brigand
+G2818 un héritier
+G2359 un cheveu, un poil
+G1263 attester solennellement, rendre témoignage ; adjurer
+G3666 rendre semblable, comparer
+G5007 un talent (poids ou somme d'argent)
+G3543 penser, croire, supposer
+G1280 être dans une grande perplexité
+G430 supporter, endurer
+H162 ah ! hélas !
+H285 Achithub, nom de plusieurs prêtres
+H361 un vestibule, un portique
+H464 Éliphaz, l'un des amis de Job ; aussi un fils d'Ésaü
+H572 un sac
+H607 toi (araméen)
+H645 donc, maintenant
+H750 long ; lent (à la colère), patient
+H783 Artaxerxès, titre de plusieurs rois de Perse
+H1086 s'user, vieillir, dépérir
+H1494 tondre, raser
+H1508 un espace séparé, une place vide ; la forme, l'aspect
+H1543 une source ; une coupe, un globe
+H1546 la captivité, l'exil ; les exilés (araméen)
+H1606 une menace, une réprimande
+H1657 Gosen, région d'Égypte habitée par les Israélites ; aussi un lieu en Palestine
+H1710 les poissons
+H1868 Darius, titre de plusieurs rois (araméen)
+H1877 l'herbe tendre, la verdure
+H1880 la graisse ; au figuré, l'abondance ; la cendre grasse des sacrifices
+H2098 qui, que ; ce, cette
+H2174 Zimri, nom de cinq Israélites et d'une tribu
+H2354 Hur, nom de quatre Israélites et d'un Madianite
+H2673 partager en deux, diviser
+H2893 la purification, la pureté
+H3566 Cyrus, roi de Perse
+H3632 entier, parfait ; entièrement ; un sacrifice consumé tout entier
+H3759 un verger, un champ fertile ; le blé nouveau
+H3976 une balance
+H4009 la confiance ; ce en quoi l'on se confie
+H4171 changer, échanger
+H4242 un prix, un salaire
+H4394 la consécration (des prêtres) ; l'enchâssement (de pierres)
+H4475 la domination, le pouvoir ; un domaine
+H4608 une montée, une pente
+H4736 un achat, une acquisition ; le prix d'achat
+H5018 Nebuzaradan, chef des gardes de Babylone
+H5059 jouer d'un instrument à cordes
+H5103 un fleuve, en particulier l'Euphrate (araméen)
+H5536 une corbeille, un panier
+H5972 un peuple (araméen)
+H6068 Anathoth, ville de Palestine ; aussi nom de deux Israélites
+H6154 la trame (d'un tissu) ; un mélange de gens, une foule mêlée
+H6168 mettre à nu, découvrir ; vider, répandre
+H6205 l'obscurité, une nuée épaisse
+H6206 craindre, trembler ; effrayer
+H6233 l'oppression, l'extorsion
+H6475 ouvrir (la bouche) ; délivrer
+H6595 un morceau (de pain)
+H6731 une fleur ; une lame d'or, un diadème ; une aile
+H6776 une paire, un couple, un attelage ; un arpent
+H6789 exterminer, réduire à néant
+H6915 s'incliner
+H6956 un Kehathite, descendant de Kehath
+H7229 grand, puissant ; un chef (araméen)
+H7237 Rabba, nom de deux villes
+H7420 une lance
+H7423 la tromperie ; la négligence, la paresse
+H7564 la méchanceté
+H7639 un treillis, un filet ; un ornement en réseau
+H7799 un lis ; un ornement en forme de lis ; un instrument de musique
+H7814 le rire ; la moquerie, la risée
+H7909 privé d'enfants, privé de ses petits
+H8159 regarder, avoir égard à ; détourner les yeux
+H8318 les petits animaux qui fourmillent, les reptiles
+H8389 la forme, l'aspect, l'apparence
+H8574 un four, une fournaise
+H8655 les théraphim, idoles domestiques
+G2817 un héritage
+G402 se retirer, s'éloigner
+G3063 du reste, désormais, enfin
+G4071 un oiseau
+G245 étranger, qui appartient à autrui
+G2638 saisir, atteindre, surprendre ; comprendre
+G5449 la nature ; la naissance, l'origine
+G3516 un petit enfant ; au figuré, une personne sans expérience
+G4621 le blé, le froment
+G3789 un serpent
+G5199 en bonne santé, guéri ; au figuré, sain
+G436 résister, s'opposer
+G2840 souiller, rendre impur ; tenir pour impur
+G816 fixer les regards sur
+G3933 une vierge, une jeune fille
+G1763 une année
+G3088 une lampe
+G5519 un porc, un pourceau
+G2509 comme, de même que
+G4250 avant, avant que
+G2117 droit ; aussitôt
+G3113 de loin
+G2545 allumer, brûler
+G1623 sixième
+G1987 savoir, connaître, comprendre
+G2165 réjouir ; se réjouir
+G1261 une pensée, un raisonnement ; une contestation, un doute
+G5429 prudent, sage, avisé
+G5013 abaisser, humilier
+G4523 un sadducéen, membre d'un parti religieux juif
+G3307 partager, diviser ; distribuer
+G3606 d'où ; c'est pourquoi
+G3581 étranger ; un étranger ; un hôte
+G4739 tenir ferme, se tenir debout
+G3464 un parfum, une huile parfumée
+G3115 la patience, la longanimité
+G1654 une aumône
+G2657 remarquer, considérer, observer
+G3539 comprendre, concevoir, réfléchir
+G1295 sauver, mettre en sûreté ; guérir
+G5180 frapper, battre
+G868 s'éloigner, se retirer ; détourner ; abandonner
+G5093 précieux ; honoré, estimé
+G2936 créer
+G173 une épine, un buisson épineux
+G3358 une mesure
+G2974 sourd ; muet
+G520 emmener, conduire
+G4327 attendre ; accueillir, recevoir
+G3029 très, fort, extrêmement
+G4755 un magistrat, un préteur ; un commandant (du temple)
+G910 Baptiste, celui qui baptise (surnom de Jean)
+H232 une ceinture
+H461 Éliézer, nom du serviteur d'Abraham et de dix Israélites
+H479 ceux-ci, ceux-là (araméen)
+H599 être irrité, se mettre en colère
+H1106 Béla, nom d'un lieu, d'un Édomite et de deux Israélites
+H1250 le blé, le grain ; la campagne
+H1353 le rachat, le droit de rachat
+H1375 une coupe ; un calice de fleur
+H1605 menacer, réprimander
+H1624 exciter (une querelle), provoquer ; s'engager dans un conflit
+H1688 Debir, nom d'un roi amoréen et de deux lieux en Palestine
+H1714 une bannière, un étendard
+H1851 mince, fin, menu
+H1882 une loi, un décret (araméen)
+H2000 mettre en déroute, troubler ; détruire
+H2298 un ; premier (araméen)
+H2324 faire connaître, expliquer (araméen)
+H2368 un sceau, un cachet
+H2442 attendre, espérer
+H2445 un sage (araméen)
+H2471 un gâteau
+H2527 la chaleur
+H2845 Heth, ancêtre des Héthiens
+H2904 jeter, lancer
+H3004 la terre sèche, le sec
+H3015 le chagrin, la tristesse
+H3378 Jerubbaal, surnom de Gédéon
+H3425 une possession, un héritage
+H3476 la droiture, l'intégrité
+H3516 le foie
+H3533 soumettre, assujettir ; fouler aux pieds
+H3550 le sacerdoce, la prêtrise
+H3833 un lion, une lionne
+H3884 si… ne, sans
+H3940 une torche, un flambeau ; une flamme
+H4272 briser, écraser ; blesser
+H4336 Méschac, nom babylonien d'un compagnon de Daniel (araméen)
+H4383 une pierre d'achoppement, un obstacle, une occasion de chute
+H4478 la manne
+H4490 une portion, une part
+H4553 une lamentation, le deuil
+H4628 l'occident, l'ouest
+H4843 être amer ; rendre amer ; être affligé ; irriter
+H5424 la teigne
+H5472 se détourner, reculer, s'éloigner
+H5640 boucher, combler ; tenir secret
+H5675 de l'autre côté, au-delà (araméen)
+H5697 une génisse
+H5716 un ornement, une parure
+H5916 troubler, jeter dans le malheur
+H5954 entrer ; introduire (araméen)
+H5959 une jeune fille, une jeune femme en âge d'être mariée
+H6016 une gerbe ; un omer, mesure de grain
+H6100 Etsjon-Guéber, lieu sur la mer Rouge
+H6102 paresseux
+H6286 orner, glorifier ; se glorifier
+H6298 rencontrer
+H6315 souffler ; proférer ; exciter, embraser
+H6468 une œuvre, un travail ; un salaire
+H6505 un mulet
+H6536 partager, rompre ; avoir le sabot fendu
+H6633 combattre, faire la guerre ; faire le service
+H6806 un pas, une démarche
+H6900 un sépulcre, une sépulture
+H7058 la farine
+H7112 couper, trancher
+H7162 une corne ; un cor (araméen)
+H7217 la tête ; au figuré, l'essentiel (araméen)
+H7301 abreuver, rassasier, enivrer
+H7386 vide ; au figuré, sans valeur, misérable
+H7596 une demande, une prière
+H7602 aspirer, haleter après ; engloutir, écraser
+H7613 une élévation, une dignité ; une tumeur
+H7715 Schadrac, nom babylonien d'un compagnon de Daniel (araméen)
+H7879 une plainte ; une méditation ; une parole
+H7972 envoyer (araméen)
+H7985 la domination, la souveraineté (araméen)
+H8317 fourmiller, pulluler
+H8449 une tourterelle
+H8453 un étranger établi, un habitant
+H8476 un animal à fourrure ou à peau fine (dauphin, blaireau ou antilope, selon les traductions)
+H8535 intègre, parfait ; paisible
+G533 renier, renoncer à
+G2107 la bienveillance, le bon plaisir ; un désir
+G2718 descendre, arriver
+G199 exactement, avec soin
+G2839 commun ; impur, profane
+G4355 accueillir, prendre avec soi ; prendre (de la nourriture)
+G2617 faire honte, déshonorer, confondre
+G1702 se moquer de
+G1968 se jeter sur, tomber sur ; survenir
+G2813 voler, dérober
+G2292 avoir confiance, être plein d'assurance
+G1489 si du moins ; sinon, autrement
+G353 prendre, emporter ; élever (au ciel)
+G3814 une servante, une esclave
+G5224 les biens, ce que l'on possède
+G1139 être démoniaque, possédé d'un démon
+G2658 arriver, parvenir à
+G1855 du dehors, au-dehors
+G5392 museler ; faire taire
+G2348 mourir, être mort
+G2219 le levain
+G4056 plus abondamment, bien plus
+G3317 minuit
+G406 André, apôtre
+G1821 envoyer, renvoyer
+G303 chacun, par ; au milieu de
+G1256 discuter, s'entretenir, raisonner
+G3811 instruire, éduquer ; corriger, châtier
+G726 enlever, ravir, saisir
+G391 la conduite, la manière de vivre
+G1605 être frappé d'étonnement
+G2586 la fumée
+G1806 faire sortir, conduire dehors
+G2081 au-dedans, de l'intérieur
+G3558 le vent du midi ; le sud
+G1404 un dragon ; au figuré, Satan
+G5347 Festus, gouverneur romain
+G1308 valoir plus, différer ; transporter
+G5448 enfler d'orgueil
+G2326 la moisson
+G2675 réparer, remettre en état ; rendre accompli, former
+G5563 séparer ; s'éloigner
+G3862 une tradition, un enseignement transmis
+H211 Ophir, fils de Jokthan ; aussi un pays riche en or
+H386 permanent, durable, puissant ; un torrent qui ne tarit pas
+H424 un térébinthe, un chêne
+H577 ah ! je t'en prie !
+H707 tisser ; un tisserand
+H934 une tache blanchâtre sur la peau
+H972 choisi, élu
+H1277 gras, bien nourri
+H1324 un bath, mesure de liquide
+H1354 le dos ; un bord, une jante ; un sourcil ; une éminence
+H1433 la grandeur ; l'orgueil
