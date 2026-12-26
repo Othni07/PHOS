@@ -5,8 +5,8 @@
 
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { existsSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { chromium } from "playwright-core";
 
 process.on("uncaughtException", (erreur) => {
@@ -145,8 +145,14 @@ await pause(500);
 // faite, puisque la régie l'annonce sans pouvoir le vérifier.
 const exporte = join(process.env.USERPROFILE, "Downloads", "mes-cantiques.json");
 assert.ok(!existsSync(exporte));
+// Le pilote détourne les téléchargements vers son propre dossier : on rend à
+// l'application le comportement qu'elle a chez l'opérateur.
+const porte = await app.navigateur.newBrowserCDPSession();
+await porte.send("Browser.setDownloadBehavior", { behavior: "default" });
 await regie.getByRole("button", { name: "Exporter mes cantiques" }).click();
 for (let i = 0; i < 40 && !existsSync(exporte); i += 1) await pause(250);
+photographier("export.png");
+console.log("    téléchargements :", readdirSync(dirname(exporte)));
 assert.equal(JSON.parse(readFileSync(exporte, "utf8")).songs[0].title, "Chant d'essai");
 etape("l'export écrit bien le fichier dans Téléchargements");
 
