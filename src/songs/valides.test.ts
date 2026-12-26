@@ -16,16 +16,16 @@ test("un fichier abîmé ne laisse passer que les chants utilisables", () => {
     { ...bon, id: "c", parts: [] },
   ]);
   assert.deepEqual(chants, [bon]);
-  assert.equal(ecartes, 6);
+  assert.equal(ecartes.length, 6);
   assert.equal(listSongs(null, chants).length, 1);
 });
 
 test("un chant dont une partie est illisible est refusé, jamais amputé", () => {
-  const { chants, ecartes } = trierChants([
-    { ...bon, parts: [...bon.parts, { kind: "couplet", body: "y" }] },
-  ]);
+  const abime = { ...bon, parts: [...bon.parts, { kind: "couplet", body: "y" }] };
+  const { chants, ecartes } = trierChants([abime]);
   assert.equal(chants.length, 0);
-  assert.equal(ecartes, 1);
+  // Rendu intact : c'est ce que le stockage met de côté.
+  assert.deepEqual(ecartes, [abime]);
 });
 
 test("un champ facultatif mal formé se retire sans perdre les paroles", () => {

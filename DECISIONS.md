@@ -280,14 +280,15 @@ Voie retenue par le responsable le 13 décembre 2026, engagée le 25.
 
 ## Audit extérieur du 26 décembre 2026
 
-Mené par une autre IA sur les deux premiers tiers du code. Chaque constat a été
+Mené par une autre IA, en deux parties. Chaque constat a été
 repris dans le code avant d'agir.
 
 **Corrigé.** Un fichier de cantiques abîmé laissait la régie entièrement vide,
 et de nouveau à chaque ouverture de l'onglet Cantiques puisqu'il était
 enregistré : `src/songs/valides.ts` trie désormais l'import, le stockage et
 `cantiques-ajouts.json`. Un chant dont une partie est illisible est refusé en
-entier, et annoncé, plutôt que projeté amputé. L'import se défait. Un numéro
+entier, et annoncé, plutôt que projeté amputé. Au chargement, l'entrée écartée
+est copiée sous `songs.user.ecartes` avant tout enregistrement. L'import se défait. Un numéro
 décimal est refusé. L'application propose toutes ses adresses réseau.
 
 **Écarté, pour ne pas le redécouvrir :**
@@ -300,5 +301,13 @@ décimal est refusé. L'application propose toutes ses adresses réseau.
 - *`/` depuis la liste des versions* : revenir à la recherche après avoir
   choisi sa version est justement utile.
 - *`Mutex` empoisonné* : aucune des sections tenues ne peut paniquer.
+- *Relance sans fin d'une image perdue* : c'est elle qui fait réapparaître la
+  diapositive dès qu'on la réimporte, sans rien toucher en salle.
+- *Échec d'ouverture d'IndexedDB retenu* : voulu, et la régie demande déjà de
+  recharger. Réessayer en silence mêlerait des lectures manquées à des
+  écritures réussies.
+- *Minuteries de `ProjectionPage`* : quelques nombres par image, sans effet.
+- *Fondu absent entre deux parties identiques de l'incrustation* : le texte à
+  l'écran est le même, et l'incrustation ne se modifie pas sans accord.
 - *Casse de l'origine, taille des messages* : les navigateurs envoient l'hôte en
   minuscules ; le relais exige déjà le jeton hors de cette machine.

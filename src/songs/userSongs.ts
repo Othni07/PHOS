@@ -13,18 +13,34 @@ import type { Song } from "./types";
 import { trierChants } from "./valides.ts";
 
 const KEY = "songs.user";
+const KEY_ECARTES = "songs.user.ecartes";
 const KEY_EXPORT = "songs.user.export";
 
-export async function loadUserSongs(): Promise<Song[]> {
+export async function loadUserSongs(): Promise<{ songs: Song[]; ecartes: number }> {
   const stored = await platform.store.get<Song[]>(KEY);
-  if (!Array.isArray(stored)) return [];
+  if (!Array.isArray(stored)) return { songs: [], ecartes: 0 };
   // Un cantique saisi avant l'ordre explicite resterait soumis à la convention
   // « strophe puis refrain » : son ordre est inscrit au chargement, pour que la
   // suite montrée par l'éditeur soit exactement celle qui sera projetée. Une
   // entrée abîmée est écartée : une seule suffirait à laisser la régie vide.
-  return trierChants(stored).chants.map((song) =>
-    song.order === undefined ? withExplicitOrder(song) : song,
-  );
+  const { chants, ecartes } = trierChants(stored);
+  if (ecartes.length > 0) {
+    // Mise de côté avant de rendre la liste : le prochain enregistrement
+    // effacerait l'original. Un échec ici fait échouer la lecture, et la
+    // régie n'écrit rien par-dessus une liste qu'elle n'a pas pu relire.
+    const deja = (await platform.store.get<unknown[]>(KEY_ECARTES)) ?? [];
+    const connus = new Set(deja.map((e) => JSON.stringify(e)));
+    const nouveaux = ecartes.filter((e) => !connus.has(JSON.stringify(e)));
+    if (nouveaux.length > 0) {
+      await platform.store.set(KEY_ECARTES, [...deja, ...nouveaux]);
+    }
+  }
+  return {
+    songs: chants.map((song) =>
+      song.order === undefined ? withExplicitOrder(song) : song,
+    ),
+    ecartes: ecartes.length,
+  };
 }
 
 export async function saveUserSongs(songs: Song[]): Promise<void> {

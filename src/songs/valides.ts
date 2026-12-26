@@ -54,17 +54,17 @@ function chantValide(valeur: unknown): Song | null {
   return { ...champs, parts } as unknown as Song;
 }
 
-/** Les chants utilisables d'une liste, et combien ont été écartés. */
+/** Les chants utilisables d'une liste, et les entrées écartées, intactes. */
 export function trierChants(valeurs: readonly unknown[]): {
   chants: Song[];
-  ecartes: number;
+  ecartes: unknown[];
 } {
   const parId = new Map<string, Song>();
-  let ecartes = 0;
+  const ecartes: unknown[] = [];
   for (const valeur of valeurs) {
     const chant = chantValide(valeur);
     if (chant) parId.set(chant.id, chant);
-    else ecartes += 1;
+    else ecartes.push(valeur);
   }
   return { chants: [...parId.values()], ecartes };
 }

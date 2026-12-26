@@ -264,9 +264,9 @@ export function SongEditor({ songs, bundled, onSave }: SongEditorProps) {
           (remplaces.length > 0 ? `, dont ${remplaces.length} déjà saisi ici.` : "."),
       );
       setError(
-        ecartes === 0
+        ecartes.length === 0
           ? null
-          : `${ecartes} cantique${ecartes > 1 ? "s" : ""} illisible${ecartes > 1 ? "s" : ""} dans ce fichier, laissé${ecartes > 1 ? "s" : ""} de côté.`,
+          : `${ecartes.length} cantique${ecartes.length > 1 ? "s" : ""} illisible${ecartes.length > 1 ? "s" : ""} dans ce fichier, laissé${ecartes.length > 1 ? "s" : ""} de côté.`,
       );
     } catch {
       setError("Fichier illisible : ce n'est pas un export de cantiques.");

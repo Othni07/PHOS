@@ -160,10 +160,17 @@ export function ConsolePage() {
       },
     );
     loadUserSongs().then(
-      (songs) => {
+      ({ songs, ecartes }) => {
         if (cancelled) return;
         chantsLus.current = true;
         setUserSongs(songs);
+        if (ecartes > 0) {
+          setErreurChants(
+            ecartes === 1
+              ? "Un cantique saisi est abîmé et n'est plus dans la liste. Une copie est mise de côté."
+              : `${ecartes} cantiques saisis sont abîmés et ne sont plus dans la liste. Une copie est mise de côté.`,
+          );
+        }
       },
       () => {
         if (!cancelled) {
