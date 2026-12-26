@@ -323,6 +323,12 @@ automatique de la taille, bandeau défilant, fond de salle, choix de l'écran de
 projection (vérifié sur un vrai second écran le 26 octobre 2026), incrustation
 OBS avec apparence réglable.
 
+Depuis le 18 décembre 2026 : la salle peut tourner sur un second poste.
+`ProjectionPage` emprunte le relais comme l'incrustation, bat la seconde pour
+allumer son voyant, et réclame l'image de fond à la régie quand elle ne l'a
+pas dans son `localStorage` à elle. Le relais exige un jeton hors de
+`localhost` (`scripts/obs-relay.ts`), affiché dans Paramètres.
+
 Depuis le 25 décembre 2026 : import d'images et de présentations PowerPoint
 exportées en images (`src/images/`), en salle seulement.
 
@@ -340,12 +346,6 @@ décembre 2026, d'après une direction livrée par Claude Design
 
 Estimations pour un agent travaillant de bout en bout : conception, écriture,
 vérification au navigateur, commit.
-
-### Décidé, prêt à engager
-
-|                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | Durée |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
-| **Relais pour la page de projection.** `ProjectionPage` n'écoute que le `BroadcastChannel`. Lui ajouter `connectRelay()` comme `OverlayPage` le fait déjà, pour que la salle puisse tourner sur une autre machine.                                                                                                                                                                                                                                                      | 1 h   |
 
 ### Décidé mais parqué
 
@@ -370,11 +370,11 @@ vérification au navigateur, commit.
 
 ### Ce qu'un agent ne peut pas finir seul
 
-- **Les refrains des 146 cantiques** (4 h). Le document Word source ne les
-  marquait pas. Une détection automatique — un bloc qui revient à l'identique
-  dans un même chant — couvre la majorité des cas, mais rate un refrain qui ne
-  revient qu'une fois ou qui varie. La validation demande une oreille qui
-  connaît le recueil.
+- **Les refrains des 146 cantiques.** Le document Word source ne les marquait
+  pas. `scripts/refrains.py` cherche les quatre formes qu'une conversion laisse
+  derrière elle et écrit un rapport sans rien modifier ; la détection rate un
+  refrain qui ne revient qu'une fois ou qui varie. Le rapport attend une
+  oreille qui connaît le recueil.
 - **Tenir un culte complet.** La seule épreuve qui compte.
 - **L'essai du collage sur de vraies pages web.**
 - **La promotion de chants vers `cantiques-ajouts.json`**, décision de contenu
