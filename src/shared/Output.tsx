@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import type { ShowState } from "../types";
 import { useAjustement } from "./ajustement.ts";
 import { appearanceVars } from "./appearance.ts";
+import { estDiapositive } from "../images/lot.ts";
 import { trouverImage } from "./backgrounds.ts";
+import { salleDiffuse } from "./diffusion.ts";
 import { projectionVars } from "./settings.ts";
 import "./Output.css";
 
@@ -17,44 +19,50 @@ interface OutputProps {
  */
 const cache = new Map<string, string>();
 
-function useBackgroundImage(imageId: string | null): string | null {
-  const [url, setUrl] = useState<string | null>(() =>
-    imageId ? (cache.get(imageId) ?? null) : null,
-  );
+/** Une diapositive perdue au rechargement revient quand on la réimporte. */
+const RELANCE_MS = 2000;
+
+function useImage(id: string | null): string | null {
+  const [recue, setRecue] = useState<{ id: string; url: string } | null>(null);
 
   useEffect(() => {
-    if (!imageId) {
-      setUrl(null);
-      return;
-    }
-    const known = cache.get(imageId);
-    if (known) {
-      setUrl(known);
-      return;
-    }
+    if (!id || cache.has(id)) return;
     let cancelled = false;
+    let relance: number | undefined;
     // Une image introuvable n'est pas mise en cache : sur une salle distante,
     // la régie peut n'avoir pas encore répondu, et figer l'échec condamnerait
     // le fond jusqu'au prochain changement de réglage.
-    void trouverImage(imageId).then((dataUrl) => {
-      if (dataUrl) cache.set(imageId, dataUrl);
-      if (!cancelled) setUrl(dataUrl);
-    });
+    function chercher(id: string) {
+      void trouverImage(id).then((url) => {
+        if (url) cache.set(id, url);
+        if (cancelled) return;
+        if (url) setRecue({ id, url });
+        else if (estDiapositive(id)) {
+          relance = window.setTimeout(() => chercher(id), RELANCE_MS);
+        }
+      });
+    }
+    chercher(id);
     return () => {
       cancelled = true;
+      window.clearTimeout(relance);
     };
-  }, [imageId]);
+  }, [id]);
 
-  return url;
+  if (!id) return null;
+  // L'image reçue doit être celle qu'on demande : sans ce contrôle, la
+  // précédente resterait à l'écran sous le nom de la suivante.
+  return cache.get(id) ?? (recue?.id === id ? recue.url : null);
 }
 
 // Composant de rendu partagé entre l'aperçu de la console et la fenêtre de
 // projection (§4 — corollaire du principe "la console décide, tout le reste
 // affiche"). L'aperçu est donc exact par construction, pas par ressemblance.
 export function Output({ state }: OutputProps) {
-  const { slide, salleVisible, background, ticker } = state;
-  const onAir = salleVisible && slide !== null;
-  const imageUrl = useBackgroundImage(background.imageId);
+  const { slide, imageSalle, background, ticker } = state;
+  const onAir = salleDiffuse(state);
+  const imageUrl = useImage(background.imageId);
+  const diapoUrl = useImage(imageSalle);
   const { cadre, contenu } = useAjustement<HTMLDivElement, HTMLDivElement>(
     slide ? slide.reference + slide.body : "",
   );
@@ -85,6 +93,13 @@ export function Output({ state }: OutputProps) {
             {slide.kind !== "cantique" && (
               <p className="output__reference">{slide.reference}</p>
             )}
+          </div>
+        )}
+        {/* Le cadre noir ne porte pas la clé, l'image si : d'une diapositive à
+            l'autre, le décor de la salle ne doit pas transparaître. */}
+        {imageSalle && (
+          <div className="output__diapo">
+            {diapoUrl && <img key={imageSalle} src={diapoUrl} alt="" />}
           </div>
         )}
       </div>

@@ -82,7 +82,7 @@ est à l'image sans toucher à l'écran de la salle. Dans les deux cas la
 diapositive reste chargée — couper n'est pas désélectionner — et la pastille
 rouge « à l'antenne » reste allumée tant qu'une des deux sorties diffuse.
 
-Les flèches ne franchissent pas la frontière entre versets et cantiques. Sur un
+Les flèches ne franchissent pas la frontière entre versets, cantiques et images. Sur un
 verset, elles poursuivent la lecture dans le texte au-delà du passage choisi,
 en franchissant les chapitres.
 
@@ -105,6 +105,26 @@ Deux règles à connaître : le **titre n'est pas deviné** — le deviner avala
 toute première strophe tenant sur une ligne — et **aucune convention n'est
 appliquée à l'ordre**. Si le refrain figure trois fois dans le texte collé, il
 sortira trois fois.
+
+### Projeter une présentation ou une image
+
+PowerPoint n'est pas lu directement : on lui fait exporter ses diapositives en
+images, et c'est ce rendu-là qui est projeté, au pixel près.
+
+1. Dans PowerPoint : Fichier → Exporter → Modifier le type de fichier → PNG,
+   puis « Toutes les diapositives ». Il crée un dossier.
+2. Dans la régie, onglet **Images**, « Importer des images », et sélectionnez
+   tous les fichiers du dossier. Ils se rangent d'eux-mêmes dans l'ordre.
+
+L'import remplit le déroulé **sans rien diffuser**. Un clic sur une vignette
+projette ; les flèches enchaînent. Les animations et les vidéos sont perdues.
+
+**Les images ne sortent qu'en salle.** Pendant ce temps, le bandeau OBS
+s'efface : une image pleine masquerait la caméra.
+
+**Elles sont à réimporter à chaque culte**, et après un rechargement de la
+régie. L'image à l'antenne reste alors en salle, et le déroulé signale « Images
+perdues » : réimporter les mêmes fichiers suffit, il les reconnaît.
 
 ### La liste des cantiques
 
@@ -245,7 +265,7 @@ vivent dans `localStorage`, ce sont des préférences.
 ```
 npm run dev          # serveur, cette machine seulement
 npm run dev:reseau   # serveur ouvert au réseau local
-npm test             # 87 tests
+npm test             # 95 tests
 npm run lint
 npm run build
 ```

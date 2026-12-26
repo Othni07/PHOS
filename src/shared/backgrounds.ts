@@ -17,10 +17,12 @@
  * relais — une fois, au premier besoin, et non à chaque verset.
  */
 
+import { estDiapositive } from "../images/lot.ts";
+import { imageEnMemoire } from "../images/memoire.ts";
 import { platform } from "../platform";
+import { decoderImage, reencoder } from "./decodage.ts";
 
 const KEY = "backgrounds";
-const MAX_WIDTH = 1920;
 const QUALITY = 0.82;
 /** Marge de sécurité sous le quota habituel de 5 Mo. */
 export const STORE_LIMIT = 3_500_000;
@@ -47,10 +49,14 @@ export function poserFournisseurDistant(f: FournisseurDistant | null): void {
 
 /** L'image, d'où qu'elle vienne. Rend null si personne ne l'a. */
 export async function trouverImage(id: string): Promise<string | null> {
+  return (await imageLocale(id)) ?? (distant ? await distant(id) : null);
+}
+
+/** L'image si cette page la détient : fond de salle ou diapositive importée. */
+export async function imageLocale(id: string): Promise<string | null> {
+  if (estDiapositive(id)) return imageEnMemoire(id);
   const images = await loadBackgrounds();
-  const locale = images.find((image) => image.id === id);
-  if (locale) return locale.dataUrl;
-  return distant ? await distant(id) : null;
+  return images.find((image) => image.id === id)?.dataUrl ?? null;
 }
 
 export async function loadBackgrounds(): Promise<BackgroundImage[]> {
@@ -67,39 +73,11 @@ export function totalSize(images: BackgroundImage[]): number {
 }
 
 /** Redimensionne, recompresse, et renvoie l'image prête à stocker. */
-export function prepareImage(file: File): Promise<BackgroundImage> {
-  return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file);
-    const img = new Image();
-
-    img.onload = () => {
-      URL.revokeObjectURL(url);
-      const ratio = Math.min(1, MAX_WIDTH / img.naturalWidth);
-      const width = Math.round(img.naturalWidth * ratio);
-      const height = Math.round(img.naturalHeight * ratio);
-
-      const canvas = document.createElement("canvas");
-      canvas.width = width;
-      canvas.height = height;
-      const context = canvas.getContext("2d");
-      if (!context) {
-        reject(new Error("Impossible de préparer l'image."));
-        return;
-      }
-      context.drawImage(img, 0, 0, width, height);
-
-      resolve({
-        id: `fond-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
-        name: file.name.replace(/\.[^.]+$/, "").slice(0, 40) || "Image",
-        dataUrl: canvas.toDataURL("image/jpeg", QUALITY),
-      });
-    };
-
-    img.onerror = () => {
-      URL.revokeObjectURL(url);
-      reject(new Error("Ce fichier n'est pas une image lisible."));
-    };
-
-    img.src = url;
-  });
+export async function prepareImage(file: File): Promise<BackgroundImage> {
+  const img = await decoderImage(file);
+  return {
+    id: `fond-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
+    name: file.name.replace(/\.[^.]+$/, "").slice(0, 40) || "Image",
+    dataUrl: reencoder(img, QUALITY),
+  };
 }

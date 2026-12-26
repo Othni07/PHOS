@@ -1,7 +1,7 @@
 import type { OverlayAppearance } from "./shared/appearance.ts";
 import type { ProjectionBackground, Ticker } from "./shared/settings.ts";
 
-export type SlideKind = "verset" | "cantique";
+export type SlideKind = "verset" | "cantique" | "image";
 
 /**
  * Position d'un verset dans le texte, conservée sur la diapositive pour que la
@@ -19,7 +19,8 @@ export interface Slide {
   kind: SlideKind;
   reference: string; // « Jean 3.16 · LSG » ou « Strophe 2 »
   body: string; // texte projeté, \n conservés
-  source?: VerseSource; // absent pour un cantique
+  source?: VerseSource; // versets seulement
+  image?: string; // identifiant d'une image importée, jamais ses octets
 }
 
 export interface Item {
@@ -43,6 +44,12 @@ export interface ShowState {
    * salle, et inversement.
    */
   incrustationVisible: boolean;
+  /**
+   * Image importée à montrer en salle, à la place d'un texte. Remplie par
+   * `pourDiffusion` au moment d'envoyer, jamais par la régie dans son propre
+   * état : à part de `slide`, que lit l'incrustation OBS.
+   */
+  imageSalle: string | null;
   itemIndex: number;
   slideIndex: number;
   /**

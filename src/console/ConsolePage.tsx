@@ -11,12 +11,20 @@ import { Output } from "../shared/Output";
 import "../shared/Output.css";
 import type { OverlayAppearance } from "../shared/appearance.ts";
 import type { ProjectionBackground, Ticker } from "../shared/settings.ts";
-import { loadBackgrounds } from "../shared/backgrounds.ts";
+import { imageLocale } from "../shared/backgrounds.ts";
 import { connectRelay, type Relay } from "../shared/relay.ts";
 import { ALIVE_MS, createShowBus, loadPersistedState } from "../shared/showBus";
-import type { Item, ShowState, SlideKind } from "../types";
+import {
+  incrustationDiffuse,
+  pourDiffusion,
+  salleDiffuse,
+} from "../shared/diffusion.ts";
+import { ajouterLot } from "../images/lot.ts";
+import { imageEnMemoire } from "../images/memoire.ts";
+import type { Item, ShowState, Slide, SlideKind } from "../types";
 import { AppearancePanel } from "./AppearancePanel.tsx";
 import { BibleBrowser } from "./BibleBrowser.tsx";
+import { ImagesPanel } from "./ImagesPanel.tsx";
 import { Raccourcis } from "./Raccourcis.tsx";
 import { ScreenPicker } from "./ScreenPicker.tsx";
 import { SearchBar } from "./SearchBar.tsx";
@@ -37,13 +45,32 @@ interface FlatSlide {
   kind: SlideKind;
 }
 
-type TabId = "bible" | "cantiques" | "parametres";
+type TabId = "bible" | "cantiques" | "images" | "parametres";
 
 const TABS: Array<{ id: TabId; label: string }> = [
   { id: "bible", label: "Bible" },
   { id: "cantiques", label: "Cantiques" },
+  { id: "images", label: "Images" },
   { id: "parametres", label: "Paramètres" },
 ];
+
+const GROUPES: Array<{ kind: SlideKind; titre: string }> = [
+  { kind: "verset", titre: "Versets" },
+  { kind: "cantique", titre: "Cantiques" },
+  { kind: "image", titre: "Images" },
+];
+
+/**
+ * La diapositive voisine dans le couloir. Rien de chargé — un lot vient d'être
+ * importé sans être projeté — la flèche mène à la première, pas à la deuxième.
+ */
+function voisine(lane: FlatSlide[], state: ShowState, delta: 1 | -1) {
+  if (state.slide === null) return delta === 1 ? lane[0] : undefined;
+  const current = lane.findIndex(
+    (f) => f.itemIndex === state.itemIndex && f.slideIndex === state.slideIndex,
+  );
+  return lane[(current === -1 ? 0 : current) + delta];
+}
 
 function flatten(items: Item[]): FlatSlide[] {
   const flat: FlatSlide[] = [];
@@ -228,13 +255,12 @@ export function ConsolePage() {
       // milliseconde était jetée. La salle restait au noir sans rien dire.
       // Le silence est la bonne réponse : la salle se lasse d'elle-même.
       if (service.quoi === "image-demande") {
-        void loadBackgrounds().then((images) => {
-          const trouvee = images.find((image) => image.id === service.id);
-          if (!trouvee) return;
+        void imageLocale(service.id).then((dataUrl) => {
+          if (!dataUrl) return;
           relayRef.current?.sendService({
             quoi: "image-reponse",
             id: service.id,
-            dataUrl: trouvee.dataUrl,
+            dataUrl,
           });
         });
       }
@@ -247,10 +273,11 @@ export function ConsolePage() {
   }, []);
 
   // La console est la seule à écrire dans le canal (§4) — diffuse à chaque changement.
+  const diffuse = useMemo(() => pourDiffusion(state), [state]);
   useEffect(() => {
-    busRef.current?.postState(state);
-    relayRef.current?.send(state);
-  }, [state]);
+    busRef.current?.postState(diffuse);
+    relayRef.current?.send(diffuse);
+  }, [diffuse]);
 
   // Le déroulé est sauvegardé avec la position : après un rechargement, la
   // régie doit revenir exactement où elle en était, pas seulement afficher la
@@ -280,10 +307,16 @@ export function ConsolePage() {
     const bus = busRef.current;
     if (!bus) return;
     return bus.onMessage((msg) => {
-      if (msg.type === "hello") bus.postState(state);
+      if (msg.type === "hello") bus.postState(diffuse);
       if (msg.type === "alive") setSalleVueA(Date.now());
+      if (msg.type === "image-demande") {
+        // Même silence que sur le relais quand l'image n'est pas ici.
+        void imageLocale(msg.id).then((dataUrl) => {
+          if (dataUrl) busRef.current?.envoyerImage(msg.id, dataUrl);
+        });
+      }
     });
-  }, [state]);
+  }, [diffuse]);
 
   const goTo = useCallback(
     (itemIndex: number, slideIndex: number) => {
@@ -296,11 +329,7 @@ export function ConsolePage() {
 
   const step = useCallback(
     (delta: 1 | -1) => {
-      const current = lane.findIndex(
-        (f) =>
-          f.itemIndex === state.itemIndex && f.slideIndex === state.slideIndex,
-      );
-      const next = lane[(current === -1 ? 0 : current) + delta];
+      const next = voisine(lane, state, delta);
       if (next) {
         goTo(next.itemIndex, next.slideIndex);
         return;
@@ -334,9 +363,7 @@ export function ConsolePage() {
     },
     [
       lane,
-      state.itemIndex,
-      state.slideIndex,
-      state.slide,
+      state,
       goTo,
       bible,
       version,
@@ -402,6 +429,22 @@ export function ConsolePage() {
       return [...previous, item];
     });
   }, []);
+
+  const importerImages = useCallback((slides: Slide[]) => {
+    const id = `images-${Date.now()}`;
+    setItems((previous) => ajouterLot(previous, slides, id));
+  }, []);
+
+  // Rallume la salle seule : l'incrustation n'a rien à montrer d'une image, et
+  // la rétablir ferait surgir le bandeau au verset suivant alors que
+  // l'opérateur l'avait peut-être coupé.
+  const projeterImage = useCallback(
+    (itemIndex: number, slideIndex: number) => {
+      goTo(itemIndex, slideIndex);
+      setState((s) => ({ ...s, salleVisible: true }));
+    },
+    [goTo],
+  );
 
   // Retirer un passage du déroulé est le seul geste de la régie qui défait un
   // ajout sans rien demander : on garde de quoi le remettre.
@@ -496,11 +539,11 @@ export function ConsolePage() {
 
   // « À l'antenne » dès qu'une sortie diffuse : couper la salle seule ne met
   // pas le culte à l'arrêt, le direct continue.
-  const isLive = diffuseQuelquePart && state.slide !== null;
   // Une sortie allumée ne diffuse que si une diapositive l'habite : c'est la
   // condition du rouge tally, réservé par le §7 à ce qui sort vraiment.
-  const salleAntenne = state.salleVisible && state.slide !== null;
-  const incrustationAntenne = state.incrustationVisible && state.slide !== null;
+  const salleAntenne = salleDiffuse(diffuse);
+  const incrustationAntenne = incrustationDiffuse(diffuse);
+  const isLive = salleAntenne || incrustationAntenne;
 
   // Le culte commence au premier verset réellement projeté, pas à l'ouverture
   // de la régie : on la lance souvent bien avant.
@@ -512,11 +555,7 @@ export function ConsolePage() {
   // l'affiche. Calculé comme le fait step() : d'abord le déroulé, puis la
   // suite du texte, sinon rien.
   const nextSlide = useMemo(() => {
-    const current = lane.findIndex(
-      (f) =>
-        f.itemIndex === state.itemIndex && f.slideIndex === state.slideIndex,
-    );
-    const following = lane[(current === -1 ? 0 : current) + 1];
+    const following = voisine(lane, state, 1);
     if (following) {
       return items[following.itemIndex]?.slides[following.slideIndex] ?? null;
     }
@@ -527,9 +566,7 @@ export function ConsolePage() {
   }, [
     lane,
     items,
-    state.itemIndex,
-    state.slideIndex,
-    state.slide,
+    state,
     bible,
     version,
   ]);
@@ -618,7 +655,7 @@ export function ConsolePage() {
 
           {/* Deux sections distinctes : les flèches restant dans une seule
             nature, la liste doit montrer où passe le défilement. */}
-          {(["verset", "cantique"] as const).map((kind) => {
+          {GROUPES.map(({ kind, titre }) => {
             const group = items
               .map((item, itemIndex) => ({ item, itemIndex }))
               .filter(({ item }) => item.kind === kind);
@@ -630,7 +667,7 @@ export function ConsolePage() {
                 className={`rundown-group rundown-group--${kind}`}
               >
                 <h3 className="rundown-group__title">
-                  {kind === "verset" ? "Versets" : "Cantiques"}
+                  {titre}
                 </h3>
                 {group.map(({ item, itemIndex }) => (
                   <div key={item.id} className="rundown-item">
@@ -638,7 +675,8 @@ export function ConsolePage() {
                       <span className="rundown-item__label">{item.label}</span>
                       {/* Position dans le passage : compter les lignes du
                         regard pendant un culte est une charge inutile. */}
-                      {itemIndex === state.itemIndex &&
+                      {state.slide !== null &&
+                        itemIndex === state.itemIndex &&
                         item.slides.length > 1 && (
                           <span className="rundown-item__count">
                             {state.slideIndex + 1} / {item.slides.length}
@@ -654,7 +692,17 @@ export function ConsolePage() {
                         ×
                       </button>
                     </div>
-                    {itemIndex === state.itemIndex &&
+                    {/* Le déroulé survit au rechargement de la régie, les images
+                      non : le dire avant que l'opérateur ne projette du noir. */}
+                    {item.slides.some(
+                      ({ image }) => image && !imageEnMemoire(image),
+                    ) && (
+                      <p className="rundown-item__perdu">
+                        Images perdues : réimportez les mêmes fichiers.
+                      </p>
+                    )}
+                    {state.slide !== null &&
+                      itemIndex === state.itemIndex &&
                       item.slides.length > 1 && (
                         <div
                           className="rundown-item__progress"
@@ -680,7 +728,7 @@ export function ConsolePage() {
                         // Sélectionnée et réellement diffusée sont deux choses
                         // distinctes : à l'écran noir, la diapositive reste
                         // sélectionnée mais plus rien ne part.
-                        const live = active && diffuseQuelquePart;
+                        const live = active && isLive;
                         return (
                           <li key={slideIndex}>
                             <button
@@ -738,9 +786,18 @@ export function ConsolePage() {
                 onSave={updateUserSongs}
               />
             )}
+            {tab === "images" && (
+              <ImagesPanel
+                items={items}
+                courante={state.slide ? state : null}
+                antenne={salleAntenne}
+                onImport={importerImages}
+                onProjeter={projeterImage}
+              />
+            )}
             {tab === "parametres" && (
               <AppearancePanel
-                state={state}
+                state={diffuse}
                 onChange={setAppearance}
                 onBackground={setBackground}
                 onTicker={setTicker}
@@ -765,7 +822,7 @@ export function ConsolePage() {
               sans quoi le rouge cesserait de vouloir dire « ça diffuse ». */}
             <div className={`air${isLive ? " air--live" : ""}`}>
               <div className="glass">
-                <Output state={state} />
+                <Output state={diffuse} />
               </div>
             </div>
           </div>
@@ -784,7 +841,11 @@ export function ConsolePage() {
                 <div className="glass">
                   {nextSlide ? (
                     <Output
-                      state={{ ...state, slide: nextSlide, salleVisible: true }}
+                      state={pourDiffusion({
+                        ...state,
+                        slide: nextSlide,
+                        salleVisible: true,
+                      })}
                     />
                   ) : (
                     <p className="screen__empty">Fin du déroulé</p>

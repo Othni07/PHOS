@@ -51,7 +51,7 @@ désalignent autrement. Un raccourci `npm run reinstall` fait la même chose.
 | Commande         | Effet                                       |
 | ---------------- | ------------------------------------------- |
 | `npm run dev`    | serveur Vite sur `5173`, avec le relais OBS |
-| `npm test`       | `node --test`, 78 tests                     |
+| `npm test`       | `node --test`, 95 tests                     |
 | `npx tsc -b`     | vérification des types                      |
 | `npx oxlint src` | analyse statique                            |
 | `npm run build`  | `tsc -b` puis `vite build`                  |
@@ -323,6 +323,9 @@ automatique de la taille, bandeau défilant, fond de salle, choix de l'écran de
 projection (vérifié sur un vrai second écran le 26 octobre 2026), incrustation
 OBS avec apparence réglable.
 
+Depuis le 25 décembre 2026 : import d'images et de présentations PowerPoint
+exportées en images (`src/images/`), en salle seulement.
+
 La refonte visuelle de la régie a été menée en trois étapes, les 13 et 15
 décembre 2026, d'après une direction livrée par Claude Design
 (`design/CSS-CONSOLE.md`, maquettes dans `design/maquettes/`) :
@@ -343,7 +346,6 @@ vérification au navigateur, commit.
 |                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | Durée |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
 | **Relais pour la page de projection.** `ProjectionPage` n'écoute que le `BroadcastChannel`. Lui ajouter `connectRelay()` comme `OverlayPage` le fait déjà, pour que la salle puisse tourner sur une autre machine.                                                                                                                                                                                                                                                      | 1 h   |
-| **Import PowerPoint, voie A.** Export en images depuis PowerPoint, import du lot, une diapositive par fichier. En mémoire le temps d'un culte, pas en `localStorage` (plafond 5 Mo, dont 3,5 déjà pris par les fonds de salle). Le rendu natif du `.pptx` a été écarté : restituer fidèlement polices, dispositions et graphiques revient à réimplémenter PowerPoint. À trancher en chemin : réserver ces diapositives à la salle, une image pleine masquant la caméra. | 6 h   |
 
 ### Décidé mais parqué
 

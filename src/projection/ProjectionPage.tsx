@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Output } from "../shared/Output";
 import "../shared/Output.css";
 import { poserFournisseurDistant } from "../shared/backgrounds.ts";
@@ -15,6 +15,8 @@ import "./ProjectionPage.css";
 // Ne calcule jamais son propre état — reçoit tout de la console (§4).
 export function ProjectionPage() {
   const [state, setState] = useState<ShowState>(() => loadPersistedState());
+  const busRef = useRef<ReturnType<typeof createShowBus> | null>(null);
+  const attentes = useRef(new Map<string, (url: string | null) => void>()).current;
 
   // Ouverte sur un écran désigné, la page réclame le plein écran elle-même :
   // la fenêtre parente ne peut pas l'exiger faute d'interaction dans celle-ci.
@@ -28,11 +30,16 @@ export function ProjectionPage() {
 
   useEffect(() => {
     const bus = createShowBus();
+    busRef.current = bus;
     const unsubscribe = bus.onMessage((msg) => {
       // L'état reçu est toujours normalisé : une console d'une version
       // antérieure, ou un message tronqué, ne doit pas faire planter la
       // sortie. La salle voit alors les réglages par défaut, pas un écran mort.
       if (msg.type === "state") setState(reviveShowState(msg.payload));
+      if (msg.type === "image-reponse") {
+        attentes.get(msg.id)?.(msg.dataUrl);
+        attentes.delete(msg.id);
+      }
     });
     bus.postHello();
 
@@ -45,8 +52,9 @@ export function ProjectionPage() {
       window.clearInterval(battement);
       unsubscribe();
       bus.close();
+      busRef.current = null;
     };
-  }, []);
+  }, [attentes]);
 
   // Le BroadcastChannel ne relie que des onglets d'un même navigateur : une
   // salle ouverte dans un autre navigateur ne recevrait jamais rien. Le relais
@@ -58,8 +66,7 @@ export function ProjectionPage() {
     // importées : sur un autre poste, l'identifiant reçu dans l'état ne
     // désigne rien et la salle resterait sur fond noir. Elle les réclame donc
     // à la régie, qui est toujours celle qui les détient.
-    const attentes = new Map<string, (url: string | null) => void>();
-
+    let servieParRelais = false;
     const relay = connectRelay(
       (incoming) => setState(reviveShowState(incoming)),
       (service) => {
@@ -71,6 +78,7 @@ export function ProjectionPage() {
         const resoudre = attentes.get(service.id);
         if (!resoudre) return;
         attentes.delete(service.id);
+        servieParRelais = true;
         resoudre(service.dataUrl);
       },
     );
@@ -104,8 +112,17 @@ export function ProjectionPage() {
               resolve(null);
               return;
             }
-            relay.sendService({ quoi: "image-demande", id });
-            relances.push(window.setTimeout(demander, 1500));
+            // La régie du même navigateur d'abord. Le relais diffuse à tous ses
+            // clients : y passer d'emblée enverrait chaque diapositive à OBS,
+            // qui n'en fait rien. Une salle distante, elle, n'attend qu'une
+            // fois : dès que le relais l'a servie, elle s'y adresse sans délai.
+            busRef.current?.demanderImage(id);
+            relances.push(
+              window.setTimeout(() => {
+                if (attentes.has(id)) relay.sendService({ quoi: "image-demande", id });
+              }, servieParRelais ? 0 : 150),
+              window.setTimeout(demander, 1500),
+            );
           };
           demander();
         }),
@@ -118,7 +135,7 @@ export function ProjectionPage() {
       attentes.clear();
       relay.close();
     };
-  }, []);
+  }, [attentes]);
 
   return (
     <div className="projection">

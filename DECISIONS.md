@@ -143,7 +143,33 @@ colonnes par accident. Onze heures estimées, dont rien n'est engagé.
 - Phase 2 : enveloppe Tauri, bug §8 de la fenêtre blanche, SQLite, serveur
   overlay embarqué en remplacement du relais Vite.
 
-## Import de PowerPoint — voie retenue, non engagée
+## Import de PowerPoint et d'images — fait
+
+Écrit le 25 décembre 2026 selon la voie retenue plus bas, dont le raisonnement
+reste valable. Ce qui a été tranché en chemin :
+
+- **Réservé à la salle.** L'image ne voyage pas dans `slide`, seul champ que
+  lit l'incrustation, mais dans `imageSalle`. Le bandeau s'efface donc sans
+  qu'une ligne de l'incrustation ait changé, y compris sur une source OBS
+  restée ouverte depuis une version antérieure. Voir `src/shared/diffusion.ts`.
+- **L'import ne diffuse rien**, à la différence d'un verset trouvé : une
+  présentation se prépare d'avance, et sa première diapositive n'a pas à
+  recouvrir la lecture en cours.
+- **L'identifiant se déduit du fichier** (nom, taille, date). La mémoire se
+  perd au rechargement alors que le déroulé survit : réimporter les mêmes
+  fichiers lui rend ses images, sans doublon. Le nom seul ne suffisait pas,
+  PowerPoint appelant « Diapositive1 » la première de toutes ses présentations.
+- **Le fichier d'origine est gardé intact** jusqu'à 1920 px et 1,5 Mo. Au-delà,
+  JPEG à 0,92 et non 0,82 comme les fonds : l'image porte ici du texte.
+- **La salle demande l'image** à la régie, d'abord par le `BroadcastChannel`,
+  puis par le relais. Y passer d'emblée enverrait chaque diapositive à OBS, qui
+  n'en fait rien. Mesuré sur des PNG de 6 Mo, du clic à l'image décodée : 47 à
+  65 ms par le premier canal, 73 à 93 ms par le relais — sur une seule machine,
+  donc sans le Wi-Fi.
+- **L'image est entière, sur fond noir opaque**, jamais rognée : une
+  diapositive porte du texte jusqu'à ses bords.
+
+### Le raisonnement d'origine
 
 Le §1 du document d'origine annonçait la « projection de verset biblique, de
 powerpoint, d'image et de texte ». C'est la seule des quatre sources qui n'a
@@ -177,5 +203,4 @@ Reste à trancher au moment de la faire : une diapositive pleine image masque la
 caméra en incrustation, comme un fond de salle. Elle sera donc sans doute
 réservée à la salle.
 
-**Rien n'est engagé** : le responsable a retenu cette voie le 13 décembre 2026
-et demandé d'attendre.
+Voie retenue par le responsable le 13 décembre 2026, engagée le 25.

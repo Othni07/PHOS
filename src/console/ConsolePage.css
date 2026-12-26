@@ -246,6 +246,14 @@
   color: var(--slate);
 }
 
+.rundown-item__perdu {
+  margin: 0 0 6px;
+  padding-left: 10px;
+  font-size: var(--t-label);
+  line-height: 1.4;
+  color: var(--alerte);
+}
+
 .rundown-item__progress {
   height: 2px;
   margin: 0 10px 6px;

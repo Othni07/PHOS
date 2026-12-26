@@ -26,6 +26,7 @@ export const initialShowState: ShowState = {
   slide: null,
   salleVisible: false,
   incrustationVisible: false,
+  imageSalle: null,
   itemIndex: 0,
   slideIndex: 0,
   appearance: defaultAppearance,
@@ -36,7 +37,9 @@ export const initialShowState: ShowState = {
 type Message =
   | { type: "state"; payload: ShowState }
   | { type: "hello" }
-  | { type: "alive" };
+  | { type: "alive" }
+  | { type: "image-demande"; id: string }
+  | { type: "image-reponse"; id: string; dataUrl: string };
 
 /** Cadence du battement annonçant qu'une projection est ouverte. */
 export const ALIVE_MS = 2000;
@@ -55,6 +58,7 @@ export function reviveShowState(raw: unknown): ShowState {
     salleVisible: value.salleVisible ?? ancien ?? initialShowState.salleVisible,
     incrustationVisible:
       value.incrustationVisible ?? ancien ?? initialShowState.incrustationVisible,
+    imageSalle: typeof value.imageSalle === "string" ? value.imageSalle : null,
     appearance: normalizeAppearance(value.appearance),
     background: normalizeBackground(value.background),
     ticker: normalizeTicker(value.ticker),
@@ -129,6 +133,18 @@ export function createShowBus() {
     /** Rejeu à l'ouverture — une fenêtre qui vient de s'ouvrir n'a rien reçu. */
     postHello() {
       const message: Message = { type: "hello" };
+      channel.postMessage(message);
+    },
+    /**
+     * Une image importée vit dans la mémoire de l'onglet de la régie : même la
+     * fenêtre de projection du même navigateur doit la lui demander.
+     */
+    demanderImage(id: string) {
+      const message: Message = { type: "image-demande", id };
+      channel.postMessage(message);
+    },
+    envoyerImage(id: string, dataUrl: string) {
+      const message: Message = { type: "image-reponse", id, dataUrl };
       channel.postMessage(message);
     },
     onMessage(handler: (msg: Message) => void) {
