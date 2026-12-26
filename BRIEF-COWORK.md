@@ -352,13 +352,9 @@ décembre 2026, d'après une direction livrée par Claude Design
 Estimations pour un agent travaillant de bout en bout : conception, écriture,
 vérification au navigateur, commit.
 
-### Phase 2 — l'application installable
-
-|                                                                                                                                     | Durée   |
-| ----------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| **Enveloppe Tauri**, exécutable Windows et macOS                                                                                    | 12 h    |
-| **SQLite** à la place d'IndexedDB                                                                                                  | 10 h    |
-| **Bug §8, fenêtre blanche** — durée la plus incertaine, elle ne se saura qu'en ouvrant                                              | 2 à 8 h |
+Plus aucune ligne chiffrée n'attend. L'application installée (`src-tauri/`) est
+construite et éprouvée sous Windows par `.github/workflows/app.yml` ; elle
+n'a encore servi ni avec deux écrans, ni avec OBS, ni pendant un culte.
 
 ### Ce qu'un agent ne peut pas finir seul
 
