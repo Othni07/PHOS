@@ -574,7 +574,7 @@ export function SongEditor({ songs, bundled, onSave }: SongEditorProps) {
         {songs.length > 0 && (
           <p className={`editor__sauvegarde${aJour ? "" : " editor__sauvegarde--alerte"}`}>
             {marque === null
-              ? "Jamais exporté. Vos cantiques ne vivent que dans ce navigateur."
+              ? "Jamais exporté. Vos cantiques ne vivent que sur ce poste."
               : aJour
                 ? `Exporté ${dateLisible(marque.date)}.`
                 : `Modifications non exportées depuis ${dateLisible(marque.date)}.`}

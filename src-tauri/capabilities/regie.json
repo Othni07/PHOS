@@ -1,0 +1,8 @@
+{
+  "identifier": "regie",
+  "description": "La régie choisit l'écran et ouvre la salle.",
+  "windows": ["regie"],
+  "local": false,
+  "remote": { "urls": ["http://localhost:5173/*"] },
+  "permissions": ["allow-lister-ecrans", "allow-ouvrir-projection", "allow-fermer-projection"]
+}

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-lister-ecrans"
+description = "Enables the lister_ecrans command without any pre-configured scope."
+commands.allow = ["lister_ecrans"]
+
+[[permission]]
+identifier = "deny-lister-ecrans"
+description = "Denies the lister_ecrans command without any pre-configured scope."
+commands.deny = ["lister_ecrans"]

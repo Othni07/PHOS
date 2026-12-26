@@ -1,0 +1,8 @@
+{
+  "identifier": "projection",
+  "description": "La salle ne peut rien d'autre que passer en plein écran.",
+  "windows": ["projection"],
+  "local": false,
+  "remote": { "urls": ["http://localhost:5173/*"] },
+  "permissions": ["allow-basculer-plein-ecran"]
+}

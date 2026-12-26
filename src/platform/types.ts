@@ -16,6 +16,9 @@ export interface Platform {
   /** Ferme la sortie de projection. */
   closeProjection(): Promise<void>;
 
+  /** Ce qu'il faut lancer pour ouvrir la salle à un autre poste. */
+  commandeReseau: string;
+
   /** URL à donner à OBS pour l'overlay. */
   overlayUrl(): string;
 

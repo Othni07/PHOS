@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-basculer-plein-ecran"
+description = "Enables the basculer_plein_ecran command without any pre-configured scope."
+commands.allow = ["basculer_plein_ecran"]
+
+[[permission]]
+identifier = "deny-basculer-plein-ecran"
+description = "Denies the basculer_plein_ecran command without any pre-configured scope."
+commands.deny = ["basculer_plein_ecran"]

@@ -146,7 +146,6 @@ colonnes par accident.
 
 - Relire les refrains des cantiques : le document source ne les marquait pas.
   En cours, depuis la liste complète de l'onglet Cantiques.
-- Phase 2 : enveloppe Tauri, bug §8 de la fenêtre blanche, SQLite.
 
 ## Serveur du culte, sans Vite — fait
 
@@ -168,6 +167,29 @@ développement : l'application construite n'atteignait plus l'incrustation.
   vérifie maintenant l'origine.
 - **Node lit le TypeScript directement**, sans étape de construction pour le
   serveur, d'où Node 22.18 au minimum.
+
+## L'application installée (Tauri) et le bug du §8
+
+Écrit le 25 décembre 2026.
+
+- **La fenêtre blanche du §8 est un interblocage documenté** : sous Windows,
+  créer une fenêtre depuis une commande synchrone fige la boucle d'événements
+  (documentation de `WebviewWindowBuilder`). Toutes les commandes sont donc
+  `async`. La première tentative de l'époque était la bonne ; elle n'avait
+  jamais été compilée. `scripts/essai-app.mjs` rejoue le geste sous un vrai
+  Windows et demande au système si l'application répond.
+- **Les pages passent par le serveur embarqué**, à la même adresse que la
+  version navigateur : OBS n'a rien à changer, et aucun code d'affichage ne
+  distingue les deux. Tauri les tient alors pour un site distant, sans droits :
+  `capabilities/` n'accorde à chaque fenêtre que ses propres commandes.
+- **Port 5173 fixe**, contre le 4599 incrémenté du §9 : une adresse qui change
+  laisserait la source OBS dans le vide.
+- **Pas de SQLite.** IndexedDB vit ici dans le dossier de l'application, hors
+  d'atteinte d'un nettoyage de Chrome : le besoin est couvert.
+- **Les versions sous droits ne sont pas dans l'installateur** construit par
+  GitHub. Elles se déposent dans le dossier de l'application.
+- **Fermer la régie ferme tout.** Une salle orpheline resterait figée sur le
+  dernier verset.
 
 ## Stockage : IndexedDB plutôt que `localStorage` — fait
 

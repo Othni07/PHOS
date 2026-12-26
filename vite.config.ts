@@ -29,7 +29,15 @@ function cleanUrls(): Plugin {
   };
 }
 
+// Posée par Tauri quand c'est lui qui lance la construction. Le dossier de
+// sortie diffère : le serveur du culte ne doit jamais servir des pages qui
+// attendent les commandes de l'application installée.
+const installee = process.env.TAURI_ENV_PLATFORM !== undefined;
+
 export default defineConfig({
+  define: {
+    "import.meta.env.VITE_PLATFORM": JSON.stringify(installee ? "tauri" : "web"),
+  },
   plugins: [react(), cleanUrls(), obsRelay()],
   server: {
     // Port figé : l'URL de l'overlay est saisie une fois dans OBS et ne doit
@@ -39,6 +47,7 @@ export default defineConfig({
     strictPort: true,
   },
   build: {
+    outDir: installee ? "dist-app" : "dist",
     rollupOptions: {
       input: {
         console: resolve(import.meta.dirname, "index.html"),

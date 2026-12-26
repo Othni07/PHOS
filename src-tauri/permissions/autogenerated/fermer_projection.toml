@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-fermer-projection"
+description = "Enables the fermer_projection command without any pre-configured scope."
+commands.allow = ["fermer_projection"]
+
+[[permission]]
+identifier = "deny-fermer-projection"
+description = "Denies the fermer_projection command without any pre-configured scope."
+commands.deny = ["fermer_projection"]

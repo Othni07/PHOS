@@ -53,6 +53,24 @@ Rien à adapter dans le code, mais quatre points diffèrent :
 
 Le port est figé : l'URL saisie dans OBS ne doit jamais changer.
 
+## L'application installée
+
+La même régie existe en application Windows, sans navigateur ni fenêtre noire.
+L'adresse à donner à OBS ne change pas.
+
+- **Vos cantiques ne suivent pas d'eux-mêmes** : l'application a son propre
+  stockage. Dans Chrome, « Exporter mes cantiques » ; dans l'application,
+  « Importer ». Les fonds de salle et les réglages sont à refaire une fois.
+- **Vos autres versions bibliques** (`bible-*.json`) et `cantiques-ajouts.json`
+  se déposent dans `%APPDATA%\app.projecteur.regie\data`, puis on relance.
+- **Une seule des deux à la fois.** Elles occupent la même adresse ;
+  l'application le dit si la version navigateur tourne encore.
+- L'installateur n'est pas signé : Windows affiche un avertissement au premier
+  lancement.
+
+Pour le construire : `npm run tauri build` (Rust et les Build Tools C++
+requis). GitHub le construit et l'éprouve aussi, voir l'onglet Actions.
+
 ## En régie
 
 Tapez une référence ou un titre, `Entrée` projette.

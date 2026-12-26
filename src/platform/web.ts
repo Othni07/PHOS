@@ -96,6 +96,7 @@ async function hasData(name: string): Promise<boolean> {
 }
 
 export const webPlatform: Platform = {
+  commandeReseau: "npm run start:reseau",
   listScreens,
   openProjection,
   closeProjection,
