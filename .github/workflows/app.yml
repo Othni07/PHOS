@@ -53,6 +53,12 @@ jobs:
           Start-Process $installateur.FullName -ArgumentList '/S' -Wait
           Get-ChildItem "$env:LOCALAPPDATA\Projecteur" | Format-Table Name, Length
           npm install --no-save playwright-core
+          # WebView2 ignore la variable d'environnement d'un processus élevé,
+          # ce qu'est tout ici ; la règle de la machine, elle, est suivie.
+          $regle = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments'
+          New-Item $regle -Force | Out-Null
+          Set-ItemProperty $regle -Name 'Projecteur.exe' -Value '--remote-debugging-port=9222'
+          Set-ItemProperty $regle -Name 'projecteur.exe' -Value '--remote-debugging-port=9222'
           node scripts/essai-app.mjs "$env:LOCALAPPDATA\Projecteur\Projecteur.exe" captures
       - uses: actions/upload-artifact@v4
         if: always()

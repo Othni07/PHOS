@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { chromium } from "playwright-core";
 
@@ -30,7 +30,11 @@ function photographier(nom) {
     $e = [System.Windows.Forms.SystemInformation]::VirtualScreen
     $i = New-Object System.Drawing.Bitmap $e.Width, $e.Height
     [System.Drawing.Graphics]::FromImage($i).CopyFromScreen($e.Location, [System.Drawing.Point]::Empty, $e.Size)
-    $i.Save('${join(captures, nom)}')`);
+    $i.Save('${join(captures, nom)}')
+    $p = New-Object System.Drawing.Bitmap $i, 800, ([int](800 * $e.Height / $e.Width))
+    $p.Save('${join(captures, nom)}.jpg', [System.Drawing.Imaging.ImageFormat]::Jpeg)`);
+  // Dans le journal aussi, pour qui n'a que lui.
+  console.log(`IMAGE ${nom} ${readFileSync(join(captures, `${nom}.jpg`)).toString("base64")}`);
 }
 
 /** Windows lui-même dit si la boucle des fenêtres répond : le test du §8. */
@@ -39,10 +43,9 @@ function repond() {
 }
 
 async function lancer() {
-  const processus = spawn(exe, [], {
-    env: { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: "--remote-debugging-port=9222" },
-    stdio: "inherit",
-  });
+  // Le port 9222 est ouvert par une règle de la machine d'essai, voir app.yml :
+  // l'application livrée n'a aucune porte dérobée pour cette épreuve.
+  const processus = spawn(exe, [], { stdio: "inherit" });
   for (let i = 0; i < 60; i += 1) {
     await pause(500);
     try {
