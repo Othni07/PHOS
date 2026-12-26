@@ -309,7 +309,7 @@ npm start            # serveur du culte, d'après la dernière construction
 npm run start:reseau # le même, ouvert au réseau local
 npm run dev          # serveur de développement, cette machine seulement
 npm run dev:reseau   # serveur de développement ouvert au réseau local
-npm test             # 107 tests
+npm test             # 112 tests
 npm run lint
 npm run build
 ```

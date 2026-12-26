@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { get, type IncomingMessage } from "node:http";
 import type { AddressInfo } from "node:net";
-import { tmpdir } from "node:os";
+import { networkInterfaces, tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
 import { WebSocket } from "ws";
@@ -118,4 +118,34 @@ test("un client qui envoie n'importe quoi ne fait pas tomber le serveur", async 
   );
   await ferme;
   assert.equal((await lire("/console")).code, 200);
+});
+
+const reseau = Object.values(networkInterfaces())
+  .flat()
+  .find((c) => c?.family === "IPv4" && !c.internal)?.address;
+
+test("un autre poste n'entre qu'avec le jeton", { skip: !reseau }, async () => {
+  const ouvert = creerServeur([ajouts, dist]);
+  await new Promise<void>((pret) => ouvert.listen(0, "0.0.0.0", pret));
+  const p = (ouvert.address() as AddressInfo).port;
+  const { jeton } = (await (await fetch(`http://127.0.0.1:${p}/obs/jeton`)).json()) as {
+    jeton: string;
+  };
+  const essayer = (suite: string) =>
+    new Promise<void>((rendre, rejeter) => {
+      const ws = new WebSocket(`ws://${reseau}:${p}/obs${suite}`);
+      ws.on("open", () => {
+        ws.on("close", () => rendre());
+        ws.close();
+      });
+      ws.on("error", rejeter);
+    });
+  try {
+    await assert.rejects(essayer(""), /403/);
+    await assert.rejects(essayer("?jeton=faux"), /403/);
+    await essayer(`?jeton=${jeton}`);
+  } finally {
+    ouvert.closeAllConnections();
+    ouvert.close();
+  }
 });

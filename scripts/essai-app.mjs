@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
-import { mkdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { chromium } from "playwright-core";
 
@@ -140,6 +140,15 @@ await regie.locator(".editor__part textarea").first().fill("Une ligne");
 await regie.getByRole("button", { name: "Enregistrer" }).click();
 await regie.getByText("Chant d'essai").waitFor();
 await pause(500);
+
+// L'export est la seule sauvegarde : un clic qui n'écrit rien la ferait croire
+// faite, puisque la régie l'annonce sans pouvoir le vérifier.
+const exporte = join(process.env.USERPROFILE, "Downloads", "mes-cantiques.json");
+assert.ok(!existsSync(exporte));
+await regie.getByRole("button", { name: "Exporter mes cantiques" }).click();
+for (let i = 0; i < 40 && !existsSync(exporte); i += 1) await pause(250);
+assert.equal(JSON.parse(readFileSync(exporte, "utf8")).songs[0].title, "Chant d'essai");
+etape("l'export écrit bien le fichier dans Téléchargements");
 
 const second = spawn(exe, [], { stdio: "ignore" });
 await new Promise((r) => second.on("exit", r));

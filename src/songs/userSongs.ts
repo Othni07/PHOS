@@ -10,6 +10,7 @@
 import { platform } from "../platform";
 import { withExplicitOrder } from "./search.ts";
 import type { Song } from "./types";
+import { trierChants } from "./valides.ts";
 
 const KEY = "songs.user";
 const KEY_EXPORT = "songs.user.export";
@@ -20,12 +21,9 @@ export async function loadUserSongs(): Promise<Song[]> {
   // Un cantique saisi avant l'ordre explicite resterait soumis à la convention
   // « strophe puis refrain » : son ordre est inscrit au chargement, pour que la
   // suite montrée par l'éditeur soit exactement celle qui sera projetée. Une
-  // entrée abîmée est laissée telle quelle plutôt que de faire échouer tout le
-  // chargement.
-  return stored.map((song) =>
-    song?.order === undefined && Array.isArray(song?.parts)
-      ? withExplicitOrder(song)
-      : song,
+  // entrée abîmée est écartée : une seule suffirait à laisser la régie vide.
+  return trierChants(stored).chants.map((song) =>
+    song.order === undefined ? withExplicitOrder(song) : song,
   );
 }
 

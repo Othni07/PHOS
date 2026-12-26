@@ -277,3 +277,28 @@ caméra en incrustation, comme un fond de salle. Elle sera donc sans doute
 réservée à la salle.
 
 Voie retenue par le responsable le 13 décembre 2026, engagée le 25.
+
+## Audit extérieur du 26 décembre 2026
+
+Mené par une autre IA sur les deux premiers tiers du code. Chaque constat a été
+repris dans le code avant d'agir.
+
+**Corrigé.** Un fichier de cantiques abîmé laissait la régie entièrement vide,
+et de nouveau à chaque ouverture de l'onglet Cantiques puisqu'il était
+enregistré : `src/songs/valides.ts` trie désormais l'import, le stockage et
+`cantiques-ajouts.json`. Un chant dont une partie est illisible est refusé en
+entier, et annoncé, plutôt que projeté amputé. L'import se défait. Un numéro
+décimal est refusé. L'application propose toutes ses adresses réseau.
+
+**Écarté, pour ne pas le redécouvrir :**
+
+- *`setState` dans l'updater de `setItems`* : l'effet est le même joué une ou
+  deux fois. Lire `items.length` au-dehors, comme proposé, viserait le mauvais
+  passage si deux ajouts tombaient dans le même rendu.
+- *`voisine` sans diapositive courante* : la diapositive chargée vient toujours
+  du déroulé, le cas ne se présente pas.
+- *`/` depuis la liste des versions* : revenir à la recherche après avoir
+  choisi sa version est justement utile.
+- *`Mutex` empoisonné* : aucune des sections tenues ne peut paniquer.
+- *Casse de l'origine, taille des messages* : les navigateurs envoient l'hôte en
+  minuscules ; le relais exige déjà le jeton hors de cette machine.

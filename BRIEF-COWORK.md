@@ -52,7 +52,7 @@ désalignent autrement. Un raccourci `npm run reinstall` fait la même chose.
 | ---------------- | ------------------------------------------- |
 | `npm start`      | serveur du culte sur `5173`, après `build`  |
 | `npm run dev`    | serveur Vite sur `5173`, avec le relais OBS |
-| `npm test`       | `node --test`, 107 tests                    |
+| `npm test`       | `node --test`, 112 tests                    |
 | `npx tsc -b`     | vérification des types                      |
 | `npx oxlint src` | analyse statique                            |
 | `npm run build`  | `tsc -b` puis `vite build`                  |
@@ -353,8 +353,9 @@ Estimations pour un agent travaillant de bout en bout : conception, écriture,
 vérification au navigateur, commit.
 
 Plus aucune ligne chiffrée n'attend. L'application installée (`src-tauri/`) est
-construite et éprouvée sous Windows par `.github/workflows/app.yml` ; elle
-n'a encore servi ni avec deux écrans, ni avec OBS, ni pendant un culte.
+construite et éprouvée sous Windows par `.github/workflows/app.yml` . Essayée
+par le responsable avec la salle et l'incrustation le 26 décembre 2026 ; elle
+n'a pas encore servi pendant un culte.
 
 ### Ce qu'un agent ne peut pas finir seul
 

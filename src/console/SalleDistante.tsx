@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { platform } from "../platform";
 
 interface Acces {
@@ -40,7 +40,7 @@ export function SalleDistante() {
   if (!acces) return null;
 
   const port = window.location.port ? `:${window.location.port}` : "";
-  const adresse = acces.adresses[0];
+  const [adresse, ...autres] = acces.adresses;
 
   return (
     <div className="appearance__section">
@@ -55,6 +55,18 @@ export function SalleDistante() {
             avoir été lancé par <code>{platform.commandeReseau}</code>, sans quoi il
             n'écoute que cette machine. Le jeton change à chaque démarrage.
           </p>
+          {autres.length > 0 && (
+            <p className="appearance__help">
+              Si la page ne s'ouvre pas, remplacez <code>{adresse}</code> par{" "}
+              {autres.map((a, i) => (
+                <Fragment key={a}>
+                  {i > 0 && " ou "}
+                  <code>{a}</code>
+                </Fragment>
+              ))}
+              {" : cette machine a plusieurs cartes réseau."}
+            </p>
+          )}
         </>
       ) : (
         <p className="appearance__help">

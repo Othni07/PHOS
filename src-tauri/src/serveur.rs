@@ -66,16 +66,28 @@ fn origine_admise(entetes: &HeaderMap) -> bool {
     origine.strip_prefix("http://") == Some(hote)
 }
 
-/// L'adresse de cette machine sur le réseau local. « Connecter » une prise UDP
-/// n'envoie rien : le système choisit seulement la carte qu'il emploierait.
+/// Les adresses de cette machine sur le réseau local, la plus probable devant :
+/// celle de la carte que le système emploierait. « Connecter » une prise UDP
+/// n'envoie rien, mais ne trouve rien non plus sur un Wi-Fi sans passerelle,
+/// d'où les autres cartes à la suite.
 fn adresses_locales() -> Vec<String> {
-    UdpSocket::bind((Ipv4Addr::UNSPECIFIED, 0))
+    let probable = UdpSocket::bind((Ipv4Addr::UNSPECIFIED, 0))
         .and_then(|prise| {
             prise.connect((Ipv4Addr::new(192, 0, 2, 1), 9))?;
             prise.local_addr()
         })
-        .map(|a| vec![a.ip().to_string()])
+        .map(|a| a.ip())
+        .ok();
+    let mut adresses: Vec<IpAddr> = if_addrs::get_if_addrs()
         .unwrap_or_default()
+        .into_iter()
+        .map(|carte| carte.ip())
+        .chain(probable)
+        .filter(|ip| matches!(ip, IpAddr::V4(v4) if !v4.is_loopback() && !v4.is_link_local() && !v4.is_unspecified()))
+        .collect();
+    adresses.sort_by_key(|ip| (Some(*ip) != probable, *ip));
+    adresses.dedup();
+    adresses.iter().map(IpAddr::to_string).collect()
 }
 
 async fn filtrer(requete: Request, suite: Next) -> Response {
@@ -307,12 +319,16 @@ mod tests {
     use tokio_tungstenite::tungstenite::Message as Trame;
 
     async fn demarrer(ajouts: Option<PathBuf>) -> u16 {
+        demarrer_sur("127.0.0.1", ajouts).await
+    }
+
+    async fn demarrer_sur(ip: &str, ajouts: Option<PathBuf>) -> u16 {
         let fichiers: Fichiers = Arc::new(|chemin| match chemin {
             "index.html" => Some(b"regie".to_vec()),
             "data/bible-lsg.json" => Some(b"livree".to_vec()),
             _ => None,
         });
-        let prise = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let prise = tokio::net::TcpListener::bind((ip, 0)).await.unwrap();
         let port = prise.local_addr().unwrap().port();
         let service = routes(fichiers, ajouts).into_make_service_with_connect_info::<SocketAddr>();
         tokio::spawn(async move { axum::serve(prise, service).await });
@@ -369,5 +385,20 @@ mod tests {
         let mut intrus = adresse.into_client_request().unwrap();
         intrus.headers_mut().insert("origin", "https://piege.example".parse().unwrap());
         assert!(connect_async(intrus).await.is_err());
+    }
+
+    #[tokio::test]
+    async fn un_autre_poste_n_entre_qu_avec_le_jeton() {
+        // Une machine sans réseau n'a pas d'autre adresse que la sienne.
+        let Some(ip) = adresses_locales().into_iter().next() else { return };
+        let port = demarrer_sur("0.0.0.0", None).await;
+        let page = lire(port, "GET", "/obs/jeton", "localhost").await;
+        let corps: serde_json::Value =
+            serde_json::from_str(page.split("\r\n\r\n").nth(1).unwrap()).unwrap();
+        let adresse = format!("ws://{ip}:{port}/obs");
+        assert!(connect_async(&adresse).await.is_err());
+        assert!(connect_async(format!("{adresse}?jeton=faux")).await.is_err());
+        let bon = corps["jeton"].as_str().unwrap();
+        assert!(connect_async(format!("{adresse}?jeton={bon}")).await.is_ok());
     }
 }

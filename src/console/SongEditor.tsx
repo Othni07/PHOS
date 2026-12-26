@@ -8,6 +8,7 @@ import {
   separerTraduction,
   withExplicitOrder,
 } from "../songs/search.ts";
+import { trierChants } from "../songs/valides.ts";
 import type { Song, SongBook, SongPart, SongPartKind } from "../songs/types";
 import { decouperChant } from "../songs/collage.ts";
 import { empreinteCantiques, listSongs } from "../songs/listing.ts";
@@ -102,16 +103,19 @@ export function SongEditor({ songs, bundled, onSave }: SongEditorProps) {
 
   // Supprimer un cantique saisi, ou rétablir le recueil par-dessus une
   // correction, efface un travail de frappe qu'aucun fichier ne garde ailleurs.
-  const { memoire, memoriser, oublier } = useAnnulation<Song>();
+  // Un import qui remplace des chants aussi. On garde le geste inverse plutôt
+  // que la liste d'avant : ce qui a été saisi entre-temps doit rester.
+  const { memoire, memoriser, oublier } =
+    useAnnulation<(actuels: Song[]) => Song[]>();
 
   function retirer(song: Song, libelle: string) {
     onSave(songs.filter((s) => s.id !== song.id));
-    memoriser(song, libelle);
+    memoriser((s) => [...s.filter((c) => c.id !== song.id), song], libelle);
   }
 
   function annulerRetrait() {
     if (!memoire) return;
-    onSave([...songs.filter((s) => s.id !== memoire.valeur.id), memoire.valeur]);
+    onSave(memoire.valeur(songs));
     oublier();
   }
 
@@ -206,8 +210,8 @@ export function SongEditor({ songs, bundled, onSave }: SongEditorProps) {
     }
 
     const number = draft.number.trim() === "" ? undefined : Number(draft.number);
-    if (number !== undefined && (!Number.isFinite(number) || number <= 0)) {
-      setError("Le numéro doit être un nombre positif.");
+    if (number !== undefined && (!Number.isInteger(number) || number <= 0)) {
+      setError("Le numéro doit être un nombre entier positif.");
       return;
     }
 
@@ -244,15 +248,26 @@ export function SongEditor({ songs, bundled, onSave }: SongEditorProps) {
 
   async function importSongs(file: File) {
     try {
-      const parsed = JSON.parse(await file.text()) as { songs?: Song[] } | Song[];
-      const incoming = Array.isArray(parsed) ? parsed : (parsed.songs ?? []);
-      if (!Array.isArray(incoming) || incoming.length === 0) {
-        setError("Ce fichier ne contient aucun cantique.");
+      const parsed = JSON.parse(await file.text()) as { songs?: unknown } | null;
+      const lus = Array.isArray(parsed) ? parsed : parsed?.songs;
+      const { chants, ecartes } = trierChants(Array.isArray(lus) ? lus : []);
+      if (chants.length === 0) {
+        setError("Ce fichier ne contient aucun cantique utilisable.");
         return;
       }
-      const ids = new Set(incoming.map((s) => s.id));
-      onSave([...songs.filter((s) => !ids.has(s.id)), ...incoming]);
-      setError(null);
+      const ids = new Set(chants.map((s) => s.id));
+      const remplaces = songs.filter((s) => ids.has(s.id));
+      onSave([...songs.filter((s) => !ids.has(s.id)), ...chants]);
+      memoriser(
+        (actuels) => [...actuels.filter((s) => !ids.has(s.id)), ...remplaces],
+        `Import : ${chants.length} cantique${chants.length > 1 ? "s" : ""}` +
+          (remplaces.length > 0 ? `, dont ${remplaces.length} déjà saisi ici.` : "."),
+      );
+      setError(
+        ecartes === 0
+          ? null
+          : `${ecartes} cantique${ecartes > 1 ? "s" : ""} illisible${ecartes > 1 ? "s" : ""} dans ce fichier, laissé${ecartes > 1 ? "s" : ""} de côté.`,
+      );
     } catch {
       setError("Fichier illisible : ce n'est pas un export de cantiques.");
     }

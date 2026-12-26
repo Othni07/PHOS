@@ -4,6 +4,7 @@
 import { platform } from "../platform";
 import { mergeSongBook } from "./listing.ts";
 import type { SongBook } from "./types";
+import { trierChants } from "./valides.ts";
 
 /** Recueil livré avec le code : les 146 cantiques du CMR. */
 export const DEFAULT_SONGBOOK = "cantiques.json";
@@ -45,7 +46,7 @@ export async function loadSongBook(): Promise<SongBook> {
 
   try {
     const ajouts = await charger(AJOUTS_SONGBOOK);
-    const chants = Array.isArray(ajouts.songs) ? ajouts.songs : [];
+    const { chants } = trierChants(Array.isArray(ajouts.songs) ? ajouts.songs : []);
     if (chants.length === 0) return livre;
     return { ...mergeSongBook(livre, chants), name: livre.name };
   } catch {
