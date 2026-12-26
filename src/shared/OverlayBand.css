@@ -27,7 +27,7 @@
   width: 100%;
   padding: 4cqh 6cqw 5cqh;
   background: rgba(6, 7, 10, var(--overlay-band-opacity, 1));
-  border-bottom: 0.3cqh solid var(--tally-red, #c8483c);
+  border-bottom: 0.3cqh solid var(--tally, #c8483c);
   color: #fff;
   font-family: var(--overlay-font);
   /* Contour porté en toutes circonstances : dernier recours de lisibilité si

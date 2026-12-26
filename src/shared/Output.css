@@ -44,7 +44,7 @@
   flex: none;
   overflow: hidden;
   background: rgba(6, 7, 10, 0.72);
-  border-top: 0.25cqh solid var(--tally-red, #c8483c);
+  border-top: 0.25cqh solid var(--tally, #c8483c);
   padding: 1.4cqh 0;
 }
 
