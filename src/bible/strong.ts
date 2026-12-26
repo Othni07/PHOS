@@ -5,6 +5,19 @@
 /** Début dans le verset, longueur, numéros séparés d'une espace. */
 export type MotStrong = [debut: number, longueur: number, numeros: string];
 
+export interface Lexique {
+  langue: string;
+  /** Mention exigée par la licence, à montrer avec les définitions. */
+  credit: string;
+  /** Mot d'origine, translittération, définition. */
+  mots: Record<string, [mot: string, translitteration: string, definition: string]>;
+}
+
+/** Le lexique écrit « G25 » là où la Bible numérotée écrit « G0025 ». */
+export function cleLexique(numero: string): string {
+  return numero[0] + String(Number.parseInt(numero.slice(1), 10));
+}
+
 export interface Morceau {
   texte: string;
   numeros: string[];

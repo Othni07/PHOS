@@ -3,6 +3,7 @@
 // purement calculatoire, donc testable sans navigateur.
 
 import { platform } from "../platform/index.ts";
+import type { Lexique } from "./strong.ts";
 import { catalogue, versions, type BibleData, type BibleVersion } from "./bible.ts";
 
 const cache = new Map<string, Promise<BibleData>>();
@@ -36,4 +37,15 @@ export function loadBible(versionId: string): Promise<BibleData> {
     cache.set(versionId, pending);
   }
   return pending;
+}
+
+let lexique: Promise<Lexique> | null = null;
+
+/** Chargé au premier numéro cliqué : la plupart des cultes s'en passent. */
+export function loadLexique(): Promise<Lexique> {
+  lexique ??= platform.loadData<Lexique>("lexique-strong.json").catch((erreur: unknown) => {
+    lexique = null;
+    throw erreur;
+  });
+  return lexique;
 }

@@ -80,6 +80,14 @@ Elle suit la numérotation de la Segond imprimée, comme la NEG 1979. La
 `bible-lsg.json` livrée suit la numérotation anglaise : 104 chapitres
 diffèrent, surtout des Psaumes, dont le titre compte ici pour un verset.
 
+## Le lexique Strong
+
+`lexique-strong.json` est fabriqué par `scripts/lexique.mjs` depuis
+[openscriptures/strongs](https://github.com/openscriptures/strongs) : le lexique
+de James Strong (1890, 1894), du domaine public, dans l'édition numérique
+d'Open Scriptures sous **CC BY-SA**. Il se diffuse donc avec le code, à
+condition de citer la source et de garder la même licence pour ce fichier.
+
 ## Versions sous droits
 
 Le §13 du document de contexte limite l'embarquement aux versions du domaine

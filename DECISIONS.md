@@ -317,5 +317,5 @@ décimal est refusé. L'application propose toutes ses adresses réseau.
 En régie seulement. Des numéros au milieu d'un verset projeté gêneraient sa
 lecture, et `strong` vit donc à part du texte : aucune sortie n'a eu à changer.
 
-Pas de définitions pour l'instant : les lexiques français trouvés sont sous
-droits revendiqués.
+Les définitions viennent du lexique anglais de James Strong, seul trouvé sous
+licence libre : les lexiques français sont sous droits revendiqués.

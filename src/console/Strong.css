@@ -28,11 +28,45 @@
   color: var(--slate);
 }
 
-.strong__numero {
+.strong__numeros {
   margin: 0 3px;
-  font-size: var(--t-label);
+}
+
+.strong__numero {
+  padding: 2px 3px;
+  background: none;
+  border: none;
+  border-radius: 4px;
   color: var(--slate);
-  user-select: text;
+  font-family: inherit;
+  font-size: var(--t-label);
+  cursor: pointer;
+}
+
+.strong__numero:hover,
+.strong__numero--choisi {
+  background: var(--hairline);
+  color: var(--parchment);
+}
+
+/* Reste en vue pendant qu'un long passage défile dessous. */
+.strong__definition {
+  position: sticky;
+  top: -10px;
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  background: var(--raised);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  font-size: var(--t-body);
+}
+
+.strong__mot {
+  font-size: 1.3em;
+}
+
+.strong__sens {
+  margin: 4px 0 0;
 }
 
 .strong__credit {

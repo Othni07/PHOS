@@ -52,7 +52,7 @@ désalignent autrement. Un raccourci `npm run reinstall` fait la même chose.
 | ---------------- | ------------------------------------------- |
 | `npm start`      | serveur du culte sur `5173`, après `build`  |
 | `npm run dev`    | serveur Vite sur `5173`, avec le relais OBS |
-| `npm test`       | `node --test`, 115 tests                    |
+| `npm test`       | `node --test`, 116 tests                    |
 | `npx tsc -b`     | vérification des types                      |
 | `npx oxlint src` | analyse statique                            |
 | `npm run build`  | `tsc -b` puis `vite build`                  |
